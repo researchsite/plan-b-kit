@@ -3,8 +3,10 @@ services:
     name: plan-b-kit
     runtime: python
     plan: free            # free instances sleep when idle; upgrade for judging week (Dec 21-23)
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install -r requirements.txt -r fetch-agent/requirements.txt
+    # start.py runs the web app, and also the Fetch.ai agent when AGENT_SEED is set.
+    # The agent needs an always-on instance: free instances sleep and the agent would go offline.
+    startCommand: python start.py
     healthCheckPath: /api/health
     envVars:
       - key: NEBIUS_BASE_URL
@@ -14,6 +16,8 @@ services:
       - key: NEBIUS_MODEL_ID
         sync: false
       - key: AGENT_SHARED_SECRET
+        sync: false
+      - key: AGENT_SEED        # optional: set it to run the agent here (stop any other copy first)
         sync: false
       - key: MS_PROJECT_ID
         sync: false
