@@ -78,6 +78,9 @@ python plumbing-kb/scripts/set_image.py moen_positemp_1222 OEM_CLEAN \
 ```
 It checks that the URL really serves an image, clears the placeholder flag, validates, and undoes the change if validation fails. Rules enforced by `validate_kb.py`: a real image cannot use the `PLACEHOLDER` licence or an `example.com` URL; CC BY and CC BY-SA need author and source URL; Manufacturer-Permitted needs a source URL. The UI shows real photos with a credit line and falls back to "photo unavailable" if the host stops serving them. If a host blocks hotlinking, host a copy you have the right to use instead.
 
+### Community photos already in use
+13 photos come from DIY Stack Exchange posts (user-uploaded, CC BY-SA, same terms as the post text). Each is credited to the **uploader** (the question's author), links the post, and was looked at before use. One candidate was rejected because it was a magazine's stock diagram pasted into a post, not the poster's own image: always check an image is the poster's own before using it. Brand-new ("OEM clean") photos are still placeholders because forum posts rarely show new parts.
+
 ## Help for first-time DIYers
 `site/help.html` (served at `/help.html`) explains every button, filter, chart, card, label and checklist item in plain language, with a safe first-time routine and a word list. The main page links to it. Quick-filter buttons also have tooltips.
 

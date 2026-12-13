@@ -22,27 +22,30 @@
     },
     {
       "image_id": "moen_positemp_1222_installed_intact",
-      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__installed_intact.jpg",
+      "url": "https://i.sstatic.net/ozLzY.jpg",
       "state": "INSTALLED_INTACT",
-      "vision_description": "Moen 1222 cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "A Moen 1222 shower cartridge seen in place with the trim removed, stem and clip visible.",
+      "source_license": "CC BY-SA 3.0",
+      "source_author": "Jimmy",
+      "source_url": "https://diy.stackexchange.com/questions/63915/pulling-out-a-1222-moen-shower-cartridge-that-wont-turn"
     },
     {
       "image_id": "moen_positemp_1222_calcified_stuck",
-      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__calcified_stuck.jpg",
+      "url": "https://i.sstatic.net/LoxKlPdr.jpg",
       "state": "CALCIFIED_STUCK",
-      "vision_description": "Moen 1222 cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "A shower valve opening with the cartridge stem in place and heavy grime and scale around it.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "Matthew",
+      "source_url": "https://diy.stackexchange.com/questions/302162/removing-plastic-bits-stuck-in-shower-valve"
     },
     {
       "image_id": "moen_positemp_1222_broken_inside_valve",
-      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__broken_inside_valve.jpg",
+      "url": "https://i.sstatic.net/9Q9c6vQK.jpg",
       "state": "BROKEN_INSIDE_VALVE",
-      "vision_description": "Cracked or snapped Moen 1222 cartridge, with part of the plastic or brass left inside the valve body.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "Looking into a shower valve body with a broken plastic ring and scale left inside after the cartridge snapped.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "Matthew",
+      "source_url": "https://diy.stackexchange.com/questions/302162/removing-plastic-bits-stuck-in-shower-valve"
     }
   ],
   "tasks": [

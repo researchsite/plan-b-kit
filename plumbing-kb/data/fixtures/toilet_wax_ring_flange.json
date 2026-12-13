@@ -21,19 +21,21 @@
     },
     {
       "image_id": "toilet_wax_ring_flange_installed_intact",
-      "url": "https://example.com/plumbing-kb/placeholder/toilet_wax_ring_flange__installed_intact.jpg",
+      "url": "https://i.sstatic.net/2ncpn.jpg",
       "state": "INSTALLED_INTACT",
-      "vision_description": "toilet closet flange seen in place, handle or cover removed, no visible damage, normal wear only.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "A toilet flange seen from above, sitting below the finished tile floor with old wax around it.",
+      "source_license": "CC BY-SA 3.0",
+      "source_author": "Andrew",
+      "source_url": "https://diy.stackexchange.com/questions/28534/what-can-i-do-about-a-toilet-flange-that-is-1-4-below-the-finished-floor"
     },
     {
       "image_id": "toilet_wax_ring_flange_broken_inside_valve",
-      "url": "https://example.com/plumbing-kb/placeholder/toilet_wax_ring_flange__broken_inside_valve.jpg",
+      "url": "https://i.sstatic.net/cCahZ.jpg",
       "state": "BROKEN_INSIDE_VALVE",
-      "vision_description": "Cracked or snapped toilet closet flange, with part of the plastic or brass left inside the valve body.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "A PVC toilet flange with the bolt slots broken out and the floor around it damaged.",
+      "source_license": "CC BY-SA 3.0",
+      "source_author": "Only Somewhat Handy Man",
+      "source_url": "https://diy.stackexchange.com/questions/133403/pvc-toilet-flange-replacement-problems"
     }
   ],
   "tasks": [

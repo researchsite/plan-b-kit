@@ -60,7 +60,10 @@ def index_row(fixture: dict, tools: dict[str, dict]) -> dict:
     fid = fixture["fixture_id"]
     failures = [(t["task_id"], f) for t in fixture["tasks"] for f in t["failure_modes"]]
     insurance = insurance_tool_ids(fixture)
-    thumb = next((i for i in fixture["images"] if i["state"] == "OEM_CLEAN"), fixture["images"][0])
+    # Card photo: prefer a real (non-placeholder) one, in a sensible order; else the first image.
+    order = {"INSTALLED_INTACT": 0, "OEM_CLEAN": 1, "CALCIFIED_STUCK": 2, "BROKEN_INSIDE_VALVE": 3}
+    real = sorted((i for i in fixture["images"] if not i.get("needs_url_verification")), key=lambda i: order[i["state"]])
+    thumb = real[0] if real else next((i for i in fixture["images"] if i["state"] == "OEM_CLEAN"), fixture["images"][0])
     search_bits = [
         fixture["brand"], fixture["model_series"], fixture["oem_part_number"], fixture["category"].replace("_", " "),
         *fixture["visual_identifiers"],

@@ -7,6 +7,7 @@
 - [ ] **Pages conflict check:** this repo had no other Pages workflow when this was added. A repo has only one Pages site. If you later add another Pages deployment (e.g. for the main app), it will replace this one. Merge them into one artifact.
 
 ## 2. Replace placeholder images
+- [x] 13 community photos (CC BY-SA, credited to the uploader) are in. Still placeholders: every "OEM clean" image and the branded fixtures (Delta, Kohler, Pfister, Fluidmaster, Moen 1225). Photos on i.sstatic.net are hotlinked, so re-run `check_links.py` now and then.
 - A search of Wikimedia Commons found no usable photos of these parts, so all images are still placeholders. Take your own photos (you then own the licence) or get written permission.
 - [ ] Every image URL is a placeholder (`https://example.com/plumbing-kb/placeholder/...`) tagged `needs_url_verification: true`.
 - [ ] For each: find a photo you may use, then run `python plumbing-kb/scripts/set_image.py <fixture_id> <STATE> --url ... --license ... --author ... --source-url ...` (it checks the URL, sets the credit fields and removes the flag). Credit is required for CC BY and CC BY-SA.

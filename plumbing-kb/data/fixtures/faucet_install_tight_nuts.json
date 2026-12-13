@@ -20,11 +20,12 @@
     },
     {
       "image_id": "faucet_install_tight_nuts_installed_intact",
-      "url": "https://example.com/plumbing-kb/placeholder/faucet_install_tight_nuts__installed_intact.jpg",
+      "url": "https://i.sstatic.net/4XES2.jpg",
       "state": "INSTALLED_INTACT",
-      "vision_description": "faucet mounting nut in place, in normal condition with ordinary wear.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "The underside of a sink showing a faucet mounting stud with a metal collar around it.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "Jean-Philippe Murray",
+      "source_url": "https://diy.stackexchange.com/questions/170717/trying-to-change-a-faucet-theres-a-piece-of-metal-that-prevent-me-to-use-a-bas"
     },
     {
       "image_id": "faucet_install_tight_nuts_calcified_stuck",

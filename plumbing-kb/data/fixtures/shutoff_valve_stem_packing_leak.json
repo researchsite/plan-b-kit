@@ -29,11 +29,12 @@
     },
     {
       "image_id": "shutoff_valve_stem_packing_leak_calcified_stuck",
-      "url": "https://example.com/plumbing-kb/placeholder/shutoff_valve_stem_packing_leak__calcified_stuck.jpg",
+      "url": "https://i.sstatic.net/CbPcSWFr.jpg",
       "state": "CALCIFIED_STUCK",
-      "vision_description": "shutoff valve stem caked with mineral crust or corrosion and likely seized.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "An old brass shutoff valve with green corrosion below the stem, between two copper pipes.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "birdpoolcleaner",
+      "source_url": "https://diy.stackexchange.com/questions/322833/how-can-i-identify-and-repair-my-leaking-shutoff-valve"
     }
   ],
   "tasks": [

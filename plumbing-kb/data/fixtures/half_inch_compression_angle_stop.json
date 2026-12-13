@@ -29,11 +29,12 @@
     },
     {
       "image_id": "half_inch_compression_angle_stop_calcified_stuck",
-      "url": "https://example.com/plumbing-kb/placeholder/half_inch_compression_angle_stop__calcified_stuck.jpg",
+      "url": "https://i.sstatic.net/Mu9ceepB.png",
       "state": "CALCIFIED_STUCK",
-      "vision_description": "1/2-inch compression angle stop coated with white or green mineral crust around the stem and seals, likely seized in place.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "An angle stop connection under a sink with a ferrule puller tool fitted and pliers gripping the nut that is stuck on the tool.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "WestCoastProjects",
+      "source_url": "https://diy.stackexchange.com/questions/303840/angle-stop-nut-and-ferrule-stuck-in-the-ferrule-remover-tool"
     }
   ],
   "tasks": [

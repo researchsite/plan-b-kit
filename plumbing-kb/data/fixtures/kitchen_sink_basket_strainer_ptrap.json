@@ -21,11 +21,12 @@
     },
     {
       "image_id": "kitchen_sink_basket_strainer_ptrap_installed_intact",
-      "url": "https://example.com/plumbing-kb/placeholder/kitchen_sink_basket_strainer_ptrap__installed_intact.jpg",
+      "url": "https://i.sstatic.net/vFnNW.jpg",
       "state": "INSTALLED_INTACT",
-      "vision_description": "kitchen basket strainer seen in place, handle or cover removed, no visible damage, normal wear only.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "Black plastic sink drain and trap pipes seen under a sink, with slip nuts at the joints.",
+      "source_license": "CC BY-SA 3.0",
+      "source_author": "Mark",
+      "source_url": "https://diy.stackexchange.com/questions/129541/why-does-my-sinks-strainer-bowl-connection-leak"
     },
     {
       "image_id": "kitchen_sink_basket_strainer_ptrap_calcified_stuck",

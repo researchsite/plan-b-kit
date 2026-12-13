@@ -20,11 +20,12 @@
     },
     {
       "image_id": "pex_crimp_ring_connection_installed_intact",
-      "url": "https://example.com/plumbing-kb/placeholder/pex_crimp_ring_connection__installed_intact.jpg",
+      "url": "https://i.sstatic.net/dblyC.jpg",
       "state": "INSTALLED_INTACT",
-      "vision_description": "PEX fitting with ring in place, in normal condition with ordinary wear.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "A PEX pipe on an elbow fitting held by a metal ring, with a finger pointing at the joint.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "atconway",
+      "source_url": "https://diy.stackexchange.com/questions/250040/is-this-a-pex-line-with-a-compression-fitting-leaking"
     }
   ],
   "tasks": [

@@ -20,11 +20,12 @@
     },
     {
       "image_id": "shower_arm_replacement_installed_intact",
-      "url": "https://example.com/plumbing-kb/placeholder/shower_arm_replacement__installed_intact.jpg",
+      "url": "https://i.sstatic.net/ijhS7.jpg",
       "state": "INSTALLED_INTACT",
-      "vision_description": "shower arm in place, in normal condition with ordinary wear.",
-      "source_license": "PLACEHOLDER",
-      "needs_url_verification": true
+      "vision_description": "A chrome shower arm coming out of a tiled wall with sealant around where it enters.",
+      "source_license": "CC BY-SA 4.0",
+      "source_author": "Will",
+      "source_url": "https://diy.stackexchange.com/questions/255286/what-is-the-sealant-around-this-shower-arm-and-should-i-replace-it-when-i-repla"
     }
   ],
   "tasks": [
