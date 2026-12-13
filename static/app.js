@@ -124,7 +124,7 @@ function render(data) {
       ? el("p", { class: "small" }, `Not 100% sure from the photo. I think: ${data.what_i_see} Add a note if this is wrong.`)
       : el("p", { class: "small" }, data.what_i_see),
     el("h3", {}, "⚠️ What usually goes wrong"),
-    plan.goes_wrong.map((g) => el("div", { class: "wrong" },
+    plan.goes_wrong.map((g, i) => el("div", { class: "wrong", style: `--i:${i}` },
       el("div", {}, el("strong", {}, g.problem)),
       el("div", { class: "small" }, g.why),
       el("div", { class: "planb" }, "🛟 Plan B: " + g.plan_b_tool),
