@@ -40,7 +40,7 @@ $("photo").addEventListener("change", async (event) => {
   }
   $("preview").src = URL.createObjectURL(photoBlob);
   $("preview").hidden = false;
-  $("photo-label").textContent = "📷 Change photo";
+  $("photo-label").textContent = "Change photo";
 });
 
 $("go").addEventListener("click", async () => {
@@ -54,6 +54,7 @@ $("go").addEventListener("click", async () => {
   form.append("note", note);
 
   $("go").disabled = true;
+  $("input-card").classList.add("scanning");
   $("status").textContent = "Looking at your job…";
   try {
     const response = await fetch("/api/analyze", { method: "POST", body: form });
@@ -66,6 +67,7 @@ $("go").addEventListener("click", async () => {
     $("status").textContent = error.message;
   } finally {
     $("go").disabled = false;
+    $("input-card").classList.remove("scanning");
   }
 });
 
@@ -113,7 +115,7 @@ function render(data) {
   renderBadge(data.telemetry);
 
   if (data.status === "stop") {
-    box.append(el("div", { class: "card" },
+    box.append(el("div", { class: "panel stop-screen" },
       el("h2", {}, "🚦 Stop: call a pro for this one"),
       el("p", {}, data.what_i_see),
       el("div", { class: "stop" }, data.stop_reason)));
@@ -121,18 +123,51 @@ function render(data) {
   }
 
   const plan = data.plan;
-  const card = el("div", { class: "card" },
+  const total = plan.goes_wrong.length;
+  const progressText = el("span", {}, `Snags covered: 0 of ${total}`);
+  const progressFill = el("div", { class: "fill" });
+  const progress = el("div", { class: "progress", role: "status" },
+    progressText, el("div", { class: "track" }, progressFill));
+
+  function updateProgress() {
+    const covered = card.querySelectorAll(".snag.covered").length;
+    progressFill.style.width = `${(covered / total) * 100}%`;
+    const done = covered === total;
+    progress.classList.toggle("done", done);
+    progressText.textContent = done
+      ? "You're ready. Plan B is in the cart ✓"
+      : `Snags covered: ${covered} of ${total}`;
+  }
+
+  const snags = plan.goes_wrong.map((g, i) => {
+    const button = el("button", { class: "cover", "aria-pressed": "false" }, "I'll bring this");
+    const snag = el("article", { class: "snag", style: `--i:${i}` },
+      el("div", { class: "snag-top" }, el("span", { "aria-hidden": "true" }, "⚠️"), el("strong", {}, g.problem)),
+      el("div", { class: "hp", "aria-hidden": "true" }, el("i")),
+      el("div", { class: "small" }, g.why),
+      el("div", { class: "powerup" },
+        el("span", { class: "tag" }, "🛟 Plan B"), el("strong", {}, g.plan_b_tool)),
+      el("div", {}, g.tip),
+      button);
+    button.addEventListener("click", () => {
+      const on = snag.classList.toggle("covered");
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = on ? "Covered ✓" : "I'll bring this";
+      updateProgress();
+    });
+    return snag;
+  });
+
+  const card = el("div", { class: "panel" },
     el("h2", {}, plan.name),
     el("p", { class: "meta" }, sourcePill(data), `${plan.difficulty} · ${plan.time}`),
     data.status === "unsure"
       ? el("p", { class: "small" }, `Not 100% sure from the photo. I think: ${data.what_i_see} Add a note if this is wrong.`)
       : el("p", { class: "small" }, data.what_i_see),
     el("h3", {}, "⚠️ What usually goes wrong"),
-    plan.goes_wrong.map((g, i) => el("div", { class: "wrong", style: `--i:${i}` },
-      el("div", {}, el("strong", {}, g.problem)),
-      el("div", { class: "small" }, g.why),
-      el("div", { class: "planb" }, "🛟 Plan B: " + g.plan_b_tool),
-      el("div", {}, g.tip))),
+    el("p", { class: "small" }, "Tap “I'll bring this” for each Plan B tool you'll pick up on the same trip."),
+    progress,
+    snags,
     el("h3", {}, "🧰 Tools"),
     el("ul", { class: "list" }, plan.tools.map((t) => el("li", {}, t))),
     el("h3", {}, "🔩 Materials"),

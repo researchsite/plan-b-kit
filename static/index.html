@@ -3,25 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd23f">
   <title>Plan B Kit: DIY repairs, with a plan for when they go wrong</title>
   <meta name="description" content="Snap a photo of a home repair. Get the tools, the materials, and the Plan B tool for when it goes wrong.">
-  <link rel="stylesheet" href="/static/style.css?v=2">
+  <link rel="stylesheet" href="/static/style.css?v=3">
   <!-- MERRY SHIPMAS USER TRACKING: paste the one-line /u.js script tag from
        app.merryshipmas.com/ms/build here (it only counts on your saved live URL). -->
 </head>
 <body>
   <main class="wrap">
-    <header>
+    <header class="hero">
+      <div class="buoy" aria-hidden="true"><span></span></div>
+      <p class="kicker">Home repair helper</p>
       <h1>Plan B Kit</h1>
-      <p class="tagline">Every DIY guide assumes the job goes right. We plan for when it doesn't.</p>
+      <p class="tagline">Every repair guide assumes the job goes right. We tell you what usually goes wrong, and the cheap tool that saves the day.</p>
+      <ol class="steps" aria-label="How it works">
+        <li><b>1</b> Snap a photo</li>
+        <li><b>2</b> See the snags</li>
+        <li><b>3</b> Shop once</li>
+      </ol>
     </header>
 
-    <section class="card" id="input-card">
+    <section class="panel" id="input-card">
       <label class="photo-btn" for="photo">
-        <span id="photo-label">📷 Take or choose a photo of the job</span>
+        <span class="photo-icon" aria-hidden="true">📷</span>
+        <span id="photo-label">Take or choose a photo of the job</span>
         <input id="photo" type="file" accept="image/*" capture="environment">
       </label>
-      <img id="preview" alt="" hidden>
+      <div class="preview-box">
+        <img id="preview" alt="Your photo" hidden>
+        <div class="scanline" aria-hidden="true"></div>
+      </div>
       <label for="note" class="small">Anything to add? (optional)</label>
       <textarea id="note" rows="2" maxlength="500"
         placeholder="e.g. kitchen faucet drips, about 15 years old"></textarea>
@@ -36,6 +48,6 @@
       <span id="model-badge" class="badge" hidden></span>
     </footer>
   </main>
-  <script src="/static/app.js?v=2"></script>
+  <script src="/static/app.js?v=3"></script>
 </body>
 </html>

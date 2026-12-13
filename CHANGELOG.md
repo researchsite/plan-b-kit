@@ -9,7 +9,8 @@ Every version lists the feedback that drove it (Merry Shipmas scores progress ac
 - Runs on a real open model on Nebius (Gemma 3 27B); model + latency badge shows live values
 - Model call capped at 14 s; Fetch.ai agent replies within 13 s or sends a friendly fallback
 - Offline mock runs are labeled "SIMULATED"; tests cover garbled model output; README has a 30-second Nebius judge walkthrough
-- New workshop-pegboard look: hazard-tape Stop card, Plan B tool highlighted, cards slide in, fades in from dark (motion off for reduced-motion users)
+- "Snag" cards: every thing that can go wrong has a health bar and a highlighted Plan B tool; tap "I'll bring this" and a progress bar shows how many snags are covered. Scan animation while the photo is read. Stop screen stays plain and serious
+- Earlier look (superseded): workshop-pegboard: hazard-tape Stop card, Plan B tool highlighted, cards slide in, fades in from dark (motion off for reduced-motion users)
 
 ## v0.1 — 2026-12-12 — First working version
 **Starting point:** new project, started at the Merry Shipmas kickoff. Scaffold generated with AI assistance on Dec 12.
