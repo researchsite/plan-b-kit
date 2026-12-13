@@ -31,6 +31,17 @@ python plumbing-kb/scripts/validate_kb.py          # exit 1 on any error
 python plumbing-kb/scripts/build_dist.py
 python -m http.server 8000 --directory plumbing-kb/dist   # open http://localhost:8000
 ```
+
+### Check the data by hand in the UI
+The page is not baked in: it loads `v1/*.json` when it opens. For editing, use the dev server, which rebuilds on every refresh and shows validation errors in the terminal:
+```bash
+python plumbing-kb/scripts/dev_server.py        # open http://localhost:8000
+```
+In the page:
+- **Quick filters** (dashed chips, with counts): *Needs checking*, *Community-sourced*, *Likely to go wrong*, *Stuck or seized*, *Leaks*, *Under 45 min*, *Plan B kit under $20*, *No real photo yet*, *Unverified part number*. They combine with the category chips and the search box.
+- Cards show flags: photo pending, tools to verify, how many failures are community-sourced.
+- Open a part: the top **Review checklist** shows ticks and crosses for part number checked, real photos, tools flagged for fit, a point of no return on every failure, a Plan B tool and a stop-and-call-a-pro list on every task, and community sources. Each failure lists "Learned from" links to open and compare with the original post.
+- "Raw JSON for this part" opens the file served to agents.
 Scripts resolve paths from their own location, so they work from the repo root or from inside `plumbing-kb/`.
 
 Demo app (from `plumbing-kb/`):

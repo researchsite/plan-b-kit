@@ -118,3 +118,12 @@ def test_missing_attribution_on_source_fails(tmp_path):
     p.write_text(json.dumps(d), encoding="utf-8")
     errors, _ = validate_kb.validate(root)
     assert any("source_author" in e for e in errors)
+
+
+def test_index_has_review_fields():
+    catalog, fixtures = build_dist.load_kb()
+    tools = build_dist.tool_lookup(catalog)
+    rows = {r["fixture_id"]: r for r in (build_dist.index_row(f, tools) for f in fixtures)}
+    assert all(isinstance(r["has_real_photos"], bool) and isinstance(r["unverified_tools"], list) for r in rows.values())
+    assert any("Cartridge puller" in n for n in rows["moen_positemp_1222"]["unverified_tools"])
+    assert rows["bathtub_drain_stopper_strainer"]["sourced_failures"] == 3

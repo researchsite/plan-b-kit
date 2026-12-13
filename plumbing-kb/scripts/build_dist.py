@@ -79,6 +79,9 @@ def index_row(fixture: dict, tools: dict[str, dict]) -> dict:
         "failure_count": len(failures),
         "high_likelihood_failures": sum(1 for _, f in failures if f.get("likelihood") == "high"),
         "failure_titles": [f["title"] for _, f in failures],
+        "unverified_tools": sorted({tools[r["tool_id"]]["canonical_name"] for t in fixture["tasks"] for r in t["tools"]
+                                    if r["tool_id"] in tools and tools[r["tool_id"]].get("needs_verification")}),
+        "has_real_photos": any(not i.get("needs_url_verification") for i in fixture["images"]),
         "sourced_failures": sum(1 for _, f in failures if f.get("sources")),
         "insurance_tool_ids": insurance,
         "insurance_tool_names": [tools[t]["canonical_name"] for t in insurance if t in tools],

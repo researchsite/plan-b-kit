@@ -29,6 +29,8 @@
   --bad:#ff8f84; --bad-bg:#3a1f1c; --ok-bg:#16301f; --warn-bg:#352b12; --blue-bg:#18283b; --shadow:none;
 }
 *{box-sizing:border-box}
+body{overflow-x:hidden}
+.dash>*,.grid>*{min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
@@ -49,6 +51,16 @@ select{padding:10px;border-radius:10px;border:2px solid var(--line);background:v
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.88rem}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .chip:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.presets .lbl{font-size:.8rem;color:var(--muted);margin-right:2px}
+.chip.preset{border-style:dashed}
+.chip.preset[aria-pressed="true"]{background:var(--t-ins);border-color:var(--t-ins);color:#fff}
+.flags{display:flex;gap:6px;flex-wrap:wrap}
+.review{border:2px dashed var(--t-cont);border-radius:12px;padding:10px 14px;background:var(--warn-bg)}
+.review h3{margin:0 0 6px;font-size:.95rem}
+.review ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+.review li{padding:2px 0}
+.review .yes{color:var(--t-ins);font-weight:700}.review .no{color:var(--bad);font-weight:700}
 .count{color:var(--muted);font-size:.88rem;margin:14px 0 8px}
 .dash{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 20px}
 @media (max-width:760px){.dash{grid-template-columns:1fr}}
@@ -154,6 +166,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </select>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    <div class="presets" id="presets" role="group" aria-label="Quick filters"></div>
   </div>
 
   <p class="count" id="count" aria-live="polite"></p>
@@ -199,7 +212,19 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 "use strict";
 // Plain JS, no build. Server/JSON text is only ever inserted with textContent.
 var BASE = "v1/";
-var STATE = { index: [], tools: {}, meta: null, cat: "all", q: "", sort: "risk" };
+var STATE = { index: [], tools: {}, meta: null, cat: "all", q: "", sort: "risk", preset: "" };
+var isGeneric = function (f) { return /^N\/A/.test(f.oem_part_number); };
+var PRESETS = [
+  { id: "check", label: "Needs checking", test: function (f) { return (!f.part_number_verified && !isGeneric(f)) || f.unverified_tools.length > 0 || !f.has_real_photos; } },
+  { id: "sourced", label: "Community-sourced", test: function (f) { return f.sourced_failures > 0; } },
+  { id: "likely", label: "Likely to go wrong", test: function (f) { return f.high_likelihood_failures >= 2; } },
+  { id: "stuck", label: "Stuck or seized", test: function (f) { return /stuck|seiz|frozen|will not (come|budge|unscrew)/.test(f.search_text); } },
+  { id: "leak", label: "Leaks", test: function (f) { return /leak|drip|weep|seep/.test(f.search_text); } },
+  { id: "quick", label: "Under 45 min", test: function (f) { return f.estimated_minutes <= 45; } },
+  { id: "cheap", label: "Plan B kit under $20", test: function (f) { return f.insurance_cost_usd < 20; } },
+  { id: "nophoto", label: "No real photo yet", test: function (f) { return !f.has_real_photos; } },
+  { id: "unverified", label: "Unverified part number", test: function (f) { return !f.part_number_verified && !isGeneric(f); } }
+];
 var CAT_LABEL = {
   shower_valve_cartridge: "Shower valve", faucet_cartridge: "Faucet", supply_stop_valve: "Shutoff valve",
   toilet_flange: "Toilet seal", toilet_fill_valve: "Toilet tank", sink_drain: "Sink drain",
@@ -233,7 +258,7 @@ function init() {
       STATE.index = res[0];
       res[1].tools.forEach(function (t) { STATE.tools[t.tool_id] = t; });
       STATE.meta = res[2];
-      renderStats(); renderChips(); render();
+      renderStats(); renderChips(); renderPresets(); render();
       if (location.hash.length > 1) openFixture(decodeURIComponent(location.hash.slice(1)), true);
     })
     .catch(function (e) {
@@ -259,10 +284,23 @@ function renderChips() {
   });
 }
 
+function renderPresets() {
+  var box = $("presets"); clear(box); box.appendChild(el("span", "lbl", "Quick filters:"));
+  PRESETS.forEach(function (p) {
+    var n = STATE.index.filter(p.test).length;
+    var b = el("button", "chip preset", p.label + " (" + n + ")"); b.type = "button";
+    b.setAttribute("aria-pressed", String(STATE.preset === p.id));
+    b.addEventListener("click", function () { STATE.preset = STATE.preset === p.id ? "" : p.id; renderPresets(); render(); });
+    box.appendChild(b);
+  });
+}
+
 function filtered() {
+  var preset = PRESETS.filter(function (p) { return p.id === STATE.preset; })[0];
   var terms = STATE.q.toLowerCase().split(/\s+/).filter(Boolean);
   var rows = STATE.index.filter(function (f) {
     if (STATE.cat !== "all" && f.category !== STATE.cat) return false;
+    if (preset && !preset.test(f)) return false;
     return terms.every(function (t) { return f.search_text.indexOf(t) >= 0; });
   });
   var s = STATE.sort;
@@ -305,6 +343,11 @@ function renderGrid(rows) {
     m2.appendChild(el("span", "tag ok", "Plan B kit ≈ " + money(f.insurance_cost_usd)));
     m2.appendChild(el("span", f.part_number_verified || /^N\/A/.test(f.oem_part_number) ? "tag" : "tag warn", partLabel(f.oem_part_number, f.part_number_verified)));
     c.appendChild(m2);
+    var fl = el("div", "flags");
+    if (!f.has_real_photos) fl.appendChild(el("span", "tag warn", "photo pending"));
+    if (f.unverified_tools.length) fl.appendChild(el("span", "tag warn", f.unverified_tools.length + " tool to verify"));
+    if (f.sourced_failures) fl.appendChild(el("span", "tag", f.sourced_failures + " community-sourced"));
+    c.appendChild(fl);
     c.addEventListener("click", function () { openFixture(f.fixture_id); });
     g.appendChild(c);
   });
@@ -355,6 +398,7 @@ function openFixture(id, fromHash) {
     sub.appendChild(chip(CAT_LABEL[fx.category] || fx.category));
     var body = $("dlg-body"); clear(body);
 
+    body.appendChild(reviewPanel(fx));
     var s1 = el("div", "sec"); s1.appendChild(el("h3", null, "How to recognise it"));
     var ul = el("ul"); fx.visual_identifiers.forEach(function (v) { ul.appendChild(el("li", null, v)); }); s1.appendChild(ul);
     var ph = el("div", "photos");
@@ -374,6 +418,31 @@ function openFixture(id, fromHash) {
     if (!fromHash) history.replaceState(null, "", "#" + encodeURIComponent(id));
     body.scrollTop = 0;
   }).catch(function (e) { $("count").textContent = "Could not open that part: " + e.message; });
+}
+
+function reviewPanel(fx) {
+  var box = el("div", "review sec"); box.appendChild(el("h3", null, "Review checklist (what still needs a human)"));
+  var ul = el("ul");
+  var fails = [], srcs = 0, noPnr = 0, noPlanB = 0, noPro = 0, unv = {};
+  fx.tasks.forEach(function (t) {
+    t.failure_modes.forEach(function (f) { fails.push(f); if (f.sources && f.sources.length) srcs++; if (!f.point_of_no_return_warning) noPnr++; });
+    if (!t.tools.some(function (x) { return x.tier === "PRE_JOB_INSURANCE"; })) noPlanB++;
+    if (!t.stop_and_call_pro.length) noPro++;
+    t.tools.forEach(function (x) { var tl = STATE.tools[x.tool_id]; if (tl && tl.needs_verification) unv[tl.canonical_name] = 1; });
+  });
+  var photos = fx.images.filter(function (i) { return !i.needs_url_verification; }).length;
+  function row(ok, text) { var li = el("li"); li.appendChild(el("span", ok ? "yes" : "no", ok ? "\u2713 " : "\u2717 ")); li.appendChild(document.createTextNode(text)); ul.appendChild(li); }
+  var generic = /^N\/A/.test(fx.oem_part_number);
+  row(generic || fx.part_number_verified, generic ? "Generic part: no part number to check" : "Part number " + fx.oem_part_number + (fx.part_number_verified ? " checked against the maker" : " NOT yet checked against the maker"));
+  row(photos === fx.images.length, photos + " of " + fx.images.length + " photos are real and licensed (the rest are placeholders)");
+  row(Object.keys(unv).length === 0, Object.keys(unv).length ? "Tools to verify for fit: " + Object.keys(unv).join("; ") : "No tools flagged for verification");
+  row(fails.length > 0 && noPnr === 0, fails.length + " failure modes, each with a point of no return");
+  row(noPlanB === 0, noPlanB === 0 ? "Every task lists a Plan B (pre-job insurance) tool" : noPlanB + " task(s) have no Plan B tool");
+  row(noPro === 0, noPro === 0 ? "Every task has a stop-and-call-a-pro list" : noPro + " task(s) lack a stop-and-call-a-pro list");
+  row(srcs > 0, srcs + " of " + fails.length + " failure modes cite a community source" + (srcs ? "" : " (all from general knowledge)"));
+  box.appendChild(ul);
+  box.appendChild(el("p", "meta", "Edit data/fixtures/" + fx.fixture_id + ".json, rebuild (or use the dev server), then refresh this page."));
+  return box;
 }
 
 function renderTask(t) {
