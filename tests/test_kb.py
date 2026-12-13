@@ -124,13 +124,15 @@ def test_status_reports_counts():
     assert out["enabled"] and out["ok"] and out["api_version"] == "v1" and out["counts"]["fixtures"] == len(INDEX)
 
 
-def test_matching_rules_match_the_agents_copy():
-    sys.path.insert(0, str(ROOT / "fetch-agent"))
-    import kb_supplement
+def ids(text):
+    return [r["fixture_id"] for r in kb.match_fixtures(text, INDEX)]
 
-    for text in ["my moen 1222 shower cartridge", "delta 1700", "wax ring toilet flange",
-                 "kohler gp800820", "moen shower cartridge", "fix a dripping faucet"]:
-        assert kb.match_fixtures(text, INDEX) == kb_supplement.match_fixtures(text, INDEX)
+
+def test_specific_parts_match_exactly_one():
+    assert ids("my moen 1222 shower cartridge is stuck") == ["moen_positemp_1222"]
+    assert ids("delta 1700 shower cartridge") == ["delta_monitor_1700"]
+    assert ids("replace the wax ring on my toilet flange") == ["toilet_wax_ring_flange"]
+    assert ids("kohler gp800820") == ["kohler_ritetemp_gp800820"]
 
 
 # ---- through the API (MOCK_LLM=1, fake library) ----

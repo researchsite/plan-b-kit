@@ -18,7 +18,6 @@ from math import asin, cos, radians, sin, sqrt
 from uuid import uuid4
 
 import httpx
-from kb_supplement import kb_supplement
 from uagents import Agent, Context, Protocol
 from uagents_core.contrib.protocols.chat import (
     ChatAcknowledgement,
@@ -122,6 +121,30 @@ async def find_hardware_stores(place: str, plan_b_tool: str) -> str:
     return "\n".join(lines)
 
 
+def format_library(lib: dict) -> str:
+    """Text for the API's optional `library` block, with the credits the licence requires."""
+    lines = [f"📚 **{lib['label']}**"]
+    first = lib["fixtures"][0]
+    if lib.get("ambiguous"):
+        lines.append("These parts might be yours. Check the model, then read what goes wrong:")
+        lines.extend(f"- {f['part']}: {f['url']}" for f in lib["fixtures"])
+        return "\n".join(lines)
+    note = "" if first.get("part_number_verified") else " (unverified part number, check with the maker)"
+    lines.append(f"**{first['part']}**{note}")
+    credits = []
+    for h in lib["highlights"]:
+        lines.append(f"- {h['title']}. Point of no return: {h['point_of_no_return']}")
+        credits += [f"{s['source_author']} ({s['source_license']}) {s['source_url']}" for s in h["sources"]]
+    lic = lib.get("license") or {}
+    if credits:  # CC BY-SA: credit every source behind what we show
+        lines.append(f"Credit: {lic.get('required_notice', '')}")
+        lines.extend(f"- {c}" for c in dict.fromkeys(credits))
+    lines.append(f"Full details: {first['url']}")
+    if lic.get("disclaimer"):
+        lines.append(f"_{lic['disclaimer']}_")
+    return "\n".join(lines)
+
+
 def format_plan(result: dict) -> str:
     if result.get("status") == "stop":
         return f"🚦 Stop: {result['stop_reason']} Please call a licensed professional."
@@ -132,6 +155,8 @@ def format_plan(result: dict) -> str:
     lines.append("\n⚠️ **What usually goes wrong** (buy the Plan B tool on the same trip):")
     for g in p["goes_wrong"]:
         lines.append(f"- {g['problem']}. 🛟 Plan B: {g['plan_b_tool']}. {g['tip']}")
+    if result.get("library"):  # optional extra from the API; never on a stop result (returned above)
+        lines.append("\n" + format_library(result["library"]))
     lines.append("\n🧰 **Tools:** " + "; ".join(p["tools"]))
     lines.append("🔩 **Materials:** " + "; ".join(p["materials"]))
     lines.append(f"\n🚦 **Stop and call a pro if:** {p['stop_and_call_pro']}")
@@ -155,13 +180,9 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
                                            timeout=AGENT_SLA_SECONDS)
         else:
             AWAITING_PLACE.pop(sender, None)
-            # The plumbing-kb extra runs in parallel (adds no wait) and never raises.
-            (reply, result), extra = await asyncio.wait_for(
-                asyncio.gather(ask_planner(text, sender), kb_supplement(text)),
-                timeout=AGENT_SLA_SECONDS)
+            reply, result = await asyncio.wait_for(ask_planner(text, sender),
+                                                   timeout=AGENT_SLA_SECONDS)
             if result and result.get("status") != "stop" and result.get("plan"):
-                if extra:
-                    reply += "\n\n" + extra
                 tools = [g["plan_b_tool"] for g in result["plan"]["goes_wrong"]]
                 AWAITING_PLACE[sender] = ", ".join(tools[:2])
                 reply += ("\n\n📍 **Reply with your city or ZIP** and I'll find hardware "
