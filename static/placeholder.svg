@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Your photo will appear here">
+  <rect width="640" height="360" fill="#fff7d1"/>
+  <g fill="none" stroke="#1f2430" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="215" y="110" width="210" height="140" rx="22" fill="#ffffff"/>
+    <path d="M270 110l14-26h72l14 26"/>
+    <circle cx="320" cy="180" r="42" fill="#ffd23f"/>
+    <circle cx="320" cy="180" r="18" fill="#ff6b1a"/>
+  </g>
+  <path d="M60 60h46M60 60v46M580 60h-46M580 60v46M60 300h46M60 300v-46M580 300h-46M580 300v-46"
+        stroke="#1f2430" stroke-width="6" stroke-linecap="round" fill="none" opacity=".35"/>
+  <text x="320" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#3b4552">Your photo shows up here</text>
+</svg>

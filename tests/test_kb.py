@@ -171,3 +171,21 @@ def test_stop_result_never_carries_library():
 def test_health_and_library_status():
     assert client.get("/api/health").json()["library"]["enabled"] in (True, False)
     assert client.get("/api/library/status").json()["ok"] is True
+
+
+def test_every_part_chip_finds_exactly_its_own_part():
+    chips = kb.parts()
+    assert len(chips) == len(INDEX) and all(c["topic"] != "Other" for c in chips)
+    for chip in chips:
+        assert ids(chip["query"]) == [chip["fixture_id"]], chip
+
+
+def test_chips_empty_when_library_off(monkeypatch):
+    monkeypatch.setenv("PLUMBING_KB_URL", "")
+    assert kb.parts() == []
+    main._usage.clear()
+    assert client.get("/api/library/parts").json() == []
+
+
+def test_chips_endpoint_lists_parts():
+    assert len(client.get("/api/library/parts").json()) == len(INDEX)

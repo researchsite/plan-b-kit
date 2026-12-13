@@ -39,7 +39,8 @@ $("photo").addEventListener("change", async (event) => {
     photoBlob = file; // some browsers can't decode HEIC in canvas; send as-is
   }
   $("preview").src = URL.createObjectURL(photoBlob);
-  $("preview").hidden = false;
+  $("preview").alt = "Your photo";
+  $("preview").classList.remove("is-placeholder");
   $("photo-label").textContent = "Change photo";
 });
 
@@ -54,8 +55,9 @@ $("go").addEventListener("click", async () => {
   form.append("note", note);
 
   $("go").disabled = true;
-  $("input-card").classList.add("scanning");
-  $("status").textContent = "Looking at your job…";
+  // The scan animation is for photos only; a typed description just gets a plain message.
+  $("input-card").classList.toggle("scanning", Boolean(photoBlob));
+  $("status").textContent = photoBlob ? "Looking at your photo…" : "Reading your description…";
   try {
     const response = await fetch("/api/analyze", { method: "POST", body: form });
     const data = await response.json();
@@ -147,6 +149,34 @@ function libraryCard(lib) {
     el("p", { class: "small" }, license.required_notice || ""),
     el("p", { class: "small" }, license.disclaimer || ""));
 }
+
+// "Know your part?" chips come from the optional Library; the section stays hidden when it is off.
+function renderParts(parts) {
+  if (!parts.length) return;
+  const topics = ["All", ...new Set(parts.map((p) => p.topic))];
+  let topic = "All";
+
+  function draw() {
+    $("topics").replaceChildren(...topics.map((t) => {
+      const b = el("button", { class: "chip", "aria-pressed": String(t === topic) }, t);
+      b.addEventListener("click", () => { topic = t; draw(); });
+      return b;
+    }));
+    $("part-chips").replaceChildren(...parts.filter((p) => topic === "All" || p.topic === topic).map((p) => {
+      const b = el("button", { class: "chip part" }, p.label);
+      b.addEventListener("click", () => {
+        $("note").value = p.query;
+        $("status").textContent = "Part picked. Tap “Get my Plan B” (a photo is optional).";
+        $("go").focus();
+      });
+      return b;
+    }));
+  }
+  draw();
+  $("parts").hidden = false;
+}
+
+fetch("/api/library/parts").then((r) => r.json()).then(renderParts).catch(() => {});
 
 fetch("/api/health").then((r) => r.json()).then((h) => {
   if (h.library?.enabled && h.library.credits_url) {

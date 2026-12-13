@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffd23f">
   <title>Plan B Kit: DIY repairs, with a plan for when they go wrong</title>
   <meta name="description" content="Snap a photo of a home repair. Get the tools, the materials, and the Plan B tool for when it goes wrong.">
-  <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="stylesheet" href="/static/style.css?v=5">
   <!-- MERRY SHIPMAS USER TRACKING: paste the one-line /u.js script tag from
        app.merryshipmas.com/ms/build here (it only counts on your saved live URL). -->
 </head>
@@ -31,10 +31,15 @@
         <input id="photo" type="file" accept="image/*" capture="environment">
       </label>
       <div class="preview-box">
-        <img id="preview" alt="Your photo" hidden>
+        <img id="preview" class="is-placeholder" src="/static/placeholder.svg" alt="Your photo will appear here">
         <div class="scanline" aria-hidden="true"></div>
       </div>
-      <label for="note" class="small">Anything to add? (optional)</label>
+      <div id="parts" class="parts" hidden>
+        <p class="small parts-title"><strong>Know your part?</strong> Pick it to see what the community says goes wrong.</p>
+        <div id="topics" class="chips" role="group" aria-label="Topic"></div>
+        <div id="part-chips" class="chips" role="group" aria-label="Parts"></div>
+      </div>
+      <label for="note" class="small">No photo? Describe the job (or anything to add)</label>
       <textarea id="note" rows="2" maxlength="500"
         placeholder="e.g. kitchen faucet drips, about 15 years old"></textarea>
       <button id="go" class="primary">Get my Plan B</button>
@@ -49,6 +54,6 @@
       <span id="model-badge" class="badge" hidden></span>
     </footer>
   </main>
-  <script src="/static/app.js?v=4"></script>
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>

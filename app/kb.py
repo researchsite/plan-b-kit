@@ -161,6 +161,39 @@ def lookup(user_text: str, what_i_see: str = "", fixture_details: str = "") -> d
         return None
 
 
+TOPICS = {  # Library category -> plain-language topic for the filter chips
+    "shower_valve_cartridge": "Shower", "shower_arm": "Shower",
+    "faucet_cartridge": "Faucet", "faucet_install": "Faucet",
+    "toilet_fill_valve": "Toilet", "toilet_flange": "Toilet",
+    "sink_drain": "Drains", "tub_drain": "Drains",
+    "supply_stop_valve": "Pipes and valves", "shutoff_valve_stem": "Pipes and valves",
+    "pex_connection": "Pipes and valves",
+}
+
+
+def parts() -> list[dict]:
+    """Known parts for the 'pick your part' chips. Each `query` is text that matches exactly that part.
+    Empty list when the Library is off or unreachable. Never raises."""
+    settings = get_settings()
+    if not settings.kb_url or time.time() < _cache["down_until"]:
+        return []
+    try:
+        out = []
+        for row in _load_index(settings):
+            generic = row["brand"].lower() == "generic"
+            name = row["model_series"] if generic else f"{row['brand']} {row['model_series']}"
+            query = (row["fixture_id"].replace("_", " ") if generic
+                     else f"{row['brand']} {row['model_series']} {row['oem_part_number']}".split(";")[0])
+            out.append({"fixture_id": row["fixture_id"], "label": name.split(" (")[0][:60],
+                        "topic": TOPICS.get(row.get("category", ""), "Other"),
+                        "failure_count": int(row.get("failure_count", 0)), "query": query})
+        return out
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        log.warning("Library parts failed: %s", type(exc).__name__)
+        _cache["down_until"] = time.time() + DOWN_PAUSE_SECONDS
+        return []
+
+
 def status() -> dict:
     """Small health report for /api/library/status. Never raises."""
     settings = get_settings()

@@ -104,6 +104,12 @@ def library_status() -> dict:
     return kb.status()
 
 
+@app.get("/api/library/parts")
+def library_parts() -> list[dict]:
+    """Known plumbing parts for the 'pick your part' chips. Empty when the Library is off."""
+    return kb.parts()
+
+
 @app.get("/api/jobs")
 def jobs() -> list[dict]:
     return [{"id": j["id"], "name": j["name"], "verified": j["verified"]}
