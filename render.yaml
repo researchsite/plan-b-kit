@@ -19,5 +19,7 @@ services:
         sync: false
       - key: MS_INGEST_KEY
         sync: false
+      - key: PLUMBING_KB_URL   # optional; leave empty to keep the Library off
+        sync: false
       - key: DAILY_LIMIT_PER_IP
         value: "20"

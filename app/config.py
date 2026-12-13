@@ -28,6 +28,9 @@ class Settings:
     llm_model: str
     llm_timeout_seconds: float
     mock_llm: bool
+    kb_url: str
+    kb_timeout: float
+    kb_cache_seconds: int
     daily_limit_per_ip: int
     max_upload_bytes: int
     agent_shared_secret: str
@@ -49,6 +52,9 @@ def get_settings() -> Settings:
         llm_model=env("NEBIUS_MODEL_ID", ""),
         llm_timeout_seconds=min(float(env("LLM_TIMEOUT_SECONDS") or "14"), 15.0),
         mock_llm=env("MOCK_LLM", "0") == "1",
+        kb_url=(env("PLUMBING_KB_URL") or "").strip().rstrip("/"),
+        kb_timeout=float(env("PLUMBING_KB_TIMEOUT_SECONDS") or "3"),
+        kb_cache_seconds=int(env("PLUMBING_KB_CACHE_SECONDS") or "3600"),
         daily_limit_per_ip=int(env("DAILY_LIMIT_PER_IP", "20")),
         max_upload_bytes=int(env("MAX_UPLOAD_BYTES", str(4 * 1024 * 1024))),
         agent_shared_secret=env("AGENT_SHARED_SECRET", ""),
