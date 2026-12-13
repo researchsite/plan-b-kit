@@ -1,0 +1,175 @@
+{
+  "fixture_id": "moen_positemp_1222",
+  "brand": "Moen",
+  "model_series": "Posi-Temp single-handle shower valve",
+  "oem_part_number": "1222",
+  "part_number_verified": false,
+  "category": "shower_valve_cartridge",
+  "visual_identifiers": [
+    "Single lever handle with a hex set screw under a small cap",
+    "Cartridge has a brass stem with a plastic body and a U-shaped retaining clip at the valve front",
+    "Round escutcheon plate with two screws, or a threaded trim ring"
+  ],
+  "images": [
+    {
+      "image_id": "moen_positemp_1222_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Moen 1222 cartridge on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "moen_positemp_1222_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Moen 1222 cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "moen_positemp_1222_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Moen 1222 cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "moen_positemp_1222_broken_inside_valve",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_positemp_1222__broken_inside_valve.jpg",
+      "state": "BROKEN_INSIDE_VALVE",
+      "vision_description": "Cracked or snapped Moen 1222 cartridge, with part of the plastic or brass left inside the valve body.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_cartridge",
+      "task_name": "Replace a dripping or stiff shower cartridge",
+      "estimated_minutes": 60,
+      "happy_path_steps": [
+        "Shut off the water at the main valve or the shower's own stops, then open the shower to relieve pressure.",
+        "Pry off the handle cap, remove the set screw with the right hex key, and pull the handle off.",
+        "Unscrew the trim plate and set the screws in a cup so they do not vanish down a drain.",
+        "Pull the U-shaped retaining clip straight out with needle-nose pliers.",
+        "Grip the cartridge stem and pull it straight out, rocking it gently side to side if needed.",
+        "Compare the new cartridge with the old one, rub plumber's grease on its seals, and push it in the same way round as the old one.",
+        "Replace the clip, trim and handle. Turn the water on slowly and test hot and cold before you put everything back."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "seized_cartridge",
+          "title": "Cartridge will not pull out",
+          "description": "Mineral buildup glues the cartridge into the brass valve body. Pliers only twist and chew the plastic stem.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Stem feels solid with no give",
+            "White crust on the old cartridge you can see at the opening"
+          ],
+          "point_of_no_return_warning": "Do not pry against or hammer the valve body. A cracked body inside the wall means opening the wall.",
+          "contingency_steps": [
+            "Spray penetrating oil on the metal around the cartridge only and wait 15 minutes. Keep it off the plastic seals.",
+            "Fit the matching puller over the stem and tighten its screw slowly so the cartridge slides out straight.",
+            "Twist the puller a little left and right as it comes out. Never lever against the valve body.",
+            "If the puller is not enough after two careful tries, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "moen_104421_puller",
+            "ona_cartridge_puller",
+            "penetrating_oil"
+          ]
+        },
+        {
+          "failure_id": "snapped_stem",
+          "title": "Cartridge stem snaps off",
+          "description": "A brittle plastic stem breaks and the body stays in the wall.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Stem flexes or clicks when you grip it"
+          ],
+          "point_of_no_return_warning": "Do not dig into the body with a screwdriver. Scratched brass means the new seals will leak for good.",
+          "contingency_steps": [
+            "Use the puller on the broken body, not on the stub.",
+            "Hook the edge of the body with a 90-degree pick and lift it out.",
+            "Clean the valve body walls gently and check them for scratches before the new cartridge goes in."
+          ],
+          "rescue_tool_ids": [
+            "moen_104421_puller",
+            "oring_pick_set_90"
+          ]
+        },
+        {
+          "failure_id": "hot_cold_reversed",
+          "title": "Hot and cold come out swapped",
+          "description": "The cartridge went in rotated 180 degrees from the old one. In some valves this raises the risk of a scald.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Turning the handle toward hot gives cold",
+            "Water is hotter than the handle position suggests"
+          ],
+          "point_of_no_return_warning": "Stop using the shower and fix the cartridge direction before anyone showers. Do not leave it for later.",
+          "contingency_steps": [
+            "Turn the water off, remove the clip and cartridge, and turn the cartridge so it matches the way the old one faced.",
+            "Test the water at the tub spout with your hand before anyone steps in."
+          ],
+          "rescue_tool_ids": [
+            "needle_nose_pliers"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "replacement_cartridge_exact",
+          "tier": "MANDATORY",
+          "why": "Get the exact match."
+        },
+        {
+          "tool_id": "hex_key_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "needle_nose_pliers",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_grease_nsf61",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "moen_104421_puller",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "A seized cartridge is the most common way this job stalls."
+        },
+        {
+          "tool_id": "oring_pick_set_90",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "penetrating_oil",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "ona_cartridge_puller",
+          "tier": "CONTINGENCY_ONLY",
+          "why": "Backup if the first puller does not grip."
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water keeps flowing after you shut off the valve's own stops or the main shutoff.",
+        "You find rot, mold or a leaking pipe behind the wall or access panel.",
+        "The valve body or the pipes connected to it move, crack or leak when you apply force.",
+        "You are not sure the water is fully off."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "fixture_id": "pfister_0x8_jx8",
+  "brand": "Pfister",
+  "model_series": "0X8 / JX8 pressure-balance shower cartridge family",
+  "oem_part_number": "0X8",
+  "part_number_verified": false,
+  "category": "shower_valve_cartridge",
+  "visual_identifiers": [
+    "Single handle with a screw under a cap",
+    "Round trim plate",
+    "Plastic cartridge body with a brass-colored stem"
+  ],
+  "images": [
+    {
+      "image_id": "pfister_0x8_jx8_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/pfister_0x8_jx8__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Pfister 0X8 cartridge on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "pfister_0x8_jx8_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/pfister_0x8_jx8__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Pfister 0X8 cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "pfister_0x8_jx8_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/pfister_0x8_jx8__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Pfister 0X8 cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_cartridge",
+      "task_name": "Replace a Pfister pressure-balance cartridge",
+      "estimated_minutes": 60,
+      "happy_path_steps": [
+        "Shut off the water and open the shower to drain pressure.",
+        "Remove the handle and the trim plate.",
+        "Remove the cartridge retaining nut or clip.",
+        "Pull the cartridge straight out. Use a puller if it resists.",
+        "Clean any scale from the valve body with a damp cloth.",
+        "Fit the new cartridge in the same orientation and secure it.",
+        "Reassemble and test slowly."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "stripped_plastic_threads",
+          "title": "Plastic retaining nut strips",
+          "description": "Overtightening or scale damages a plastic nut or body thread.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Nut spins without gripping"
+          ],
+          "point_of_no_return_warning": "Do not keep forcing a stripped plastic thread. You will damage the valve body beyond a simple repair.",
+          "contingency_steps": [
+            "Stop and fit a new retaining nut from a matched kit.",
+            "If the body threads are stripped, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "screwdriver_set"
+          ]
+        },
+        {
+          "failure_id": "brittle_cartridge",
+          "title": "Old cartridge crumbles on removal",
+          "description": "Old plastic cracks and leaves pieces inside the body.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Cartridge cracks when you grip it",
+            "Loose plastic bits in the valve"
+          ],
+          "point_of_no_return_warning": "Do not push the pieces further in. Loose bits can block the new cartridge and the supply.",
+          "contingency_steps": [
+            "Hook the pieces out with a 90-degree pick and a flashlight.",
+            "Rinse the body before fitting the new cartridge."
+          ],
+          "rescue_tool_ids": [
+            "oring_pick_set_90",
+            "headlamp"
+          ]
+        },
+        {
+          "failure_id": "stuck_cartridge",
+          "title": "Cartridge will not slide out",
+          "description": "Mineral scale binds the cartridge.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Stem has no play"
+          ],
+          "point_of_no_return_warning": "Do not lever against the body or the wall.",
+          "contingency_steps": [
+            "Fit a universal puller and turn its screw slowly.",
+            "Rock the cartridge a little as it comes out."
+          ],
+          "rescue_tool_ids": [
+            "ona_cartridge_puller"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "replacement_cartridge_exact",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "hex_key_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_grease_nsf61",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "oring_pick_set_90",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "ona_cartridge_puller",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Confirm it fits before buying."
+        },
+        {
+          "tool_id": "headlamp",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "needle_nose_pliers",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water keeps flowing after you shut off the valve's own stops or the main shutoff.",
+        "You find rot, mold or a leaking pipe behind the wall or access panel.",
+        "The valve body or the pipes connected to it move, crack or leak when you apply force.",
+        "You are not sure the water is fully off."
+      ]
+    }
+  ]
+}

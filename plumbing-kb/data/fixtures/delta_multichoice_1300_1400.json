@@ -1,0 +1,179 @@
+{
+  "fixture_id": "delta_multichoice_1300_1400",
+  "brand": "Delta",
+  "model_series": "MultiChoice 1300/1400 series shower valve",
+  "oem_part_number": "RP46074",
+  "part_number_verified": false,
+  "category": "shower_valve_cartridge",
+  "visual_identifiers": [
+    "Large metal bonnet nut visible once the trim is off",
+    "Copper supply tubes soldered to the valve body behind the wall",
+    "Handle held by a set screw or a hex cap"
+  ],
+  "images": [
+    {
+      "image_id": "delta_multichoice_1300_1400_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_multichoice_1300_1400__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Delta 1300/1400 cartridge on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "delta_multichoice_1300_1400_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_multichoice_1300_1400__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Delta 1300/1400 cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "delta_multichoice_1300_1400_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_multichoice_1300_1400__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Delta 1300/1400 cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "delta_multichoice_1300_1400_broken_inside_valve",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_multichoice_1300_1400__broken_inside_valve.jpg",
+      "state": "BROKEN_INSIDE_VALVE",
+      "vision_description": "Cracked or snapped Delta 1300/1400 cartridge, with part of the plastic or brass left inside the valve body.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_cartridge",
+      "task_name": "Replace a 1300/1400 series cartridge",
+      "estimated_minutes": 90,
+      "happy_path_steps": [
+        "Shut off the water at the main or the valve's own stops and open the shower to relieve pressure.",
+        "Remove the handle and the trim plate.",
+        "Hold the valve body still with one hand and loosen the bonnet nut with a wrench held on the nut itself.",
+        "Lift off the bonnet and pull the cartridge out straight.",
+        "Check the seats and springs inside the valve, and replace them with the kit if they are worn or missing.",
+        "Install the new cartridge with its notch or tab aligned as the old one was, hand-tighten the bonnet nut, then snug it with a wrench.",
+        "Turn the water on slowly and test before you fit the trim."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "bonnet_nut_seized",
+          "title": "Bonnet nut will not break loose",
+          "description": "Mineral buildup or years of heat glue the nut to the body. More force with the wrench twists the whole valve.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Nut has green or white crust at the threads",
+            "Wrench rounds the corners"
+          ],
+          "point_of_no_return_warning": "If the valve body rotates, the copper supply tubes can kink or crack at their soldered joints inside the wall. Stop before force reaches the pipes.",
+          "contingency_steps": [
+            "Hold a second wrench on the valve body as backup, turning against the first.",
+            "Apply penetrating oil on the nut threads only, wait, and tap the nut sideways with a hammer handle to break scale.",
+            "If the corners round off, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "adjustable_wrench_pair",
+            "penetrating_oil"
+          ]
+        },
+        {
+          "failure_id": "supply_tube_twist",
+          "title": "Copper supply tubes twist or kink",
+          "description": "Torque from the wrench passes through the valve into the soldered tubes. A joint that cracks leaks inside the wall.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "You feel the valve move",
+            "A wet spot appears on drywall near the valve"
+          ],
+          "point_of_no_return_warning": "A moving valve or a wet patch behind the wall is the point of no return. Shut off the main water and call a plumber.",
+          "contingency_steps": [
+            "Shut off the main immediately if water appears.",
+            "Do not try to re-solder inside the wall yourself."
+          ],
+          "rescue_tool_ids": [
+            "adjustable_wrench_pair"
+          ]
+        },
+        {
+          "failure_id": "old_cartridge_stuck",
+          "title": "Cartridge will not slide out after the bonnet is off",
+          "description": "Scale locks the cartridge body inside the valve.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Cartridge shows crust where it meets the body",
+            "It twists but will not pull"
+          ],
+          "point_of_no_return_warning": "Do not pry the cartridge against the brass. A gouge in the seat means a new valve.",
+          "contingency_steps": [
+            "Use a cartridge puller made for your series.",
+            "Rock it gently in small turns as you pull.",
+            "Rinse out the valve body with water once it is free."
+          ],
+          "rescue_tool_ids": [
+            "delta_rp46074_tool",
+            "delta_rp19804_tool",
+            "oring_pick_set_90"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "replacement_cartridge_exact",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "adjustable_wrench_pair",
+          "tier": "MANDATORY",
+          "why": "One to turn, one to hold."
+        },
+        {
+          "tool_id": "hex_key_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_grease_nsf61",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "valve_seat_spring_kit",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "penetrating_oil",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "delta_rp46074_tool",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Verify the exact tool on Delta's site."
+        },
+        {
+          "tool_id": "oring_pick_set_90",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "delta_rp19804_tool",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water keeps flowing after you shut off the valve's own stops or the main shutoff.",
+        "You find rot, mold or a leaking pipe behind the wall or access panel.",
+        "The valve body or the pipes connected to it move, crack or leak when you apply force.",
+        "You are not sure the water is fully off.",
+        "The valve body turns when you loosen the bonnet nut."
+      ]
+    }
+  ]
+}

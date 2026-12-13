@@ -1,0 +1,164 @@
+{
+  "fixture_id": "toilet_wax_ring_flange",
+  "brand": "Generic",
+  "model_series": "Toilet wax ring and closet flange",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "toilet_flange",
+  "visual_identifiers": [
+    "Round ring at the floor under the toilet",
+    "Two T-shaped bolts holding the toilet down",
+    "Wax or foam ring between the toilet and the flange"
+  ],
+  "images": [
+    {
+      "image_id": "toilet_wax_ring_flange_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/toilet_wax_ring_flange__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new toilet closet flange on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "toilet_wax_ring_flange_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/toilet_wax_ring_flange__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "toilet closet flange seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "toilet_wax_ring_flange_broken_inside_valve",
+      "url": "https://example.com/plumbing-kb/placeholder/toilet_wax_ring_flange__broken_inside_valve.jpg",
+      "state": "BROKEN_INSIDE_VALVE",
+      "vision_description": "Cracked or snapped toilet closet flange, with part of the plastic or brass left inside the valve body.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_wax_ring",
+      "task_name": "Replace a toilet wax ring",
+      "estimated_minutes": 90,
+      "happy_path_steps": [
+        "Shut off the toilet supply, flush, and sponge or vacuum the tank and bowl dry.",
+        "Disconnect the supply line.",
+        "Remove the nuts from the closet bolts and lift the toilet straight up. Set it on towels.",
+        "Scrape off the old wax from the flange and the toilet horn.",
+        "Check the flange for cracks and check its height against the finished floor.",
+        "Fit new closet bolts, press the new wax ring onto the flange, and lower the toilet straight down on it.",
+        "Press down firmly and evenly, add washers and nuts, and tighten each side a little at a time until the toilet is snug. Do not overtighten.",
+        "Reconnect the supply, turn it on, flush, and check the base for leaks."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "closet_bolts_spin",
+          "title": "Closet bolts spin and will not unscrew",
+          "description": "A rusted bolt turns in the slot.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Bolt rotates with the nut",
+            "Nut will not move"
+          ],
+          "point_of_no_return_warning": "Do not wrench the toilet itself. Rocking can crack the porcelain or break the flange.",
+          "contingency_steps": [
+            "Hold the bolt head with pliers and turn the nut.",
+            "Cut the bolt between the nut and the flange with a mini hacksaw or an oscillating tool with a metal blade. Protect the porcelain with tape and cardboard."
+          ],
+          "rescue_tool_ids": [
+            "mini_hacksaw",
+            "oscillating_multitool",
+            "closet_bolt_set"
+          ]
+        },
+        {
+          "failure_id": "flange_too_low",
+          "title": "Flange sits below the finished floor",
+          "description": "New flooring raised the floor and left the flange low, so the wax ring cannot seal.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Toilet rocks",
+            "Water seeps at the base after flushing"
+          ],
+          "point_of_no_return_warning": "Do not stack extra wax rings to fill the gap. Use a spacer or extender for a real seal.",
+          "contingency_steps": [
+            "Fit a flange extender or spacer ring so the flange sits at or just above the floor.",
+            "Use new bolts that fit the extender."
+          ],
+          "rescue_tool_ids": [
+            "flange_extender_spacer",
+            "closet_bolt_set"
+          ]
+        },
+        {
+          "failure_id": "broken_flange",
+          "title": "Flange is cracked or broken",
+          "description": "Old plastic or cast iron splits and the bolt slots break away.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Bolt slot crumbles",
+            "Toilet wobbles"
+          ],
+          "point_of_no_return_warning": "Do not set the toilet on a broken flange. It will leak and rot the floor.",
+          "contingency_steps": [
+            "Fit a repair ring over the broken flange and screw it into the subfloor.",
+            "If the subfloor is soft or rotted, stop and call a pro."
+          ],
+          "rescue_tool_ids": [
+            "flange_repair_ring"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "wax_ring",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "closet_bolt_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "putty_knife",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "adjustable_wrench_pair",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "wet_dry_vac",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "flange_extender_spacer",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Take a flange measurement first."
+        },
+        {
+          "tool_id": "flange_repair_ring",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "mini_hacksaw",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "oscillating_multitool",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "The floor around the toilet feels soft or spongy.",
+        "The drain pipe below the flange is cracked or broken.",
+        "You see mold or rot under the toilet.",
+        "Sewer smell remains after you reseat it correctly."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# plumbing-kb: after-setup checklist
+
+## 1. Turn on GitHub Pages (one time)
+- [ ] Repo **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+- [ ] GitHub Pages on a *private* repo needs a paid plan. Make the repo public, or use a plan that allows it.
+- [ ] Push to `main` (or run **plumbing-kb deploy** from the Actions tab). Site: `https://<owner>.github.io/<repo>/`; JSON at `.../v1/fixtures_index.json`.
+- [ ] **Pages conflict check:** this repo had no other Pages workflow when this was added. A repo has only one Pages site. If you later add another Pages deployment (e.g. for the main app), it will replace this one. Merge them into one artifact.
+
+## 2. Replace placeholder images
+- [ ] Every image URL is a placeholder (`https://example.com/plumbing-kb/placeholder/...`) tagged `needs_url_verification: true`.
+- [ ] For each: find a photo you may use, set `url`, `source_license`, `source_url`, `source_author` (required for CC BY-SA), and remove the flag.
+- [ ] `python plumbing-kb/scripts/check_links.py` (add `--strict` once all are real). The weekly workflow `plumbing-kb link check` runs it every Monday 06:00 UTC.
+
+## 3. Verify the facts
+- [ ] `part_number_verified` is `false` on all fixtures. Confirm each part number with the manufacturer, then set it to `true`.
+- [ ] Confirm the tools flagged `needs_verification` in `tools_catalog.json` (Moen 104421, Delta RP46074 / RP19804) and that each fits the cartridge it is listed for.
+- [ ] Review `avg_cost_usd` (rough estimates).
+- [ ] Have someone who does plumbing read every `point_of_no_return_warning` and `contingency_steps`.
+
+## 4. Mine more failure modes (optional)
+- [ ] Download the DIY Stack Exchange data dump (Posts.xml) from the Stack Exchange data dump on archive.org.
+- [ ] `python plumbing-kb/scripts/mine_stackexchange.py Posts.xml --limit 20` (set `GEMINI_API_KEY` or `OPENAI_API_KEY`; or `--no-llm`).
+- [ ] Review `data/candidates/*.json`. Merge good ones by hand into a fixture, keeping attribution. Delete the rest.
+
+## 5. Try the demo app locally
+- [ ] `cd plumbing-kb && pip install -r requirements.txt && cp app/.env.example app/.env`
+- [ ] Add one API key to `app/.env` (never commit it; it is gitignored).
+- [ ] `uvicorn app.main:app --reload` then open http://127.0.0.1:8000. Without a key it is in DEMO mode.
+- [ ] To read data from the live site instead of local files, set `KB_BASE_URL=https://<owner>.github.io/<repo>` in `app/.env`.
+
+## 6. Nice to have
+- [ ] Add more fixtures (use the schema; keep the safety rules).
+- [ ] Add a short `CHANGELOG.md` line in the main project when this is announced (kept out of this commit to avoid touching existing files).

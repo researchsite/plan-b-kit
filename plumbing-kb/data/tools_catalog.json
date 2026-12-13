@@ -1,0 +1,295 @@
+{
+  "catalog_version": "1.0.0",
+  "tools": [
+    {
+      "tool_id": "ona_cartridge_puller",
+      "canonical_name": "Ona-style universal single-handle cartridge puller",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 25,
+      "notes": "Grips a seized cartridge and pulls it straight out with a threaded screw. Confirm it fits your cartridge before buying."
+    },
+    {
+      "tool_id": "moen_104421_puller",
+      "canonical_name": "Moen 104421 cartridge puller",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 20,
+      "notes": "Moen's own puller for 1200/1222/1225-style cartridges.",
+      "needs_verification": true
+    },
+    {
+      "tool_id": "delta_rp46074_tool",
+      "canonical_name": "Delta RP46074 cartridge tool",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 12,
+      "notes": "Listed by the project owner as a Delta rescue tool. Confirm the exact tool and fit on Delta's site before buying.",
+      "needs_verification": true
+    },
+    {
+      "tool_id": "delta_rp19804_tool",
+      "canonical_name": "Delta RP19804 cartridge tool",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 15,
+      "notes": "Listed by the project owner as a Delta rescue tool. Confirm the exact tool and fit on Delta's site before buying.",
+      "needs_verification": true
+    },
+    {
+      "tool_id": "ferrule_puller",
+      "canonical_name": "Compression sleeve (ferrule) puller",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 25,
+      "notes": "Pulls a stuck brass sleeve off copper pipe without cutting into the wall."
+    },
+    {
+      "tool_id": "oring_pick_set_90",
+      "canonical_name": "90-degree O-ring pick set",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Hooks a seal or retaining clip out of a tight valve body without scratching the brass."
+    },
+    {
+      "tool_id": "basin_wrench",
+      "canonical_name": "Basin wrench",
+      "category": "hand_tool",
+      "rentable": true,
+      "avg_cost_usd": 15,
+      "notes": "Reaches nuts in tight spots behind a sink or tank."
+    },
+    {
+      "tool_id": "pipe_nipple_extractor",
+      "canonical_name": "Internal pipe nipple extractor",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 20,
+      "notes": "Grips the inside of a broken threaded fitting so it can be backed out."
+    },
+    {
+      "tool_id": "mini_hacksaw",
+      "canonical_name": "Mini hacksaw with flush-cut blade",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 10,
+      "notes": "Cuts a seized nut or bolt in a space too tight for a full saw."
+    },
+    {
+      "tool_id": "oscillating_multitool",
+      "canonical_name": "Oscillating multi-tool with metal blade",
+      "category": "power_tool",
+      "rentable": true,
+      "avg_cost_usd": 60,
+      "notes": "Cuts seized bolts and nuts close to the surface."
+    },
+    {
+      "tool_id": "plumbers_grease_nsf61",
+      "canonical_name": "NSF-61 silicone plumber's grease",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Safe for drinking-water fittings. Use it on O-rings and cartridge seals."
+    },
+    {
+      "tool_id": "penetrating_oil",
+      "canonical_name": "Penetrating oil",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Keep it off rubber seals and away from anything that touches drinking water inside the valve once you reassemble."
+    },
+    {
+      "tool_id": "adjustable_wrench_pair",
+      "canonical_name": "Two 10-inch adjustable wrenches",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 25,
+      "notes": "One turns the nut, one holds the fitting so the pipe cannot twist."
+    },
+    {
+      "tool_id": "channel_lock_pliers",
+      "canonical_name": "Slip-joint (channel-type) pliers",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 15
+    },
+    {
+      "tool_id": "needle_nose_pliers",
+      "canonical_name": "Needle-nose pliers",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "For pulling retaining clips."
+    },
+    {
+      "tool_id": "screwdriver_set",
+      "canonical_name": "Screwdriver set (flat and Phillips)",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 12
+    },
+    {
+      "tool_id": "hex_key_set",
+      "canonical_name": "Hex (Allen) key set, inch and metric",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Most handle set screws are hex."
+    },
+    {
+      "tool_id": "ptfe_tape",
+      "canonical_name": "PTFE thread seal tape",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 2
+    },
+    {
+      "tool_id": "plumbers_putty",
+      "canonical_name": "Plumber's putty",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 4,
+      "notes": "Seals a basket strainer flange. Check the strainer maker's instructions for your sink material."
+    },
+    {
+      "tool_id": "tubing_cutter",
+      "canonical_name": "Copper tubing cutter",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 12
+    },
+    {
+      "tool_id": "deburring_tool",
+      "canonical_name": "Pipe deburring tool",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Smooths the inside edge of a cut pipe so seals are not nicked."
+    },
+    {
+      "tool_id": "braided_supply_line",
+      "canonical_name": "Braided stainless supply line (new)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Always use a new one. Match the length and the end fittings to your shutoff valve and fixture."
+    },
+    {
+      "tool_id": "compression_fitting_set",
+      "canonical_name": "Replacement compression nut and sleeve set",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 6,
+      "notes": "Match the pipe size. Do not reuse an old sleeve."
+    },
+    {
+      "tool_id": "flange_repair_ring",
+      "canonical_name": "Closet flange repair ring (stainless or reinforced)",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 15,
+      "notes": "Reinforces a cracked or broken toilet flange."
+    },
+    {
+      "tool_id": "flange_extender_spacer",
+      "canonical_name": "Closet flange extender / spacer ring",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Raises a flange that sits too low after new flooring."
+    },
+    {
+      "tool_id": "closet_bolt_set",
+      "canonical_name": "Toilet closet bolt set (new)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 5
+    },
+    {
+      "tool_id": "wax_ring",
+      "canonical_name": "New toilet wax ring",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 6,
+      "notes": "Never reuse the old one."
+    },
+    {
+      "tool_id": "wet_dry_vac",
+      "canonical_name": "Wet/dry shop vacuum",
+      "category": "hand_tool",
+      "rentable": true,
+      "avg_cost_usd": 60,
+      "notes": "Gets the last water out of a tank or a drain."
+    },
+    {
+      "tool_id": "bucket_and_towels",
+      "canonical_name": "Bucket and old towels",
+      "category": "safety_prep",
+      "rentable": false,
+      "avg_cost_usd": 5
+    },
+    {
+      "tool_id": "headlamp",
+      "canonical_name": "Headlamp or work light",
+      "category": "safety_prep",
+      "rentable": false,
+      "avg_cost_usd": 15
+    },
+    {
+      "tool_id": "putty_knife",
+      "canonical_name": "Putty knife / scraper",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 6
+    },
+    {
+      "tool_id": "strainer_nut_wrench",
+      "canonical_name": "Basket strainer locknut wrench",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 15,
+      "notes": "Grips the locknut under the sink when pliers slip."
+    },
+    {
+      "tool_id": "slip_joint_washer_set",
+      "canonical_name": "Slip-joint washer and nut set",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 5,
+      "notes": "Fresh washers for the trap and tailpiece."
+    },
+    {
+      "tool_id": "replacement_cartridge_exact",
+      "canonical_name": "Exact-match replacement cartridge",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 30,
+      "notes": "Bring the old cartridge to the store and compare side by side."
+    },
+    {
+      "tool_id": "valve_seat_spring_kit",
+      "canonical_name": "Valve seats-and-springs kit (matched to the valve)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Replace seats and springs together with the cartridge on valves that use them."
+    },
+    {
+      "tool_id": "fluidmaster_400a_fill_valve",
+      "canonical_name": "Fluidmaster 400A toilet fill valve",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 12
+    },
+    {
+      "tool_id": "quarter_turn_angle_stop",
+      "canonical_name": "Quarter-turn angle stop valve (new)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 10,
+      "notes": "Match the pipe size and the fixture connection."
+    }
+  ]
+}

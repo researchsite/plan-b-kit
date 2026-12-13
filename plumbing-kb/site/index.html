@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumbing Plan B Library</title>
+<meta name="description" content="Failure-first DIY plumbing knowledge base: what goes wrong mid-job and the cheap Plan B tool that rescues it. Also a static JSON API.">
+<style>
+:root{
+  --bg:#f6f1e9; --panel:#fffdf9; --ink:#241f1a; --muted:#6b6258; --line:#e2d8c8;
+  --accent:#c2410c; --accent-ink:#fff;
+  --t-must:#2563a8; --t-ins:#177a4a; --t-cont:#a16207;
+  --bad:#b42318; --bad-bg:#fdecea; --ok-bg:#e8f5ee; --warn-bg:#fff4d6; --blue-bg:#e6eef8;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16130f; --panel:#201b16; --ink:#f1eadf; --muted:#a79b8b; --line:#3a3229;
+    --accent:#f08a4b; --accent-ink:#1a1209;
+    --t-must:#7fb2ee; --t-ins:#5fd49a; --t-cont:#e8b93f;
+    --bad:#ff8f84; --bad-bg:#3a1f1c; --ok-bg:#16301f; --warn-bg:#352b12; --blue-bg:#18283b;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16130f; --panel:#201b16; --ink:#f1eadf; --muted:#a79b8b; --line:#3a3229;
+  --accent:#f08a4b; --accent-ink:#1a1209;
+  --t-must:#7fb2ee; --t-ins:#5fd49a; --t-cont:#e8b93f;
+  --bad:#ff8f84; --bad-bg:#3a1f1c; --ok-bg:#16301f; --warn-bg:#352b12; --blue-bg:#18283b; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 8px}
+h1{margin:0 0 4px;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.sub{margin:0;color:var(--muted);max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.stat b{color:var(--ink);font-size:1.05rem;margin-right:4px}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-top:12px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 260px;min-width:0;font:inherit;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--accent)}
+select,button{font:inherit;color:var(--ink)}
+select{padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--panel)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{color:var(--muted);font-size:.88rem;margin:14px 0 8px}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 20px}
+@media (max-width:760px){.dash{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 2px;font-size:1rem}
+.panel p.hint{margin:0 0 10px;color:var(--muted);font-size:.82rem}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:8px;align-items:center;margin:5px 0;font-size:.85rem;cursor:pointer;background:none;border:0;width:100%;text-align:left;padding:2px 0}
+.bar .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden;display:flex}
+.bar .seg-hi{background:var(--bad)}
+.bar .seg-lo{background:var(--t-cont)}
+.bar .seg-ins{background:var(--t-ins)}
+.bar .val{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar:hover .name{text-decoration:underline}
+.legend{display:flex;gap:12px;font-size:.78rem;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .brand{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card h3{margin:0;font-size:1.02rem;line-height:1.3}
+.thumb{height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--blue-bg),var(--blue-bg) 8px,transparent 8px,transparent 16px);border:1px dashed var(--line);font-size:.78rem;color:var(--muted);text-align:center;padding:4px}
+.meter{display:flex;gap:3px}
+.meter i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.meter i.hi{background:var(--bad)}.meter i.lo{background:var(--t-cont)}
+.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--blue-bg);color:var(--t-must);white-space:nowrap}
+.tag.warn{background:var(--warn-bg);color:var(--t-cont)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.ok{background:var(--ok-bg);color:var(--t-ins)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+footer{padding:20px 0 50px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+code{background:var(--blue-bg);padding:1px 6px;border-radius:5px;font-size:.88em}
+/* detail */
+dialog{border:0;padding:0;border-radius:16px;max-width:min(900px,calc(100vw - 16px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dhead{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dhead h2{margin:0 0 4px;font-size:1.25rem}
+.dhead .meta{justify-content:flex-start}
+.close{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;cursor:pointer;align-self:flex-start}
+.dbody{padding:16px 18px 24px;max-height:calc(100vh - 110px);overflow:auto}
+.sec{margin:0 0 22px}
+.sec h3{margin:0 0 8px;font-size:1.02rem}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.photo{border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:.8rem;background:var(--panel)}
+.photo .thumb{height:60px;margin-bottom:6px}
+.path{display:flex;align-items:flex-start;overflow-x:auto;padding:6px 2px 10px;gap:0}
+.node{flex:0 0 112px;text-align:center;position:relative;font-size:.76rem;color:var(--muted);padding:0 4px}
+.node::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.node:first-child::before{display:none}
+.node .dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;margin:0 auto 6px;background:var(--t-must);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.node.end .dot{background:var(--t-ins)}
+.fork{display:flex;align-items:center;gap:8px;margin:2px 0 10px;color:var(--bad);font-weight:600;font-size:.9rem}
+.fork::before,.fork::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--bad) 0 6px,transparent 6px 12px)}
+.fails{display:grid;gap:12px}
+.fail{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;background:var(--panel);padding:12px 14px}
+.fail.high{border-left-color:var(--bad)}
+.fail h4{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fail p{margin:4px 0}
+.pnr{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 10px;font-size:.9rem;margin:8px 0}
+.pnr b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.fail ol{margin:6px 0 8px 20px;padding:0}
+.rescue{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tier{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel)}
+.tier h4{margin:0 0 6px;font-size:.88rem}
+.tier.MANDATORY h4{color:var(--t-must)}
+.tier.PRE_JOB_INSURANCE{border-color:var(--t-ins);background:var(--ok-bg)}
+.tier.PRE_JOB_INSURANCE h4{color:var(--t-ins)}
+.tier.CONTINGENCY_ONLY h4{color:var(--t-cont)}
+.tier ul{margin:0;padding:0;list-style:none;font-size:.88rem}
+.tier li{padding:3px 0;border-top:1px solid var(--line)}
+.tier li:first-child{border-top:0}
+.tier small{color:var(--muted);display:block}
+.pro{background:var(--bad-bg);border:2px solid var(--bad);border-radius:12px;padding:10px 14px}
+.pro h3{color:var(--bad);margin-top:0}
+.pro ul{margin:0 0 0 18px;padding:0}
+.links a{color:var(--accent)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Plumbing <span>Plan B</span> Library</h1>
+    <p class="sub">What usually goes wrong halfway through a plumbing repair, and the cheap tool that rescues it. Search a faucet, valve or toilet part and see the trouble spots before you start.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </header>
+
+  <div class="controls">
+    <div class="searchrow">
+      <label class="sr" for="q">Search</label>
+      <input id="q" type="search" placeholder="Search: moen, stuck cartridge, wax ring, puller…  (press / to focus)" autocomplete="off">
+      <label class="sr" for="sort">Sort</label>
+      <select id="sort" aria-label="Sort">
+        <option value="risk">Most things that go wrong</option>
+        <option value="cost">Cheapest Plan B kit</option>
+        <option value="time">Quickest job</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <section class="dash" aria-label="Charts">
+    <div class="panel">
+      <h2>Where jobs go wrong</h2>
+      <p class="hint">Failure modes per part. Red = likely to happen. Click a bar to open it.</p>
+      <div id="chart-fail"></div>
+      <div class="legend"><span><i style="background:var(--bad)"></i>likely</span><span><i style="background:var(--t-cont)"></i>less likely</span></div>
+    </div>
+    <div class="panel">
+      <h2>Plan B tools you'll buy most</h2>
+      <p class="hint">How many of these jobs list the tool as cheap insurance. Cost is a rough US price.</p>
+      <div id="chart-tools"></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No match. Try a brand, a part number, or a problem like "stuck" or "leak".</div>
+  </main>
+
+  <footer>
+    <p><b>Use it as an API.</b> Everything here is static JSON: <a href="v1/fixtures_index.json">fixtures_index.json</a> ·
+    <a href="v1/failures.json">failures.json</a> · <a href="v1/tools_catalog.json">tools_catalog.json</a> ·
+    <a href="v1/image_manifest.json">image_manifest.json</a> · <a href="v1/meta.json">meta.json</a> · <a href="llms.txt">llms.txt</a>.
+    One fixture: <code>v1/fixtures/&lt;fixture_id&gt;.json</code>.</p>
+    <p>General guidance, not professional advice. If you smell gas, or the job touches gas lines, electrical or structural work, stop and call a licensed pro. Part numbers marked “unverified” come from general knowledge: check them with the maker. Prices are rough estimates.</p>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dhead">
+    <div><h2 id="dlg-title"></h2><div id="dlg-sub" class="meta"></div></div>
+    <button class="close" id="dlg-close" type="button">Close</button>
+  </div>
+  <div class="dbody" id="dlg-body"></div>
+</dialog>
+
+<script>
+"use strict";
+// Plain JS, no build. Server/JSON text is only ever inserted with textContent.
+var BASE = "v1/";
+var STATE = { index: [], tools: {}, meta: null, cat: "all", q: "", sort: "risk" };
+var CAT_LABEL = {
+  shower_valve_cartridge: "Shower valve", faucet_cartridge: "Faucet", supply_stop_valve: "Shutoff valve",
+  toilet_flange: "Toilet seal", toilet_fill_valve: "Toilet tank", sink_drain: "Sink drain"
+};
+var TIER_LABEL = {
+  MANDATORY: "You need these", PRE_JOB_INSURANCE: "Plan B: buy these on the same trip", CONTINGENCY_ONLY: "Only if it goes wrong"
+};
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function $(id) { return document.getElementById(id); }
+function partLabel(num, verified) {
+  if (/^N\/A/.test(num)) return "Generic part";
+  return "Part " + num + (verified ? "" : " (unverified)");
+}
+function money(n) { return "$" + (Math.round(n * 100) / 100).toString().replace(/\.0+$/, ""); }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+function getJSON(path) {
+  return fetch(path).then(function (r) { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); });
+}
+
+function init() {
+  Promise.all([getJSON(BASE + "fixtures_index.json"), getJSON(BASE + "tools_catalog.json"), getJSON(BASE + "meta.json")])
+    .then(function (res) {
+      STATE.index = res[0];
+      res[1].tools.forEach(function (t) { STATE.tools[t.tool_id] = t; });
+      STATE.meta = res[2];
+      renderStats(); renderChips(); render();
+      if (location.hash.length > 1) openFixture(decodeURIComponent(location.hash.slice(1)), true);
+    })
+    .catch(function (e) {
+      var m = $("count"); m.textContent = "Could not load the data (" + e.message + "). If you opened this file directly, serve the folder with: python -m http.server";
+    });
+}
+
+function renderStats() {
+  var c = STATE.meta.counts, box = $("stats"); clear(box);
+  [["fixtures", c.fixtures, "parts"], ["failures", c.failure_modes, "things that go wrong"], ["tools", c.tools, "tools"]].forEach(function (s) {
+    var d = el("div", "stat"); d.appendChild(el("b", null, String(s[1]))); d.appendChild(document.createTextNode(s[2])); box.appendChild(d);
+  });
+}
+
+function renderChips() {
+  var box = $("chips"); clear(box);
+  var cats = ["all"]; STATE.index.forEach(function (f) { if (cats.indexOf(f.category) < 0) cats.push(f.category); });
+  cats.forEach(function (c) {
+    var b = el("button", "chip", c === "all" ? "All" : (CAT_LABEL[c] || c));
+    b.type = "button"; b.setAttribute("aria-pressed", String(STATE.cat === c));
+    b.addEventListener("click", function () { STATE.cat = c; renderChips(); render(); });
+    box.appendChild(b);
+  });
+}
+
+function filtered() {
+  var terms = STATE.q.toLowerCase().split(/\s+/).filter(Boolean);
+  var rows = STATE.index.filter(function (f) {
+    if (STATE.cat !== "all" && f.category !== STATE.cat) return false;
+    return terms.every(function (t) { return f.search_text.indexOf(t) >= 0; });
+  });
+  var s = STATE.sort;
+  rows.sort(function (a, b) {
+    if (s === "cost") return a.insurance_cost_usd - b.insurance_cost_usd;
+    if (s === "time") return a.estimated_minutes - b.estimated_minutes;
+    if (s === "name") return (a.brand + a.model_series).localeCompare(b.brand + b.model_series);
+    return b.failure_count - a.failure_count || b.high_likelihood_failures - a.high_likelihood_failures;
+  });
+  return rows;
+}
+
+function render() {
+  var rows = filtered();
+  $("count").textContent = rows.length + " of " + STATE.index.length + " parts";
+  $("empty").hidden = rows.length > 0;
+  renderGrid(rows); renderFailChart(rows); renderToolChart(rows);
+}
+
+function meter(row) {
+  var m = el("div", "meter"); m.setAttribute("role", "img");
+  m.setAttribute("aria-label", row.failure_count + " things can go wrong, " + row.high_likelihood_failures + " likely");
+  for (var i = 0; i < row.failure_count; i++) m.appendChild(el("i", i < row.high_likelihood_failures ? "hi" : "lo"));
+  return m;
+}
+
+function renderGrid(rows) {
+  var g = $("grid"); clear(g);
+  rows.forEach(function (f) {
+    var c = el("button", "card"); c.type = "button";
+    c.appendChild(el("div", "brand", f.brand + " · " + (CAT_LABEL[f.category] || f.category)));
+    c.appendChild(el("h3", null, f.model_series));
+    c.appendChild(el("div", "thumb", f.thumbnail.needs_url_verification ? "photo coming soon" : "photo"));
+    c.appendChild(meter(f));
+    var m1 = el("div", "meta");
+    m1.appendChild(el("span", null, f.failure_count + " ways it can go wrong"));
+    m1.appendChild(el("span", null, "~" + f.estimated_minutes + " min"));
+    c.appendChild(m1);
+    var m2 = el("div", "meta");
+    m2.appendChild(el("span", "tag ok", "Plan B kit ≈ " + money(f.insurance_cost_usd)));
+    m2.appendChild(el("span", f.part_number_verified || /^N\/A/.test(f.oem_part_number) ? "tag" : "tag warn", partLabel(f.oem_part_number, f.part_number_verified)));
+    c.appendChild(m2);
+    c.addEventListener("click", function () { openFixture(f.fixture_id); });
+    g.appendChild(c);
+  });
+}
+
+function renderFailChart(rows) {
+  var box = $("chart-fail"); clear(box);
+  var max = Math.max.apply(null, rows.map(function (r) { return r.failure_count; }).concat([1]));
+  rows.forEach(function (r) {
+    var b = el("button", "bar"); b.type = "button";
+    b.appendChild(el("span", "name", r.model_series));
+    var t = el("span", "track");
+    var hi = el("span", "seg-hi"); hi.style.width = (r.high_likelihood_failures / max * 100) + "%";
+    var lo = el("span", "seg-lo"); lo.style.width = ((r.failure_count - r.high_likelihood_failures) / max * 100) + "%";
+    t.appendChild(hi); t.appendChild(lo); b.appendChild(t);
+    b.appendChild(el("span", "val", String(r.failure_count)));
+    b.addEventListener("click", function () { openFixture(r.fixture_id); });
+    box.appendChild(b);
+  });
+}
+
+function renderToolChart(rows) {
+  var box = $("chart-tools"); clear(box);
+  var counts = {};
+  rows.forEach(function (r) { r.insurance_tool_ids.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+  var ids = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 8);
+  var max = Math.max.apply(null, ids.map(function (i) { return counts[i]; }).concat([1]));
+  ids.forEach(function (id) {
+    var t = STATE.tools[id]; if (!t) return;
+    var b = el("button", "bar"); b.type = "button";
+    b.appendChild(el("span", "name", t.canonical_name)); b.firstChild.title = t.canonical_name;
+    var tr = el("span", "track"); var s = el("span", "seg-ins"); s.style.width = (counts[id] / max * 100) + "%"; tr.appendChild(s); b.appendChild(tr);
+    b.appendChild(el("span", "val", counts[id] + " · " + money(t.avg_cost_usd)));
+    b.addEventListener("click", function () { $("q").value = t.canonical_name.split(" ").slice(0, 2).join(" "); STATE.q = $("q").value; render(); });
+    box.appendChild(b);
+  });
+  if (!ids.length) box.appendChild(el("p", "hint", "Nothing to chart."));
+}
+
+/* ---------- detail ---------- */
+function chip(text, cls) { return el("span", "tag " + (cls || ""), text); }
+
+function openFixture(id, fromHash) {
+  getJSON(BASE + "fixtures/" + encodeURIComponent(id) + ".json").then(function (fx) {
+    $("dlg-title").textContent = fx.brand + " " + fx.model_series;
+    var sub = $("dlg-sub"); clear(sub);
+    sub.appendChild(chip(partLabel(fx.oem_part_number, fx.part_number_verified), fx.part_number_verified || /^N\/A/.test(fx.oem_part_number) ? "" : "warn"));
+    sub.appendChild(chip(CAT_LABEL[fx.category] || fx.category));
+    var body = $("dlg-body"); clear(body);
+
+    var s1 = el("div", "sec"); s1.appendChild(el("h3", null, "How to recognise it"));
+    var ul = el("ul"); fx.visual_identifiers.forEach(function (v) { ul.appendChild(el("li", null, v)); }); s1.appendChild(ul);
+    var ph = el("div", "photos");
+    fx.images.forEach(function (im) {
+      var p = el("div", "photo");
+      p.appendChild(el("div", "thumb", im.needs_url_verification ? "photo coming soon" : "photo"));
+      p.appendChild(el("b", null, im.state.replace(/_/g, " ").toLowerCase()));
+      p.appendChild(el("div", null, im.vision_description));
+      ph.appendChild(p);
+    });
+    s1.appendChild(ph); body.appendChild(s1);
+
+    fx.tasks.forEach(function (t) { body.appendChild(renderTask(t)); });
+    var raw = el("p", "links"); var a = el("a", null, "Raw JSON for this part"); a.href = BASE + "fixtures/" + encodeURIComponent(id) + ".json"; raw.appendChild(a); body.appendChild(raw);
+
+    if (!$("dlg").open) $("dlg").showModal();
+    if (!fromHash) history.replaceState(null, "", "#" + encodeURIComponent(id));
+    body.scrollTop = 0;
+  }).catch(function (e) { $("count").textContent = "Could not open that part: " + e.message; });
+}
+
+function renderTask(t) {
+  var sec = el("div", "sec");
+  sec.appendChild(el("h3", null, t.task_name + " (about " + t.estimated_minutes + " min)"));
+
+  var path = el("div", "path"); path.setAttribute("role", "list");
+  t.happy_path_steps.forEach(function (s, i) {
+    var n = el("div", "node"); n.setAttribute("role", "listitem");
+    n.appendChild(el("div", "dot", String(i + 1))); n.appendChild(el("div", null, s)); path.appendChild(n);
+  });
+  var end = el("div", "node end"); end.appendChild(el("div", "dot", "✓")); end.appendChild(el("div", null, "Done")); path.appendChild(end);
+  sec.appendChild(path);
+
+  sec.appendChild(el("div", "fork", "Where it can go wrong, and the Plan B"));
+  var fails = el("div", "fails");
+  t.failure_modes.forEach(function (f) {
+    var c = el("div", "fail" + (f.likelihood === "high" ? " high" : ""));
+    var h = el("h4", null, f.title);
+    if (f.likelihood) h.appendChild(chip(f.likelihood + " chance", f.likelihood === "high" ? "bad" : f.likelihood === "medium" ? "warn" : ""));
+    c.appendChild(h);
+    c.appendChild(el("p", null, f.description));
+    if (f.warning_signs && f.warning_signs.length) c.appendChild(el("p", "meta", "Signs: " + f.warning_signs.join(" · ")));
+    var pnr = el("div", "pnr"); pnr.appendChild(el("b", null, "Point of no return")); pnr.appendChild(document.createTextNode(f.point_of_no_return_warning)); c.appendChild(pnr);
+    var ol = el("ol"); f.contingency_steps.forEach(function (s) { ol.appendChild(el("li", null, s)); }); c.appendChild(ol);
+    if (f.rescue_tool_ids && f.rescue_tool_ids.length) {
+      var r = el("div", "rescue");
+      f.rescue_tool_ids.forEach(function (id) { var tl = STATE.tools[id]; if (tl) r.appendChild(chip("🛟 " + tl.canonical_name + " · " + money(tl.avg_cost_usd), "ok")); });
+      c.appendChild(r);
+    }
+    fails.appendChild(c);
+  });
+  sec.appendChild(fails);
+
+  sec.appendChild(el("h3", null, "Shopping list by tier"));
+  var tiers = el("div", "tiers");
+  ["MANDATORY", "PRE_JOB_INSURANCE", "CONTINGENCY_ONLY"].forEach(function (tier) {
+    var items = t.tools.filter(function (x) { return x.tier === tier; });
+    if (!items.length) return;
+    var box = el("div", "tier " + tier); box.appendChild(el("h4", null, TIER_LABEL[tier]));
+    var ul = el("ul"), total = 0;
+    items.forEach(function (x) {
+      var tl = STATE.tools[x.tool_id]; var li = el("li", null, tl ? tl.canonical_name : x.tool_id);
+      if (tl) { total += tl.avg_cost_usd; li.appendChild(el("small", null, money(tl.avg_cost_usd) + (tl.rentable ? " · can rent" : "") + (tl.needs_verification ? " · verify fit" : "") + (x.why ? " · " + x.why : ""))); }
+      ul.appendChild(li);
+    });
+    box.appendChild(ul); box.appendChild(el("small", null, "≈ " + money(total))); tiers.appendChild(box);
+  });
+  sec.appendChild(tiers);
+
+  var pro = el("div", "pro"); pro.style.marginTop = "14px"; pro.appendChild(el("h3", null, "🚦 Stop and call a pro if…"));
+  var pl = el("ul"); t.stop_and_call_pro.forEach(function (s) { pl.appendChild(el("li", null, s)); }); pro.appendChild(pl); sec.appendChild(pro);
+  return sec;
+}
+
+$("q").addEventListener("input", function (e) { STATE.q = e.target.value; render(); });
+$("sort").addEventListener("change", function (e) { STATE.sort = e.target.value; render(); });
+$("dlg-close").addEventListener("click", function () { $("dlg").close(); });
+$("dlg").addEventListener("close", function () { history.replaceState(null, "", location.pathname + location.search); });
+$("dlg").addEventListener("click", function (e) { if (e.target === $("dlg")) $("dlg").close(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "/" && document.activeElement !== $("q") && !$("dlg").open) { e.preventDefault(); $("q").focus(); }
+});
+init();
+</script>
+</body>
+</html>

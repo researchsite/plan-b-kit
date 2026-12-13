@@ -21,3 +21,9 @@ fetch-agent/*.json
 .DS_Store
 .vscode/
 .idea/
+
+# plumbing-kb sub-project: build output and caches are not committed.
+# The bare `data/` rule above would also hide plumbing-kb/data/, so re-include it.
+plumbing-kb/dist/
+plumbing-kb/.cache/
+!plumbing-kb/data/

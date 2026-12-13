@@ -1,0 +1,154 @@
+{
+  "fixture_id": "fluidmaster_400a_fill_valve",
+  "brand": "Fluidmaster",
+  "model_series": "400A toilet fill valve",
+  "oem_part_number": "400A",
+  "part_number_verified": false,
+  "category": "toilet_fill_valve",
+  "visual_identifiers": [
+    "Tall plastic tower inside the toilet tank",
+    "Float cup that slides up and down the tower",
+    "Thin water line from the tower to the overflow tube"
+  ],
+  "images": [
+    {
+      "image_id": "fluidmaster_400a_fill_valve_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/fluidmaster_400a_fill_valve__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Fluidmaster 400A fill valve on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "fluidmaster_400a_fill_valve_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/fluidmaster_400a_fill_valve__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Fluidmaster 400A fill valve seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "fluidmaster_400a_fill_valve_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/fluidmaster_400a_fill_valve__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Fluidmaster 400A fill valve coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_fill_valve",
+      "task_name": "Replace a toilet fill valve and supply line",
+      "estimated_minutes": 45,
+      "happy_path_steps": [
+        "Shut off the toilet supply, flush, and sponge the tank dry.",
+        "Disconnect the supply line from the underside of the tank.",
+        "Unscrew the big plastic nut under the tank holding the old valve and lift the valve out.",
+        "Set the new valve's height with the twist-lock so the top sits at the height printed in the instructions.",
+        "Place the valve in the hole, tighten the plastic nut by hand with a little extra from pliers, and do not overtighten.",
+        "Clip the small refill tube onto the overflow tube.",
+        "Fit the new braided supply line, hand-tight plus a small extra turn, then turn the water on and check for leaks."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "tank_nut_spins",
+          "title": "Plastic locknut spins and will not loosen",
+          "description": "The tank nut turns the whole valve in the hole.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Whole valve spins with the nut",
+            "Nut won't budge"
+          ],
+          "point_of_no_return_warning": "Do not force it with a big wrench. Porcelain cracks under a sudden jolt.",
+          "contingency_steps": [
+            "Hold the valve base inside the tank while you turn the nut.",
+            "Use a basin wrench for the awkward angle.",
+            "If it still spins, cut the plastic nut with a mini hacksaw, taking care not to touch the porcelain."
+          ],
+          "rescue_tool_ids": [
+            "basin_wrench",
+            "mini_hacksaw"
+          ]
+        },
+        {
+          "failure_id": "leak_at_tank_base",
+          "title": "Water seeps at the tank underside",
+          "description": "The cone washer is crooked or the nut was overtightened or left loose.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Drips under the tank",
+            "Wet spot on the floor"
+          ],
+          "point_of_no_return_warning": "Do not keep tightening a leaking nut. Cracked porcelain means a new tank.",
+          "contingency_steps": [
+            "Shut off the water and unscrew the nut.",
+            "Reseat the washer straight and retighten gently."
+          ],
+          "rescue_tool_ids": [
+            "basin_wrench"
+          ]
+        },
+        {
+          "failure_id": "cross_threaded_supply",
+          "title": "Supply nut cross-threads",
+          "description": "The plastic thread on the valve strips if the nut is started crooked.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Nut feels tight after only one turn",
+            "Leaks from the nut"
+          ],
+          "point_of_no_return_warning": "Do not use PTFE tape on a washer-sealed connection to hide a bad thread. Back it off and restart.",
+          "contingency_steps": [
+            "Back the nut off and restart it by hand until it turns freely for several turns.",
+            "Use a fresh braided supply line."
+          ],
+          "rescue_tool_ids": [
+            "braided_supply_line"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "fluidmaster_400a_fill_valve",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "braided_supply_line",
+          "tier": "MANDATORY",
+          "why": "Always replace it, never reuse."
+        },
+        {
+          "tool_id": "channel_lock_pliers",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "basin_wrench",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "The tank nut is in a cramped space."
+        },
+        {
+          "tool_id": "mini_hacksaw",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "wet_dry_vac",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "adjustable_wrench_pair",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water still flows after the toilet's shutoff valve is closed.",
+        "The tank is cracked.",
+        "The shutoff valve leaks and will not hold."
+      ]
+    }
+  ]
+}

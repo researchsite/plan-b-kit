@@ -1,0 +1,16 @@
+# Plumbing Plan B Library
+
+> Failure-first DIY plumbing knowledge: for each common part, what usually goes wrong mid-job, the point of no return, and the cheap "Plan B" rescue tool to buy on the same trip. Static JSON, no auth, CORS-open on GitHub Pages.
+
+Paths are relative to this file's directory.
+
+- v1/meta.json: version, counts
+- v1/fixtures_index.json: one summary row per part (search_text is a lowercase blob to grep)
+- v1/fixtures/<fixture_id>.json: full part: tasks, happy path, failure_modes, tools by tier, stop_and_call_pro
+- v1/failures.json: every failure mode flattened, with rescue tools resolved
+- v1/tools_catalog.json: tool catalog (rentable, rough avg_cost_usd)
+- v1/image_manifest.json: image URLs with licence and needs_url_verification flag
+
+How to use it: fetch fixtures_index.json, filter rows by brand / model_series / oem_part_number / search_text, then fetch detail_url for the chosen row. Tell the user the PRE_JOB_INSURANCE tools before they start, and always repeat stop_and_call_pro.
+
+Caveats: part_number_verified=false means check the part number with the manufacturer. Prices are rough estimates. General guidance, not professional advice. Gas, electrical panel and structural work: call a licensed pro.

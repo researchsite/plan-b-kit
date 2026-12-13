@@ -1,0 +1,158 @@
+{
+  "fixture_id": "kohler_ritetemp_gp800820",
+  "brand": "Kohler",
+  "model_series": "Rite-Temp pressure-balancing valve and cartridge",
+  "oem_part_number": "GP800820",
+  "part_number_verified": false,
+  "category": "shower_valve_cartridge",
+  "visual_identifiers": [
+    "Round or square handle with a screw under a cap",
+    "Mixing valve behind a metal sleeve with a limit stop",
+    "Rite-Temp stamped on the trim or the valve"
+  ],
+  "images": [
+    {
+      "image_id": "kohler_ritetemp_gp800820_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/kohler_ritetemp_gp800820__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Kohler Rite-Temp cartridge on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "kohler_ritetemp_gp800820_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/kohler_ritetemp_gp800820__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Kohler Rite-Temp cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "kohler_ritetemp_gp800820_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/kohler_ritetemp_gp800820__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Kohler Rite-Temp cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_cartridge",
+      "task_name": "Replace a Rite-Temp cartridge",
+      "estimated_minutes": 90,
+      "happy_path_steps": [
+        "Shut off the water at the main or the valve's integral stops.",
+        "Remove the handle, trim and sleeve. Note how the limit stop is set.",
+        "Take out the retaining screw or clip that holds the cartridge.",
+        "Pull the cartridge out straight, rocking it gently.",
+        "Inspect the valve body for scale and clean it with a damp cloth.",
+        "Seat the new cartridge with the same orientation, secure it, and reset the limit stop as before.",
+        "Turn the water on slowly and test."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "stuck_pressure_unit",
+          "title": "Cartridge is frozen in the body",
+          "description": "Hard water scale locks the piston and body. Pliers shred the plastic.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Handle is gritty or stiff",
+            "Water temperature wanders"
+          ],
+          "point_of_no_return_warning": "Do not use heat from a torch or a heat gun. Plastic parts inside will melt and the valve will leak.",
+          "contingency_steps": [
+            "Soak the opening with white vinegar on a rag for 30 minutes.",
+            "Use a puller made for the cartridge and pull it slowly and straight.",
+            "If the body is gouged or scratched, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "ona_cartridge_puller",
+            "oring_pick_set_90"
+          ]
+        },
+        {
+          "failure_id": "limit_stop_misset",
+          "title": "Water gets too hot after reassembly",
+          "description": "The limit stop is not set back to the old position.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Hot side is hotter than before"
+          ],
+          "point_of_no_return_warning": "Do not leave the limit stop set where the water feels scalding. Fix it before anyone showers.",
+          "contingency_steps": [
+            "Shut the water off and reset the stop to a cooler setting.",
+            "Test with your hand at the spout first."
+          ],
+          "rescue_tool_ids": [
+            "hex_key_set"
+          ]
+        },
+        {
+          "failure_id": "debris_after_swap",
+          "title": "Spitting or low flow after the new cartridge",
+          "description": "Scale flakes from the body clog the new cartridge's screens.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Spitting water",
+            "Low flow on one side"
+          ],
+          "point_of_no_return_warning": "Do not keep running the shower with debris in the line. It scratches the new cartridge.",
+          "contingency_steps": [
+            "Shut off the water, remove the cartridge, and flush the valve body by briefly turning the water on into a bucket.",
+            "Reinstall and test."
+          ],
+          "rescue_tool_ids": [
+            "bucket_and_towels"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "replacement_cartridge_exact",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "hex_key_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_grease_nsf61",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "ona_cartridge_puller",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Confirm it fits before the job."
+        },
+        {
+          "tool_id": "oring_pick_set_90",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "headlamp",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "You are working in a dark wall cavity."
+        },
+        {
+          "tool_id": "needle_nose_pliers",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water keeps flowing after you shut off the valve's own stops or the main shutoff.",
+        "You find rot, mold or a leaking pipe behind the wall or access panel.",
+        "The valve body or the pipes connected to it move, crack or leak when you apply force.",
+        "You are not sure the water is fully off."
+      ]
+    }
+  ]
+}

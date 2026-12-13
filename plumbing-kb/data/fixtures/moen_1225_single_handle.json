@@ -1,0 +1,160 @@
+{
+  "fixture_id": "moen_1225_single_handle",
+  "brand": "Moen",
+  "model_series": "Magnum single-handle faucet and shower cartridge (1200/1225 family)",
+  "oem_part_number": "1225",
+  "part_number_verified": false,
+  "category": "faucet_cartridge",
+  "visual_identifiers": [
+    "Single lever handle",
+    "Cartridge has a brass-colored stem with two flat sides and a plastic or brass body",
+    "Retaining clip sits in a slot at the front of the valve"
+  ],
+  "images": [
+    {
+      "image_id": "moen_1225_single_handle_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_1225_single_handle__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Moen 1225 cartridge on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "moen_1225_single_handle_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_1225_single_handle__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Moen 1225 cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "moen_1225_single_handle_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_1225_single_handle__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Moen 1225 cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "moen_1225_single_handle_broken_inside_valve",
+      "url": "https://example.com/plumbing-kb/placeholder/moen_1225_single_handle__broken_inside_valve.jpg",
+      "state": "BROKEN_INSIDE_VALVE",
+      "vision_description": "Cracked or snapped Moen 1225 cartridge, with part of the plastic or brass left inside the valve body.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_cartridge",
+      "task_name": "Replace a leaking single-handle cartridge",
+      "estimated_minutes": 45,
+      "happy_path_steps": [
+        "Shut off the water at the shutoff valves or the main and open the faucet to drain it.",
+        "Remove the handle cap and set screw, then lift off the handle.",
+        "Unscrew the retaining nut or cap, if your model has one.",
+        "Pull the retaining clip out with pliers.",
+        "Grip the stem and pull the cartridge straight up and out.",
+        "Seat the new cartridge facing the same way, with its tabs lined up with the notches in the body.",
+        "Reinstall the clip, nut and handle. Turn the water on slowly and check for drips."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "stuck_cartridge",
+          "title": "Cartridge is welded in by mineral buildup",
+          "description": "Years of hard water lock the brass stem into the body. Pliers slip off the flats.",
+          "likelihood": "high",
+          "warning_signs": [
+            "White crust under the handle",
+            "Handle felt gritty for years"
+          ],
+          "point_of_no_return_warning": "Do not use a wrench on the faucet body or lever against the sink. You can crack the body or twist the supply lines.",
+          "contingency_steps": [
+            "Soak the area with white vinegar on a rag for 30 minutes to soften scale.",
+            "Fit the matching puller and turn its screw slowly until the cartridge moves.",
+            "Rock the cartridge a little as it comes up. Keep pulling straight."
+          ],
+          "rescue_tool_ids": [
+            "moen_104421_puller",
+            "ona_cartridge_puller"
+          ]
+        },
+        {
+          "failure_id": "clip_loss",
+          "title": "Retaining clip flies off and disappears",
+          "description": "The clip is spring steel and shoots into the sink or the cabinet.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Clip is rusty and brittle"
+          ],
+          "point_of_no_return_warning": "Do not reassemble without the clip. The cartridge can blow out under pressure.",
+          "contingency_steps": [
+            "Buy a replacement clip with the cartridge in the first place.",
+            "Cover the drain with a rag before you pull the clip."
+          ],
+          "rescue_tool_ids": [
+            "needle_nose_pliers"
+          ]
+        },
+        {
+          "failure_id": "wrong_cartridge",
+          "title": "New cartridge does not fit",
+          "description": "1200 and 1225 are look-alikes. A cartridge from another family has a different stem or body.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Stem is a different length",
+            "Tabs do not match the notches"
+          ],
+          "point_of_no_return_warning": "Do not force the new cartridge in. A forced cartridge cracks the body.",
+          "contingency_steps": [
+            "Take the old cartridge to the store and match them side by side.",
+            "Check the model stamped on the faucet body or the original paperwork if you have it."
+          ],
+          "rescue_tool_ids": [
+            "replacement_cartridge_exact"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "replacement_cartridge_exact",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "hex_key_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "needle_nose_pliers",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_grease_nsf61",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "moen_104421_puller",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Have it in hand before you open the faucet."
+        },
+        {
+          "tool_id": "oring_pick_set_90",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "ona_cartridge_puller",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water will not stop flowing after you close the shutoff valves.",
+        "The faucet body cracks or the supply lines twist in the cabinet.",
+        "You see leaks inside the wall or the cabinet floor is soft."
+      ]
+    }
+  ]
+}

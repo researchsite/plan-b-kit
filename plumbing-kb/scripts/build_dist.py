@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Compile plumbing-kb/data/ into the static API in plumbing-kb/dist/.
+
+Output (served as-is by GitHub Pages, so every file is a JSON endpoint):
+  dist/index.html                  search UI (from site/index.html)
+  dist/llms.txt                    plain-text pointer for AI agents
+  dist/v1/meta.json                version + counts
+  dist/v1/fixtures_index.json      one summary row per fixture (search-ready)
+  dist/v1/fixtures/<id>.json       full fixture
+  dist/v1/failures.json            every failure mode, flattened, with rescue tools resolved
+  dist/v1/tools_catalog.json       tool catalog
+  dist/v1/image_manifest.json      every image with license + verification flag
+
+Run from anywhere: python plumbing-kb/scripts/build_dist.py
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent  # plumbing-kb/
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from validate_kb import validate  # noqa: E402
+
+API_VERSION = "v1"
+TIER_ORDER = ["MANDATORY", "PRE_JOB_INSURANCE", "CONTINGENCY_ONLY"]
+
+
+def load(path: Path):
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_kb(root: Path = ROOT) -> tuple[dict, list[dict]]:
+    catalog = load(root / "data" / "tools_catalog.json")
+    fixtures = [load(p) for p in sorted((root / "data" / "fixtures").glob("*.json"))]
+    return catalog, fixtures
+
+
+def tool_lookup(catalog: dict) -> dict[str, dict]:
+    return {t["tool_id"]: t for t in catalog["tools"]}
+
+
+def insurance_tool_ids(fixture: dict) -> list[str]:
+    seen: list[str] = []
+    for task in fixture["tasks"]:
+        for ref in task["tools"]:
+            if ref["tier"] == "PRE_JOB_INSURANCE" and ref["tool_id"] not in seen:
+                seen.append(ref["tool_id"])
+    return seen
+
+
+def index_row(fixture: dict, tools: dict[str, dict]) -> dict:
+    fid = fixture["fixture_id"]
+    failures = [(t["task_id"], f) for t in fixture["tasks"] for f in t["failure_modes"]]
+    insurance = insurance_tool_ids(fixture)
+    thumb = next((i for i in fixture["images"] if i["state"] == "OEM_CLEAN"), fixture["images"][0])
+    search_bits = [
+        fixture["brand"], fixture["model_series"], fixture["oem_part_number"], fixture["category"].replace("_", " "),
+        *fixture["visual_identifiers"],
+        *[t["task_name"] for t in fixture["tasks"]],
+        *[f["title"] for _, f in failures],
+        *[tools[t]["canonical_name"] for t in insurance if t in tools],
+    ]
+    return {
+        "fixture_id": fid,
+        "brand": fixture["brand"],
+        "model_series": fixture["model_series"],
+        "oem_part_number": fixture["oem_part_number"],
+        "part_number_verified": fixture.get("part_number_verified", False),
+        "category": fixture["category"],
+        "visual_identifiers": fixture["visual_identifiers"],
+        "task_names": [t["task_name"] for t in fixture["tasks"]],
+        "estimated_minutes": max(t["estimated_minutes"] for t in fixture["tasks"]),
+        "failure_count": len(failures),
+        "high_likelihood_failures": sum(1 for _, f in failures if f.get("likelihood") == "high"),
+        "failure_titles": [f["title"] for _, f in failures],
+        "insurance_tool_ids": insurance,
+        "insurance_tool_names": [tools[t]["canonical_name"] for t in insurance if t in tools],
+        "insurance_cost_usd": round(sum(tools[t]["avg_cost_usd"] for t in insurance if t in tools), 2),
+        "thumbnail": {"url": thumb["url"], "state": thumb["state"], "needs_url_verification": bool(thumb.get("needs_url_verification"))},
+        "detail_url": f"fixtures/{fid}.json",
+        "search_text": " ".join(search_bits).lower(),
+    }
+
+
+def flatten_failures(fixtures: list[dict], tools: dict[str, dict]) -> list[dict]:
+    out = []
+    for fx in fixtures:
+        for task in fx["tasks"]:
+            for fm in task["failure_modes"]:
+                out.append({
+                    "fixture_id": fx["fixture_id"],
+                    "brand": fx["brand"],
+                    "model_series": fx["model_series"],
+                    "task_id": task["task_id"],
+                    "task_name": task["task_name"],
+                    **fm,
+                    "rescue_tools": [
+                        {"tool_id": t, "canonical_name": tools[t]["canonical_name"], "avg_cost_usd": tools[t]["avg_cost_usd"]}
+                        for t in fm.get("rescue_tool_ids", []) if t in tools
+                    ],
+                })
+    return out
+
+
+def image_manifest(fixtures: list[dict]) -> list[dict]:
+    return [{"fixture_id": fx["fixture_id"], **img} for fx in fixtures for img in fx["images"]]
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def build(root: Path = ROOT) -> Path:
+    errors, _ = validate(root)
+    if errors:
+        raise SystemExit("refusing to build: validation failed (run validate_kb.py)")
+
+    catalog, fixtures = load_kb(root)
+    tools = tool_lookup(catalog)
+    dist = root / "dist"
+    if dist.exists():  # clear contents, not the folder: a dev server may be holding it open (Windows)
+        for child in dist.iterdir():
+            shutil.rmtree(child) if child.is_dir() else child.unlink()
+    v1 = dist / API_VERSION
+
+    index = [index_row(fx, tools) for fx in fixtures]
+    write_json(v1 / "fixtures_index.json", index)
+    write_json(v1 / "tools_catalog.json", catalog)
+    write_json(v1 / "image_manifest.json", image_manifest(fixtures))
+    write_json(v1 / "failures.json", flatten_failures(fixtures, tools))
+    for fx in fixtures:
+        write_json(v1 / "fixtures" / f"{fx['fixture_id']}.json", fx)
+    write_json(v1 / "meta.json", {
+        "api_version": API_VERSION,
+        "catalog_version": catalog["catalog_version"],
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "counts": {
+            "fixtures": len(fixtures),
+            "failure_modes": sum(r["failure_count"] for r in index),
+            "tools": len(catalog["tools"]),
+            "images": sum(len(f["images"]) for f in fixtures),
+        },
+        "note": "General guidance, not professional advice. Part numbers marked part_number_verified=false must be checked with the manufacturer.",
+    })
+
+    for name in ("index.html", "llms.txt"):
+        src = root / "site" / name
+        if src.exists():
+            shutil.copy2(src, dist / name)
+    (dist / ".nojekyll").write_text("", encoding="utf-8")
+    return dist
+
+
+def main() -> int:
+    dist = build()
+    n = len(list((dist / API_VERSION / "fixtures").glob("*.json")))
+    print(f"built {dist} ({n} fixtures)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

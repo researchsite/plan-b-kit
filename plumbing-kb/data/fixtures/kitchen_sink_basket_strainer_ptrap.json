@@ -1,0 +1,159 @@
+{
+  "fixture_id": "kitchen_sink_basket_strainer_ptrap",
+  "brand": "Generic",
+  "model_series": "Kitchen sink basket strainer and slip-joint P-trap",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "sink_drain",
+  "visual_identifiers": [
+    "Round metal basket in the bottom of the sink",
+    "Large locknut and rubber gasket under the sink",
+    "Curved P-trap with two slip nuts"
+  ],
+  "images": [
+    {
+      "image_id": "kitchen_sink_basket_strainer_ptrap_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/kitchen_sink_basket_strainer_ptrap__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new kitchen basket strainer on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "kitchen_sink_basket_strainer_ptrap_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/kitchen_sink_basket_strainer_ptrap__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "kitchen basket strainer seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "kitchen_sink_basket_strainer_ptrap_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/kitchen_sink_basket_strainer_ptrap__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "kitchen basket strainer coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_basket_strainer",
+      "task_name": "Replace a leaking basket strainer and trap washers",
+      "estimated_minutes": 60,
+      "happy_path_steps": [
+        "Clear the cabinet and put a bucket under the trap.",
+        "Loosen the two slip nuts on the P-trap by hand and take the trap off. Empty it into the bucket.",
+        "Loosen the big locknut on the strainer from underneath.",
+        "Push the strainer up and out from the top. Scrape the old putty off the sink.",
+        "Roll fresh plumber's putty, press it around the flange of the new strainer, and seat it in the sink.",
+        "Fit the gasket, then the nut, from underneath. Tighten the nut so the putty squeezes out evenly. Wipe off the excess.",
+        "Rebuild the trap with new washers, bevel side facing the right way, and tighten the nuts by hand, plus a little more if it drips.",
+        "Run water and check all joints."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "locknut_seized",
+          "title": "Strainer locknut will not turn",
+          "description": "Corroded or putty-glued nut spins the whole strainer.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Strainer spins in the sink",
+            "Nut is rusted"
+          ],
+          "point_of_no_return_warning": "Do not wrench against the sink. Stainless steel dents and porcelain cracks.",
+          "contingency_steps": [
+            "Hold the strainer from above with a screwdriver in the grates.",
+            "Use a strainer wrench to grip the nut.",
+            "As a last resort, cut the old nut with a mini hacksaw or an oscillating tool, taking care not to touch the sink."
+          ],
+          "rescue_tool_ids": [
+            "strainer_nut_wrench",
+            "mini_hacksaw",
+            "oscillating_multitool"
+          ]
+        },
+        {
+          "failure_id": "trap_slip_nut_leak",
+          "title": "Trap leaks at the slip nut",
+          "description": "A washer is flipped, crooked or cross-threaded.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Drips from the nut",
+            "Slimy stain on the cabinet"
+          ],
+          "point_of_no_return_warning": "Do not wrap tape or caulk around a leaking slip joint. Rebuild it dry and aligned.",
+          "contingency_steps": [
+            "Take the joint apart, check the washer's bevel faces the fitting, and retighten by hand.",
+            "Replace worn washers and nuts with a fresh set."
+          ],
+          "rescue_tool_ids": [
+            "slip_joint_washer_set",
+            "channel_lock_pliers"
+          ]
+        },
+        {
+          "failure_id": "corroded_tailpiece",
+          "title": "Tailpiece or wall stub crumbles",
+          "description": "Old metal pipe is too thin to take a nut.",
+          "likelihood": "low",
+          "warning_signs": [
+            "Pipe flakes or dents when you tighten"
+          ],
+          "point_of_no_return_warning": "Do not force a wall stub. A broken pipe inside the wall means opening the wall.",
+          "contingency_steps": [
+            "Replace the tailpiece and the trap parts only.",
+            "If the pipe in the wall is damaged, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "slip_joint_washer_set"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "plumbers_putty",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "channel_lock_pliers",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "putty_knife",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "slip_joint_washer_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "strainer_nut_wrench",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "A seized locknut is the usual snag."
+        },
+        {
+          "tool_id": "mini_hacksaw",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "headlamp",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "oscillating_multitool",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water drains slowly even with the trap clean, or you hear gurgling.",
+        "The drain pipe in the wall is cracked or leaking.",
+        "Water backs up into the other side of the sink."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "fixture_id": "delta_monitor_1700",
+  "brand": "Delta",
+  "model_series": "Monitor 17 Series dual-function (temperature and volume) valve",
+  "oem_part_number": "RP46463",
+  "part_number_verified": false,
+  "category": "shower_valve_cartridge",
+  "visual_identifiers": [
+    "Single handle that controls both temperature and volume",
+    "Round trim with a hex set screw",
+    "Cartridge held by a metal retaining clip"
+  ],
+  "images": [
+    {
+      "image_id": "delta_monitor_1700_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_monitor_1700__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new Delta Monitor 17 series cartridge on a plain background: clean, unscratched, original seals in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "delta_monitor_1700_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_monitor_1700__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "Delta Monitor 17 series cartridge seen in place, handle or cover removed, no visible damage, normal wear only.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "delta_monitor_1700_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_monitor_1700__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "Delta Monitor 17 series cartridge coated with white or green mineral crust around the stem and seals, likely seized in place.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "delta_monitor_1700_broken_inside_valve",
+      "url": "https://example.com/plumbing-kb/placeholder/delta_monitor_1700__broken_inside_valve.jpg",
+      "state": "BROKEN_INSIDE_VALVE",
+      "vision_description": "Cracked or snapped Delta Monitor 17 series cartridge, with part of the plastic or brass left inside the valve body.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_cartridge",
+      "task_name": "Replace a Monitor 17 Series cartridge",
+      "estimated_minutes": 75,
+      "happy_path_steps": [
+        "Shut off the water and open the shower to drain pressure.",
+        "Remove the handle, the trim plate and the stop tube or sleeve, if your model has one.",
+        "Pull out the retaining clip with pliers.",
+        "Pull the cartridge out straight. Use a puller if it resists.",
+        "Look inside the valve body. Replace the rubber seats and springs if they are worn or missing.",
+        "Insert the new cartridge facing the same direction as the old one and fit the clip.",
+        "Reassemble, set the temperature limit stop as the old one was, and test slowly."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "seats_springs_left_behind",
+          "title": "Seats and springs stay in the wall",
+          "description": "A worn seat or spring falls into the valve body and blocks the new cartridge or leaks.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Water drips only when the shower is off",
+            "New cartridge does not seat fully"
+          ],
+          "point_of_no_return_warning": "Do not push a cartridge in on top of a missing or crooked seat. It can crack the brass inside.",
+          "contingency_steps": [
+            "Lift the old seats and springs out with a pick and replace them with a matched set.",
+            "Check that each seat is flat and each spring sits in its pocket."
+          ],
+          "rescue_tool_ids": [
+            "oring_pick_set_90",
+            "valve_seat_spring_kit"
+          ]
+        },
+        {
+          "failure_id": "calcified_cartridge",
+          "title": "Cartridge is stuck in the valve body",
+          "description": "Mineral scale keeps the cartridge from sliding out.",
+          "likelihood": "high",
+          "warning_signs": [
+            "White crust on the trim",
+            "Stem will not move"
+          ],
+          "point_of_no_return_warning": "Do not lever against the body or the wall. A cracked body means opening the wall.",
+          "contingency_steps": [
+            "Fit the matching puller and turn its screw slowly.",
+            "Rock the cartridge side to side as it comes out.",
+            "If a second try fails, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "delta_rp46074_tool",
+            "delta_rp19804_tool"
+          ]
+        },
+        {
+          "failure_id": "limit_stop_misset",
+          "title": "Hot water is too hot after the swap",
+          "description": "The temperature limit stop is set back in the wrong position.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Water at the hottest position is harder to bear than before"
+          ],
+          "point_of_no_return_warning": "Do not leave the stop set high. Scald risk goes up, especially for children.",
+          "contingency_steps": [
+            "Turn the water off and reset the stop to a cooler position.",
+            "Test at the tub spout with a hand, not a body part."
+          ],
+          "rescue_tool_ids": [
+            "hex_key_set"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "replacement_cartridge_exact",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "hex_key_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "needle_nose_pliers",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_grease_nsf61",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "valve_seat_spring_kit",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Buy with the cartridge. Matching seats are cheap."
+        },
+        {
+          "tool_id": "oring_pick_set_90",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "delta_rp46074_tool",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Verify the right tool for your series."
+        },
+        {
+          "tool_id": "delta_rp19804_tool",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water keeps flowing after you shut off the valve's own stops or the main shutoff.",
+        "You find rot, mold or a leaking pipe behind the wall or access panel.",
+        "The valve body or the pipes connected to it move, crack or leak when you apply force.",
+        "You are not sure the water is fully off."
+      ]
+    }
+  ]
+}
