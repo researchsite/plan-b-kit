@@ -68,7 +68,16 @@
           "rescue_tool_ids": [
             "ferrule_puller",
             "tubing_cutter",
-            "deburring_tool"
+            "deburring_tool",
+            "locking_pliers"
+          ],
+          "sources": [
+            {
+              "source_title": "Angle stop nut and ferrule stuck in the ferrule remover tool",
+              "source_url": "https://diy.stackexchange.com/questions/303840/angle-stop-nut-and-ferrule-stuck-in-the-ferrule-remover-tool",
+              "source_author": "WestCoastProjects",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         },
         {
@@ -102,6 +111,35 @@
             "Call a plumber or the water utility to shut off at the street."
           ],
           "rescue_tool_ids": []
+        },
+        {
+          "failure_id": "ferrule_puller_wrong_or_failing",
+          "title": "The sleeve puller does not fit or bends under load",
+          "description": "A ferrule puller bought for the wrong thread system can bind on the nut. Even a correct one can strain and bend on old, tight sleeves.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The nut will not release from the tool",
+            "The tool's lever arm flexes"
+          ],
+          "point_of_no_return_warning": "Do not crank so hard that you twist the copper pipe inside the wall. If the pipe moves, stop and shut off the main water.",
+          "contingency_steps": [
+            "Check the tool's thread size matches your nut before you buy.",
+            "A lubricant, locking pliers and a stronger tool with a thicker lever arm worked for one DIYer on 1970s-era sleeves.",
+            "Try a different brand of puller if the first one binds. Fit matters, brand does not."
+          ],
+          "rescue_tool_ids": [
+            "ferrule_puller",
+            "penetrating_oil",
+            "locking_pliers"
+          ],
+          "sources": [
+            {
+              "source_title": "Angle stop nut and ferrule stuck in the ferrule remover tool",
+              "source_url": "https://diy.stackexchange.com/questions/303840/angle-stop-nut-and-ferrule-stuck-in-the-ferrule-remover-tool",
+              "source_author": "WestCoastProjects",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
         }
       ],
       "tools": [
@@ -139,6 +177,10 @@
           "tool_id": "braided_supply_line",
           "tier": "CONTINGENCY_ONLY",
           "why": "If the old line is damaged."
+        },
+        {
+          "tool_id": "locking_pliers",
+          "tier": "CONTINGENCY_ONLY"
         }
       ],
       "stop_and_call_pro": [

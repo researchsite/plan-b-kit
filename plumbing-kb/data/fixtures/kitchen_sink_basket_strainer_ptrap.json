@@ -85,11 +85,27 @@
           "point_of_no_return_warning": "Do not wrap tape or caulk around a leaking slip joint. Rebuild it dry and aligned.",
           "contingency_steps": [
             "Take the joint apart, check the washer's bevel faces the fitting, and retighten by hand.",
-            "Replace worn washers and nuts with a fresh set."
+            "Replace worn washers and nuts with a fresh set.",
+            "A slip joint needs a slip-joint washer, V-shaped in profile. A flat washer belongs on the flanged side. Take the trap to the store to match them.",
+            "Do not glue a washer on."
           ],
           "rescue_tool_ids": [
             "slip_joint_washer_set",
             "channel_lock_pliers"
+          ],
+          "sources": [
+            {
+              "source_title": "Why does my sink's strainer bowl connection leak?",
+              "source_url": "https://diy.stackexchange.com/questions/129541/why-does-my-sinks-strainer-bowl-connection-leak",
+              "source_author": "Michael Karas",
+              "source_license": "CC BY-SA 3.0"
+            },
+            {
+              "source_title": "Is my sink trap leaking because it's missing a seal?",
+              "source_url": "https://diy.stackexchange.com/questions/269732/is-my-sink-trap-leaking-because-its-missing-a-seal",
+              "source_author": "jay613",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         },
         {
@@ -107,6 +123,34 @@
           ],
           "rescue_tool_ids": [
             "slip_joint_washer_set"
+          ]
+        },
+        {
+          "failure_id": "strainer_flange_sealant_leak",
+          "title": "Water pools around a new drain flange",
+          "description": "A new drain can still leak at the sink if the sealant is wrong or the flange is thin. One answer preferred plumber's putty over silicone because silicone makes later removal painful.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Water pools around the drain flange",
+            "The leak appears only when the sink is full"
+          ],
+          "point_of_no_return_warning": "Do not smear sealant over a cracked or thin flange and hope. Check the sink maker's instructions and use a stronger drain.",
+          "contingency_steps": [
+            "Remove the drain, clean old sealant off, and reseat it on fresh putty unless the maker says otherwise.",
+            "Plastic sinks that flex may need silicone, so follow their instructions.",
+            "Look for a drain set with a wider, sturdier brass flange."
+          ],
+          "rescue_tool_ids": [
+            "plumbers_putty",
+            "putty_knife"
+          ],
+          "sources": [
+            {
+              "source_title": "Water pooling around new sink drain; fix or replace?",
+              "source_url": "https://diy.stackexchange.com/questions/316880/water-pooling-around-new-sink-drain-fix-or-replace",
+              "source_author": "Jimmy Fix-it",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         }
       ],

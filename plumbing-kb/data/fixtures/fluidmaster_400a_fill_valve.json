@@ -106,11 +106,38 @@
           "rescue_tool_ids": [
             "braided_supply_line"
           ]
+        },
+        {
+          "failure_id": "supply_line_twists",
+          "title": "The flexible supply line twists as you tighten it",
+          "description": "Turning the nut drags the braided hose round with it. A twisting hose can work loose from its fitting, kink and damage the braid, or crush the inner tube so flow drops.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The hose rotates when you turn the nut",
+            "A small drip appears at the hose end"
+          ],
+          "point_of_no_return_warning": "Do not carry on tightening while the hose turns. A damaged braid can burst later, with no warning.",
+          "contingency_steps": [
+            "Hold the crimped end of the hose with pliers or a second wrench so it cannot turn.",
+            "If the braid is kinked or flattened, replace the hose."
+          ],
+          "rescue_tool_ids": [
+            "braided_supply_line",
+            "adjustable_wrench_pair"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I connect or union two flexible water supply lines with female connectors of diameters 1/2\" and 3/8\"?",
+              "source_url": "https://diy.stackexchange.com/questions/238317/how-can-i-connect-or-union-two-flexible-water-supply-lines-with-female-connector",
+              "source_author": "bobflux",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
         }
       ],
       "tools": [
         {
-          "tool_id": "fluidmaster_400a_fill_valve",
+          "tool_id": "toilet_fill_valve",
           "tier": "MANDATORY"
         },
         {

@@ -10,6 +10,7 @@ Output (served as-is by GitHub Pages, so every file is a JSON endpoint):
   dist/v1/failures.json            every failure mode, flattened, with rescue tools resolved
   dist/v1/tools_catalog.json       tool catalog
   dist/v1/image_manifest.json      every image with license + verification flag
+  dist/v1/attribution.json         every community Q&A source (CC BY-SA) with author, licence and where used
 
 Run from anywhere: python plumbing-kb/scripts/build_dist.py
 """
@@ -78,6 +79,7 @@ def index_row(fixture: dict, tools: dict[str, dict]) -> dict:
         "failure_count": len(failures),
         "high_likelihood_failures": sum(1 for _, f in failures if f.get("likelihood") == "high"),
         "failure_titles": [f["title"] for _, f in failures],
+        "sourced_failures": sum(1 for _, f in failures if f.get("sources")),
         "insurance_tool_ids": insurance,
         "insurance_tool_names": [tools[t]["canonical_name"] for t in insurance if t in tools],
         "insurance_cost_usd": round(sum(tools[t]["avg_cost_usd"] for t in insurance if t in tools), 2),
@@ -107,6 +109,19 @@ def flatten_failures(fixtures: list[dict], tools: dict[str, dict]) -> list[dict]
     return out
 
 
+def attribution(fixtures: list[dict]) -> list[dict]:
+    """Every community source used, once, with the fixtures it informed (CC BY-SA requires this)."""
+    by_url: dict[str, dict] = {}
+    for fx in fixtures:
+        for task in fx["tasks"]:
+            for fm in task["failure_modes"]:
+                for src in fm.get("sources", []):
+                    row = by_url.setdefault(src["source_url"], {**src, "used_in": []})
+                    if fx["fixture_id"] not in row["used_in"]:
+                        row["used_in"].append(fx["fixture_id"])
+    return sorted(by_url.values(), key=lambda r: r["source_url"])
+
+
 def image_manifest(fixtures: list[dict]) -> list[dict]:
     return [{"fixture_id": fx["fixture_id"], **img} for fx in fixtures for img in fx["images"]]
 
@@ -133,6 +148,7 @@ def build(root: Path = ROOT) -> Path:
     write_json(v1 / "fixtures_index.json", index)
     write_json(v1 / "tools_catalog.json", catalog)
     write_json(v1 / "image_manifest.json", image_manifest(fixtures))
+    write_json(v1 / "attribution.json", attribution(fixtures))
     write_json(v1 / "failures.json", flatten_failures(fixtures, tools))
     for fx in fixtures:
         write_json(v1 / "fixtures" / f"{fx['fixture_id']}.json", fx)
@@ -145,6 +161,7 @@ def build(root: Path = ROOT) -> Path:
             "failure_modes": sum(r["failure_count"] for r in index),
             "tools": len(catalog["tools"]),
             "images": sum(len(f["images"]) for f in fixtures),
+            "community_sources": len(attribution(fixtures)),
         },
         "note": "General guidance, not professional advice. Part numbers marked part_number_verified=false must be checked with the manufacturer.",
     })

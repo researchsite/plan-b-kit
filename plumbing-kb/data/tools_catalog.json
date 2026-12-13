@@ -1,22 +1,6 @@
 {
-  "catalog_version": "1.1.0",
+  "catalog_version": "1.3.0",
   "tools": [
-    {
-      "tool_id": "ona_cartridge_puller",
-      "canonical_name": "Ona-style universal single-handle cartridge puller",
-      "category": "rescue_tool",
-      "rentable": false,
-      "avg_cost_usd": 25,
-      "notes": "Grips a seized cartridge and pulls it straight out with a threaded screw. Confirm it fits your cartridge before buying."
-    },
-    {
-      "tool_id": "moen_104421_puller",
-      "canonical_name": "Moen 104421 cartridge puller",
-      "category": "rescue_tool",
-      "rentable": false,
-      "avg_cost_usd": 35,
-      "notes": "Moen's own puller, listed by Moen for 1200, 1222 and 1225 cartridges. Moen's list price is higher than this estimate; cheaper compatible pullers exist."
-    },
     {
       "tool_id": "ferrule_puller",
       "canonical_name": "Compression sleeve (ferrule) puller",
@@ -258,13 +242,6 @@
       "notes": "Replace seats and springs together with the cartridge on valves that use them."
     },
     {
-      "tool_id": "fluidmaster_400a_fill_valve",
-      "canonical_name": "Fluidmaster 400A toilet fill valve",
-      "category": "part",
-      "rentable": false,
-      "avg_cost_usd": 12
-    },
-    {
       "tool_id": "quarter_turn_angle_stop",
       "canonical_name": "Quarter-turn angle stop valve (new)",
       "category": "part",
@@ -273,13 +250,148 @@
       "notes": "Match the pipe size and the fixture connection."
     },
     {
-      "tool_id": "series_cartridge_puller",
-      "canonical_name": "Cartridge puller listed for your valve series",
+      "tool_id": "cartridge_puller",
+      "canonical_name": "Cartridge puller (any brand that fits your valve)",
       "category": "rescue_tool",
       "rentable": false,
-      "avg_cost_usd": 20,
-      "notes": "Delta does not sell a puller that we could confirm. Buy a third-party puller whose listing names your series (for example 13/14 or 17 series) and check the listing, because some pullers fit one series and not another.",
+      "avg_cost_usd": 25,
+      "compatible_with": [
+        "Moen 1200, 1222 and 1225 cartridges (Moen sells the 104421; third-party pullers are sold for the same cartridges)",
+        "Other brands: choose a puller whose listing names your valve series"
+      ],
+      "notes": "Grips the cartridge stem and pulls it straight out. Brand does not matter, fit does. Check that the listing names your valve series before buying: pullers sold for one series may not fit another.",
       "needs_verification": true
+    },
+    {
+      "tool_id": "toilet_fill_valve",
+      "canonical_name": "Toilet fill valve (any compatible brand)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 12,
+      "compatible_with": [
+        "Fluidmaster 400A is the common example; other brands' universal fill valves work if the height range and shank fit your tank"
+      ]
+    },
+    {
+      "tool_id": "faucet_deep_socket",
+      "canonical_name": "Faucet installation tool or deep socket",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 15,
+      "notes": "Reaches mounting nuts where a basin wrench cannot. Many new faucets include one."
+    },
+    {
+      "tool_id": "valve_packing_string",
+      "canonical_name": "Valve packing string (graphite or PTFE)",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 5
+    },
+    {
+      "tool_id": "valve_bonnet_packing",
+      "canonical_name": "Valve bonnet packing (washer-type)",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 5,
+      "notes": "Buy it alongside the string. Use whichever fits your valve."
+    },
+    {
+      "tool_id": "quarter_turn_ball_valve",
+      "canonical_name": "Quarter-turn ball valve (new)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 12,
+      "notes": "The fix if a multi-turn valve cannot be repaired."
+    },
+    {
+      "tool_id": "tub_drain_wrench",
+      "canonical_name": "Bathtub drain wrench (dumbbell or expanding type)",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 10,
+      "notes": "Can break on a stuck drain. See the saw method on the fixture."
+    },
+    {
+      "tool_id": "pex_crimp_tool",
+      "canonical_name": "PEX crimp or cinch tool matching your rings",
+      "category": "hand_tool",
+      "rentable": true,
+      "avg_cost_usd": 40,
+      "notes": "Match the tool to the ring type. Often rentable."
+    },
+    {
+      "tool_id": "push_fit_fitting",
+      "canonical_name": "Push-to-connect fitting for PEX or copper (any brand)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 10,
+      "notes": "Needs no special tool. Handy when you have no crimper."
+    },
+    {
+      "tool_id": "pex_cutter",
+      "canonical_name": "PEX tubing cutter",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 10
+    },
+    {
+      "tool_id": "hair_dryer",
+      "canonical_name": "Hair dryer (gentle heat)",
+      "category": "power_tool",
+      "rentable": false,
+      "avg_cost_usd": 20,
+      "notes": "Warms a stuck nut gently. Keep checking with your hand. No torch."
+    },
+    {
+      "tool_id": "hydraulic_cement",
+      "canonical_name": "Hydraulic cement",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 10,
+      "notes": "Fills a hollow spot so an anchor has something to bite."
+    },
+    {
+      "tool_id": "masonry_screws",
+      "canonical_name": "Masonry screws for concrete",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 8
+    },
+    {
+      "tool_id": "wire_brush_and_picks",
+      "canonical_name": "Small wire brush and pick set",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 8,
+      "notes": "Cleans old scale and gasket bits out of a valve body without gouging it."
+    },
+    {
+      "tool_id": "locking_pliers",
+      "canonical_name": "Locking pliers",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 12
+    },
+    {
+      "tool_id": "pipe_wrench",
+      "canonical_name": "Pipe wrench (small)",
+      "category": "hand_tool",
+      "rentable": false,
+      "avg_cost_usd": 20
+    },
+    {
+      "tool_id": "silicone_bath_caulk",
+      "canonical_name": "Silicone bathroom caulk",
+      "category": "consumable",
+      "rentable": false,
+      "avg_cost_usd": 6
+    },
+    {
+      "tool_id": "shower_arm_new",
+      "canonical_name": "Replacement shower arm (match the thread and length)",
+      "category": "part",
+      "rentable": false,
+      "avg_cost_usd": 8
     }
   ]
 }

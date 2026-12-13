@@ -77,9 +77,16 @@
             "If the puller is not enough after two careful tries, stop and call a plumber."
           ],
           "rescue_tool_ids": [
-            "moen_104421_puller",
-            "ona_cartridge_puller",
+            "cartridge_puller",
             "penetrating_oil"
+          ],
+          "sources": [
+            {
+              "source_title": "Pulling out a 1222 moen shower cartridge that won't turn",
+              "source_url": "https://diy.stackexchange.com/questions/63915/pulling-out-a-1222-moen-shower-cartridge-that-wont-turn",
+              "source_author": "Jimmy",
+              "source_license": "CC BY-SA 3.0"
+            }
           ]
         },
         {
@@ -97,7 +104,7 @@
             "Clean the valve body walls gently and check them for scratches before the new cartridge goes in."
           ],
           "rescue_tool_ids": [
-            "moen_104421_puller",
+            "cartridge_puller",
             "oring_pick_set_90"
           ]
         },
@@ -117,6 +124,60 @@
           ],
           "rescue_tool_ids": [
             "needle_nose_pliers"
+          ]
+        },
+        {
+          "failure_id": "plastic_turning_tool_warps",
+          "title": "The plastic rotating tool bends instead of turning the cartridge",
+          "description": "The cheap plastic tool sold for twisting a stuck 1222 can flex and warp before the cartridge budges. Pushing harder risks snapping it.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The tool bends or twists when you turn it",
+            "The cartridge has not moved at all"
+          ],
+          "point_of_no_return_warning": "Do not keep forcing a bending tool, and do not switch to hammers and chisels on the valve body. That is how the body gets damaged.",
+          "contingency_steps": [
+            "Stop and switch to a metal cartridge puller that grips the stem and pulls straight out.",
+            "One poster's plumber tried chisels, screwdrivers and pliers without success, then a metal extractor pulled it out within a minute."
+          ],
+          "rescue_tool_ids": [
+            "cartridge_puller"
+          ],
+          "sources": [
+            {
+              "source_title": "Pulling out a 1222 moen shower cartridge that won't turn",
+              "source_url": "https://diy.stackexchange.com/questions/63915/pulling-out-a-1222-moen-shower-cartridge-that-wont-turn",
+              "source_author": "Jimmy",
+              "source_license": "CC BY-SA 3.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "broken_bits_stuck_in_body",
+          "title": "Part of the cartridge breaks off and stays in the valve",
+          "description": "When a seized cartridge snaps, a plastic ring or back section can stay fused to the valve body with scale and old gasket remnants.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The cartridge comes out in pieces",
+            "You can see a plastic ring still inside the valve"
+          ],
+          "point_of_no_return_warning": "Do not drill or chisel inside the valve body. One DIYer removed a stuck ring that way, with great care, but a slip scores the brass and the seals will never seal again.",
+          "contingency_steps": [
+            "Lift loose debris out with picks and a flashlight.",
+            "Scrape scale off gently with a rounded tool and a small brush, working slowly, and rinse the body.",
+            "If bits are fused to the body and need cutting out, stop and call a plumber."
+          ],
+          "rescue_tool_ids": [
+            "wire_brush_and_picks",
+            "oring_pick_set_90"
+          ],
+          "sources": [
+            {
+              "source_title": "Removing plastic bits stuck in shower valve?",
+              "source_url": "https://diy.stackexchange.com/questions/302162/removing-plastic-bits-stuck-in-shower-valve",
+              "source_author": "Matthew",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         }
       ],
@@ -143,9 +204,9 @@
           "tier": "MANDATORY"
         },
         {
-          "tool_id": "moen_104421_puller",
+          "tool_id": "cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "A seized cartridge is the most common way this job stalls."
+          "why": "A seized cartridge is the most common way this job stalls. Any brand that fits your valve works."
         },
         {
           "tool_id": "oring_pick_set_90",
@@ -160,9 +221,8 @@
           "tier": "MANDATORY"
         },
         {
-          "tool_id": "ona_cartridge_puller",
-          "tier": "CONTINGENCY_ONLY",
-          "why": "Backup if the first puller does not grip."
+          "tool_id": "wire_brush_and_picks",
+          "tier": "CONTINGENCY_ONLY"
         }
       ],
       "stop_and_call_pro": [

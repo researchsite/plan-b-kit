@@ -1,0 +1,139 @@
+{
+  "fixture_id": "shower_arm_replacement",
+  "brand": "Generic",
+  "model_series": "Shower arm (the pipe that holds the shower head)",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "shower_arm",
+  "visual_identifiers": [
+    "A short pipe sticking out of the wall with the shower head on the end",
+    "A trim ring or sealant where it meets the tile"
+  ],
+  "images": [
+    {
+      "image_id": "shower_arm_replacement_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/shower_arm_replacement__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new shower arm on a plain background: clean and undamaged.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "shower_arm_replacement_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/shower_arm_replacement__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "shower arm in place, in normal condition with ordinary wear.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "replace_shower_arm",
+      "task_name": "Replace a leaking shower arm",
+      "estimated_minutes": 40,
+      "happy_path_steps": [
+        "Shut off the water and unscrew the shower head.",
+        "Cut the old sealant around the trim ring with a knife, taking care not to chip the tile.",
+        "Hold the arm and unscrew it with a pipe wrench or by hand.",
+        "Wrap the new arm's threads with PTFE tape and screw it in.",
+        "Reseal around the arm with silicone bathroom caulk and test."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "arm_will_not_come_out",
+          "title": "The leaky arm will not unscrew",
+          "description": "A corroded arm can resist, or the leak may come from the hose fitting rather than the arm.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The arm does not turn",
+            "The leak is worst at the shower head connection"
+          ],
+          "point_of_no_return_warning": "Do not twist hard on a pipe you cannot see into. Turning against the wall pipe can damage it.",
+          "contingency_steps": [
+            "If the shower head fitting cannot be removed, remove the arm itself.",
+            "As a temporary fix, one answer capped a pipe nipple with PTFE tape and screwed it into the wall fitting. Turn off the main water first if the leak is large."
+          ],
+          "rescue_tool_ids": [
+            "pipe_wrench",
+            "ptfe_tape"
+          ],
+          "sources": [
+            {
+              "source_title": "Wet capping a leaky shower arm",
+              "source_url": "https://diy.stackexchange.com/questions/218579/wet-capping-a-leaky-shower-arm",
+              "source_author": "Alaska Man",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "seal_around_arm_missing",
+          "title": "Water gets behind the tile after the swap",
+          "description": "The sealant around the arm completes the waterproof layer behind the tile. Skipping it lets water into the wall.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Gap around the trim ring",
+            "Staining below the arm"
+          ],
+          "point_of_no_return_warning": "Do not leave a gap round the arm. Hidden water damage is slow and costly.",
+          "contingency_steps": [
+            "Reapply silicone caulk made for bathrooms. Cut out the old caulk with a knife without damaging the tile."
+          ],
+          "rescue_tool_ids": [
+            "silicone_bath_caulk",
+            "putty_knife"
+          ],
+          "sources": [
+            {
+              "source_title": "What is the sealant around this shower arm, and should I replace it when I replace the arm?",
+              "source_url": "https://diy.stackexchange.com/questions/255286/what-is-the-sealant-around-this-shower-arm-and-should-i-replace-it-when-i-repla",
+              "source_author": "MiG",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "pipe_wrench",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "ptfe_tape",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "shower_arm_new",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "silicone_bath_caulk",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "putty_knife",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "headlamp",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Drain water out of the pipe before you start."
+        },
+        {
+          "tool_id": "adjustable_wrench_pair",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water keeps flowing when the shower is off.",
+        "The pipe in the wall moves or leaks when you turn the arm.",
+        "You see rot, mould or a stained wall around the arm."
+      ]
+    }
+  ]
+}

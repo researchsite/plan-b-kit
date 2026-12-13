@@ -15,6 +15,10 @@ are written. Posts are CC BY-SA, so every draft carries source_url, author and l
 
   python plumbing-kb/scripts/mine_stackexchange.py Posts.xml --limit 20
   python plumbing-kb/scripts/mine_stackexchange.py Posts.parquet --no-llm --limit 5
+
+No dump? Query the public Stack Exchange API instead (no key; about 300 requests/day per IP).
+Raw question + accepted-answer pairs are cached in plumbing-kb/.cache/se/ for review:
+  python plumbing-kb/scripts/mine_stackexchange.py --api --query "moen 1222 cartridge stuck" --query "wax ring flange" --no-llm
 """
 from __future__ import annotations
 
@@ -24,6 +28,7 @@ import json
 import os
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Iterator
@@ -110,6 +115,50 @@ def attach_answers(path: Path, wanted: dict[str, dict]) -> list[tuple[dict, dict
     return pairs
 
 
+# ------------------------------------------------------------------ API mode
+API = "https://api.stackexchange.com/2.3"
+CACHE_DIR = ROOT / ".cache" / "se"
+
+
+def _api(path: str, params: dict, site: str) -> dict:
+    r = requests.get(f"{API}{path}", params={**params, "site": site}, timeout=30)
+    r.raise_for_status()
+    data = r.json()
+    if data.get("backoff"):
+        time.sleep(min(int(data["backoff"]), 30))
+    return data
+
+
+def api_pairs(queries: list[str], tagged: str, site: str, pagesize: int) -> list[tuple[dict, dict]]:
+    """Question + accepted answer pairs from the live API, shaped like the dump rows."""
+    questions: dict[int, dict] = {}
+    for q in queries:
+        data = _api("/search/advanced", {"q": q, "tagged": tagged, "accepted": "True", "sort": "votes", "order": "desc",
+                                         "pagesize": pagesize, "filter": "withbody"}, site)
+        for item in data.get("items", []):
+            questions.setdefault(item["question_id"], item)
+        time.sleep(0.3)
+    answers: dict[int, dict] = {}
+    ids = [str(q["accepted_answer_id"]) for q in questions.values() if q.get("accepted_answer_id")]
+    for i in range(0, len(ids), 50):
+        data = _api("/answers/" + ";".join(ids[i:i + 50]), {"filter": "withbody"}, site)
+        for item in data.get("items", []):
+            answers[item["answer_id"]] = item
+        time.sleep(0.3)
+    pairs = []
+    for q in questions.values():
+        a = answers.get(q.get("accepted_answer_id"))
+        if not a:
+            continue
+        lic = a.get("content_license", "")
+        qrow = {"Id": str(q["question_id"]), "Title": html.unescape(q["title"]), "Body": q.get("body", ""), "Link": q["link"]}
+        arow = {"Id": str(a["answer_id"]), "Body": a.get("body", ""), "ContentLicense": lic,
+                "OwnerDisplayName": html.unescape(a.get("owner", {}).get("display_name", "")),
+                "OwnerLink": a.get("owner", {}).get("link", ""), "Score": str(a.get("score", 0))}
+        pairs.append((qrow, arow))
+    return pairs
+
+
 # ----------------------------------------------------------------------- LLM
 PROMPT = """You extract ONE DIY plumbing failure mode from a Q&A pair for a safety-first knowledge base.
 Return only JSON with keys: title, description, point_of_no_return_warning, contingency_steps (array of short steps),
@@ -170,9 +219,9 @@ def build_candidate(q: dict, a: dict, data: dict, mode: str) -> dict:
         "candidate_id": f"se_{qid}",
         "status": "needs_review",
         "fixture_hint": str(data.get("fixture_hint", ""))[:120],
-        "source_url": f"{SITE}/q/{qid}",
+        "source_url": q.get("Link") or f"{SITE}/q/{qid}",
         "source_author": a.get("OwnerDisplayName") or (f"Stack Exchange user {a['OwnerUserId']}" if a.get("OwnerUserId") else "Stack Exchange contributor"),
-        "source_license": licence_for(a.get("CreationDate", "")),
+        "source_license": a.get("ContentLicense") or licence_for(a.get("CreationDate", "")),
         "extraction": mode,
         "rescue_tools_mentioned": [str(t)[:80] for t in data.get("rescue_tools_mentioned", [])][:8],
         "failure_mode": {
@@ -186,13 +235,21 @@ def build_candidate(q: dict, a: dict, data: dict, mode: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("posts", type=Path, help="Posts.xml or a .parquet file")
+    ap.add_argument("posts", type=Path, nargs="?", help="Posts.xml or a .parquet file (omit with --api)")
+    ap.add_argument("--api", action="store_true", help="query the Stack Exchange API instead of reading a dump")
+    ap.add_argument("--query", action="append", default=[], help="API search text (repeat for several)")
+    ap.add_argument("--tagged", default="plumbing", help="API tag filter (default: plumbing)")
+    ap.add_argument("--site", default="diy", help="Stack Exchange site (default: diy)")
+    ap.add_argument("--pagesize", type=int, default=15, help="results per query in API mode")
     ap.add_argument("--limit", type=int, default=20, help="max drafts to write")
     ap.add_argument("--no-llm", action="store_true", help="heuristic drafts only")
     ap.add_argument("--dry-run", action="store_true", help="print, do not write files")
     args = ap.parse_args()
 
-    if not args.posts.exists():
+    if args.api:
+        if not args.query:
+            sys.exit("--api needs at least one --query")
+    elif not args.posts or not args.posts.exists():
         sys.exit(f"not found: {args.posts}")
     use_llm = not args.no_llm and bool(os.getenv("GEMINI_API_KEY") or os.getenv("OPENAI_API_KEY"))
     if not args.no_llm and not use_llm:
@@ -201,9 +258,16 @@ def main() -> int:
     schema = json.loads((ROOT / "schema" / "fixture.schema.json").read_text(encoding="utf-8"))
     validator = Draft7Validator({"$ref": "#/definitions/candidate", "definitions": schema["definitions"]})
 
-    wanted = find_candidates(args.posts, args.limit)
-    pairs = attach_answers(args.posts, wanted)
-    print(f"{len(wanted)} candidate questions, {len(pairs)} with accepted answers")
+    if args.api:
+        pairs = api_pairs(args.query, args.tagged, args.site, args.pagesize)
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        for q, a in pairs:
+            (CACHE_DIR / f"se_{q['Id']}.json").write_text(json.dumps({"question": q, "answer": a}, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"{len(pairs)} question/answer pairs cached in {CACHE_DIR}")
+    else:
+        wanted = find_candidates(args.posts, args.limit)
+        pairs = attach_answers(args.posts, wanted)
+        print(f"{len(wanted)} candidate questions, {len(pairs)} with accepted answers")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     written = rejected = 0

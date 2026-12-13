@@ -110,6 +110,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .fail h4{margin:0 0 4px;font-size:1rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fail p{margin:4px 0}
 .pnr{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 10px;font-size:.9rem;margin:8px 0}
+.src{font-size:.78rem;color:var(--muted);margin-top:8px}
+.src a{color:var(--accent)}
 .pnr b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
 .fail ol{margin:6px 0 8px 20px;padding:0}
 .rescue{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -178,9 +180,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <footer>
     <p><b>Use it as an API.</b> Everything here is static JSON: <a href="v1/fixtures_index.json">fixtures_index.json</a> ·
     <a href="v1/failures.json">failures.json</a> · <a href="v1/tools_catalog.json">tools_catalog.json</a> ·
-    <a href="v1/image_manifest.json">image_manifest.json</a> · <a href="v1/meta.json">meta.json</a> · <a href="llms.txt">llms.txt</a>.
+    <a href="v1/image_manifest.json">image_manifest.json</a> · <a href="v1/attribution.json">attribution.json</a> · <a href="v1/meta.json">meta.json</a> · <a href="llms.txt">llms.txt</a>.
     One fixture: <code>v1/fixtures/&lt;fixture_id&gt;.json</code>.</p>
     <p>General guidance, not professional advice. If you smell gas, or the job touches gas lines, electrical or structural work, stop and call a licensed pro. Part numbers marked “unverified” come from general knowledge: check them with the maker. Prices are rough estimates.</p>
+    <p>Some failure notes are paraphrased from community answers on <a href="https://diy.stackexchange.com">DIY Stack Exchange</a> (CC BY-SA 3.0/4.0). Each one names its source, author and licence in the part's page. The text here can be reused under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> with the same credit.</p>
   </footer>
 </div>
 
@@ -199,7 +202,9 @@ var BASE = "v1/";
 var STATE = { index: [], tools: {}, meta: null, cat: "all", q: "", sort: "risk" };
 var CAT_LABEL = {
   shower_valve_cartridge: "Shower valve", faucet_cartridge: "Faucet", supply_stop_valve: "Shutoff valve",
-  toilet_flange: "Toilet seal", toilet_fill_valve: "Toilet tank", sink_drain: "Sink drain"
+  toilet_flange: "Toilet seal", toilet_fill_valve: "Toilet tank", sink_drain: "Sink drain",
+  faucet_install: "Faucet install", shutoff_valve_stem: "Valve stem leak", tub_drain: "Tub drain",
+  pex_connection: "PEX pipe", shower_arm: "Shower arm"
 };
 var TIER_LABEL = {
   MANDATORY: "You need these", PRE_JOB_INSURANCE: "Plan B: buy these on the same trip", CONTINGENCY_ONLY: "Only if it goes wrong"
@@ -238,7 +243,7 @@ function init() {
 
 function renderStats() {
   var c = STATE.meta.counts, box = $("stats"); clear(box);
-  [["fixtures", c.fixtures, "parts"], ["failures", c.failure_modes, "things that go wrong"], ["tools", c.tools, "tools"]].forEach(function (s) {
+  [["fixtures", c.fixtures, "parts"], ["failures", c.failure_modes, "things that go wrong"], ["tools", c.tools, "tools"], ["sources", c.community_sources || 0, "community sources"]].forEach(function (s) {
     var d = el("div", "stat"); d.appendChild(el("b", null, String(s[1]))); d.appendChild(document.createTextNode(s[2])); box.appendChild(d);
   });
 }
@@ -398,6 +403,15 @@ function renderTask(t) {
       var r = el("div", "rescue");
       f.rescue_tool_ids.forEach(function (id) { var tl = STATE.tools[id]; if (tl) r.appendChild(chip("🛟 " + tl.canonical_name + " · " + money(tl.avg_cost_usd), "ok")); });
       c.appendChild(r);
+    }
+    if (f.sources && f.sources.length) {
+      var so = el("div", "src"); so.appendChild(el("b", null, "Learned from: "));
+      f.sources.forEach(function (x, i) {
+        if (i) so.appendChild(document.createTextNode(" · "));
+        var a = el("a", null, x.source_title); if (/^https:\/\//.test(x.source_url)) a.href = x.source_url; a.rel = "noopener noreferrer"; a.target = "_blank";
+        so.appendChild(a); so.appendChild(document.createTextNode(" by " + x.source_author + " (" + x.source_license + ")"));
+      });
+      c.appendChild(so);
     }
     fails.appendChild(c);
   });

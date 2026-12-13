@@ -1,0 +1,162 @@
+{
+  "fixture_id": "pex_crimp_ring_connection",
+  "brand": "Generic",
+  "model_series": "PEX pipe connection with a crimp or clamp ring",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "pex_connection",
+  "visual_identifiers": [
+    "Flexible plastic pipe, often red, blue or white",
+    "A fitting held by a copper or stainless ring, or by a stainless clamp"
+  ],
+  "images": [
+    {
+      "image_id": "pex_crimp_ring_connection_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/pex_crimp_ring_connection__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new PEX fitting with ring on a plain background: clean and undamaged.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "pex_crimp_ring_connection_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/pex_crimp_ring_connection__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "PEX fitting with ring in place, in normal condition with ordinary wear.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "fix_pex_drip",
+      "task_name": "Stop a small drip at a PEX ring fitting",
+      "estimated_minutes": 45,
+      "happy_path_steps": [
+        "Shut off the water and drain the line.",
+        "Check which type of ring or clamp is on the fitting.",
+        "If it is a crimp ring that has leaked after movement, re-crimp with the right tool.",
+        "If re-crimping does not work, cut off the fitting and ring and fit a new one, or fit a push-to-connect fitting.",
+        "Turn the water on slowly and watch for drips."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "ring_leaks_after_movement",
+          "title": "A crimp ring drips after the pipe was moved",
+          "description": "A fitting that rotated during other work can start to weep at its ring.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Small drip at the ring",
+            "The pipe or fitting turned during other work"
+          ],
+          "point_of_no_return_warning": "Do not cut into the PEX tube itself. A ring is not meant to be removed, and a nicked pipe leaks.",
+          "contingency_steps": [
+            "Re-crimp the ring with a crimp tool, if you have one.",
+            "Otherwise, cut off the fitting and replace it, or use a push-to-connect fitting that needs no tool.",
+            "Some people carefully cut the ring with a hacksaw blade held in the hand without cutting the pipe. Do this only if you are confident."
+          ],
+          "rescue_tool_ids": [
+            "pex_crimp_tool",
+            "push_fit_fitting",
+            "pex_cutter"
+          ],
+          "sources": [
+            {
+              "source_title": "Is this a PEX line with a compression fitting leaking?",
+              "source_url": "https://diy.stackexchange.com/questions/250040/is-this-a-pex-line-with-a-compression-fitting-leaking",
+              "source_author": "pdd",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "wrong_fitting_system",
+          "title": "A fitting does not match the pipe type",
+          "description": "PEX-A and PEX-B exist. Expansion-type fittings rely on the extra flexibility of PEX-A and cannot be used on PEX-B. Crimp-ring and clamp fittings work on both.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The store only sells a different brand or type"
+          ],
+          "point_of_no_return_warning": "Do not force a fitting that is not made for your pipe. Check the pipe type first.",
+          "contingency_steps": [
+            "Brass crimp fittings and clamp-ring fittings work on both A and B.",
+            "Push-to-connect fittings also work on both and need no tool, though crimp fittings cost less."
+          ],
+          "rescue_tool_ids": [
+            "push_fit_fitting",
+            "pex_crimp_tool"
+          ],
+          "sources": [
+            {
+              "source_title": "Mixing PEX brands",
+              "source_url": "https://diy.stackexchange.com/questions/160408/mixing-pex-brands",
+              "source_author": "JPhi1618",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "clamp_will_not_seal",
+          "title": "A barbed fitting weeps after being clamped",
+          "description": "Barbed fittings hold only if the clamp is tightened with the right tool.",
+          "likelihood": "low",
+          "warning_signs": [
+            "Weeping at a barb"
+          ],
+          "point_of_no_return_warning": "Do not try to tighten with ordinary pliers. You can crush the ring.",
+          "contingency_steps": [
+            "Use a cinch or clamp tool made for the clamps. One DIYer cured a weeping joint that way and had no leak for three years.",
+            "Clamps are sometimes the only option in a cramped spot."
+          ],
+          "rescue_tool_ids": [
+            "pex_crimp_tool",
+            "push_fit_fitting"
+          ],
+          "sources": [
+            {
+              "source_title": "How to Get PEX to Seal",
+              "source_url": "https://diy.stackexchange.com/questions/64260/how-to-get-pex-to-seal",
+              "source_author": "T1M0THY",
+              "source_license": "CC BY-SA 3.0"
+            },
+            {
+              "source_title": "What is the advantage of PEX pinch clamp vs. crimp rings?",
+              "source_url": "https://diy.stackexchange.com/questions/1709/what-is-the-advantage-of-pex-pinch-clamp-vs-crimp-rings",
+              "source_author": "gregmac",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "pex_cutter",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "push_fit_fitting",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "A tool-free backup if you have no crimper."
+        },
+        {
+          "tool_id": "pex_crimp_tool",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Match it to the ring type. You can often rent one."
+        },
+        {
+          "tool_id": "mini_hacksaw",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "The leak is on the main supply line and you cannot shut off the water.",
+        "The PEX pipe is kinked, nicked or cracked.",
+        "The pipe feeds a water heater or a manifold you do not understand."
+      ]
+    }
+  ]
+}

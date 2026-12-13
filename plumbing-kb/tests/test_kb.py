@@ -89,3 +89,32 @@ def test_demo_identify_endpoint():
     assert r.status_code == 200 and j["demo"] and j["matched"] and j["fixture_id"].startswith("moen")
     assert j["pre_job_insurance_tools"] and j["point_of_no_return_warnings"] and j["stop_and_call_pro"]
     assert c.post("/api/identify", files={"image": ("a.txt", b"x", "text/plain")}).status_code == 415
+
+
+def test_sourced_failures_carry_attribution():
+    _, fixtures = build_dist.load_kb()
+    rows = build_dist.attribution(fixtures)
+    assert len(rows) >= 20
+    for r in rows:
+        assert r["source_url"].startswith("https://") and r["source_author"] and r["source_license"].startswith("CC BY-SA")
+        assert r["used_in"]
+
+
+def test_tools_are_brand_neutral():
+    catalog, _ = build_dist.load_kb()
+    ids = {t["tool_id"] for t in catalog["tools"]}
+    assert "cartridge_puller" in ids
+    assert not any(b in i for i in ids for b in ("moen", "delta", "ona_", "fluidmaster", "sharkbite"))
+
+
+def test_missing_attribution_on_source_fails(tmp_path):
+    import json, shutil
+    root = tmp_path / "kb"
+    shutil.copytree(KB / "schema", root / "schema")
+    shutil.copytree(KB / "data", root / "data")
+    p = root / "data" / "fixtures" / "bathtub_drain_stopper_strainer.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    del d["tasks"][0]["failure_modes"][0]["sources"][0]["source_author"]
+    p.write_text(json.dumps(d), encoding="utf-8")
+    errors, _ = validate_kb.validate(root)
+    assert any("source_author" in e for e in errors)

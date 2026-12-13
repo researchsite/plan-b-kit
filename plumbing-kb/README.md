@@ -4,10 +4,10 @@ A self-contained sub-project of Plan B Kit. Nothing outside this folder imports 
 
 For each common plumbing part it records **what usually goes wrong mid-job**, the **point of no return**, and the **cheap Plan B tool** to buy on the same trip. It ships as:
 
-1. **Curated JSON** (`data/`): 10 fixtures + a 36-item tool catalog, validated against a JSON Schema and a safety linter.
+1. **Curated JSON** (`data/`): 15 fixtures + a 50-item tool catalog, validated against a JSON Schema and a safety linter.
 2. **A static API + search UI** (`dist/`, deployed to GitHub Pages). Every file is a JSON endpoint agents can fetch.
 3. **A demo app** (`app/`): upload a photo, get the matched part, pre-job insurance tools and warnings.
-4. **An offline miner** (`scripts/mine_stackexchange.py`) that drafts new failure modes from Stack Exchange DIY dumps for human review.
+4. **A miner** (`scripts/mine_stackexchange.py`) that drafts failure modes from a Stack Exchange DIY dump or from the public Stack Exchange API, for human review.
 
 ## Layout
 ```
@@ -49,12 +49,22 @@ Without a key it runs in a clearly labelled **DEMO mode**: it matches on the tex
 | `v1/failures.json` | all failure modes flattened, rescue tools resolved |
 | `v1/tools_catalog.json` | tool catalog |
 | `v1/image_manifest.json` | image URLs, licence, `needs_url_verification` |
+| `v1/attribution.json` | community sources: author, licence, which parts use them |
 | `llms.txt` | short instructions for AI agents |
 
 ```bash
 curl https://<owner>.github.io/<repo>/v1/fixtures_index.json
 ```
 Tool tiers: `MANDATORY` (you need it), `PRE_JOB_INSURANCE` (cheap Plan B, buy it up front), `CONTINGENCY_ONLY` (only if it goes wrong).
+
+## Tools are brand-neutral
+A tool entry names what it does, not a brand (`cartridge_puller`, not a Moen or Delta part). `compatible_with` lists what it is known to fit, and `notes` say to check the listing names your valve series. Another brand that fits works just as well.
+
+## Where the failure modes come from
+Ten seed fixtures were written from general knowledge and then checked against maker listings. Five fixtures and many extra failure modes were learned from accepted answers on DIY Stack Exchange, fetched with `mine_stackexchange.py --api`. They are **paraphrased, never copied**, and each failure mode has a `sources` entry (title, URL, author, licence). `v1/attribution.json` lists every source once.
+
+## Licence of the data
+Failure-mode text derived from Stack Exchange is CC BY-SA 3.0 or 4.0. Reuse the data under **CC BY-SA 4.0 with the attribution in `attribution.json`**.
 
 ## Adding or changing a fixture
 1. Copy an existing file in `data/fixtures/`, set `fixture_id` (same as the file name).

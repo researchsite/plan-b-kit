@@ -68,7 +68,7 @@
             "If the body is gouged or scratched, stop and call a plumber."
           ],
           "rescue_tool_ids": [
-            "ona_cartridge_puller",
+            "cartridge_puller",
             "oring_pick_set_90"
           ]
         },
@@ -130,9 +130,9 @@
           "tier": "MANDATORY"
         },
         {
-          "tool_id": "ona_cartridge_puller",
+          "tool_id": "cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Confirm it fits before the job."
+          "why": "A seized cartridge is the most common way this job stalls. Any brand that fits your valve works."
         },
         {
           "tool_id": "oring_pick_set_90",

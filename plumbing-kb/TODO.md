@@ -20,8 +20,11 @@
 - [ ] Review `avg_cost_usd` (rough estimates; Moen's own 104421 lists higher than the estimate).
 - [ ] Have someone who does plumbing read every `point_of_no_return_warning` and `contingency_steps`.
 
-## 4. Mine more failure modes (optional)
-- [ ] Download the DIY Stack Exchange data dump (Posts.xml) from the Stack Exchange data dump on archive.org.
+## 4. Mine more failure modes
+- [x] Mined ~85 Q&A pairs through the Stack Exchange API (`--api`), read them, and wrote up the relevant ones with attribution: 5 new fixtures (faucet install in tight spaces, valve stem leak, tub drain, PEX ring fitting, shower arm) plus extra failure modes on 8 existing ones.
+- [ ] Mine more. API mode needs no key (about 300 requests a day): `python plumbing-kb/scripts/mine_stackexchange.py --api --query "ferrule" --query "bonnet nut" --no-llm`. Raw pairs land in `plumbing-kb/.cache/se/` (gitignored) for you to read; a pair is only useful once a person has paraphrased it into a fixture with its `sources` entry.
+- [ ] Have a plumber check the new fixtures, in particular the shower arm one (thinly sourced) and the "last resort" steps (saw the tub drain flange, cut a PEX ring).
+- [ ] (Alternative to the API) Download the DIY Stack Exchange data dump (Posts.xml) from the Stack Exchange data dump on archive.org.
 - [ ] `python plumbing-kb/scripts/mine_stackexchange.py Posts.xml --limit 20` (set `GEMINI_API_KEY` or `OPENAI_API_KEY`; or `--no-llm`).
 - [ ] Review `data/candidates/*.json`. Merge good ones by hand into a fixture, keeping attribution. Delete the rest.
 

@@ -1,0 +1,166 @@
+{
+  "fixture_id": "shutoff_valve_stem_packing_leak",
+  "brand": "Generic",
+  "model_series": "Multi-turn shutoff valve leaking around the stem",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "shutoff_valve_stem",
+  "visual_identifiers": [
+    "Round handle on a valve body with a nut under the handle",
+    "Drips or corrosion staining around the stem, not at the pipe joints",
+    "Often a hose connection, a washing-machine valve or an old gate valve"
+  ],
+  "images": [
+    {
+      "image_id": "shutoff_valve_stem_packing_leak_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/shutoff_valve_stem_packing_leak__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new shutoff valve stem on a plain background: clean and undamaged.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "shutoff_valve_stem_packing_leak_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/shutoff_valve_stem_packing_leak__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "shutoff valve stem in place, in normal condition with ordinary wear.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "shutoff_valve_stem_packing_leak_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/shutoff_valve_stem_packing_leak__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "shutoff valve stem caked with mineral crust or corrosion and likely seized.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "repack_valve_stem",
+      "task_name": "Stop a leak around the stem of a shutoff valve",
+      "estimated_minutes": 45,
+      "happy_path_steps": [
+        "Turn off the water to the whole house, then open a tap to drain the line.",
+        "Remove the handle.",
+        "Unscrew the packing nut under the handle.",
+        "Pick out the old, dried-out packing.",
+        "Wrap new packing string round the stem so it fills the nut, or fit a bonnet packing ring.",
+        "Refit the nut snugly, turn the water on, open the valve and tighten the nut a little more if it still drips."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "packing_not_compressed",
+          "title": "Still dripping after repacking",
+          "description": "The packing needs enough material to be squeezed tight by the nut. Too little means the drip continues.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Drip persists after the nut is snug"
+          ],
+          "point_of_no_return_warning": "Do not over-tighten a nut that is already hard. Redo it with more packing instead.",
+          "contingency_steps": [
+            "Tighten the nut a little at a time with the water on.",
+            "If it still drips, take it apart and use more packing."
+          ],
+          "rescue_tool_ids": [
+            "valve_packing_string",
+            "valve_bonnet_packing"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I identify and repair my leaking shutoff valve?",
+              "source_url": "https://diy.stackexchange.com/questions/322833/how-can-i-identify-and-repair-my-leaking-shutoff-valve",
+              "source_author": "RMDman",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "wrong_fix_on_threads",
+          "title": "Tape or grease on the stem threads does nothing",
+          "description": "A drip at a stem is usually worn or missing packing inside a packing nut. Wrapping the stem threads does not touch the leak path.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Leak is at the stem, not the pipe joints"
+          ],
+          "point_of_no_return_warning": "Do not keep adding tape or grease and hope. Repack it, or replace the valve.",
+          "contingency_steps": [
+            "Open the packing nut and check for the packing washer, the stuffing box and packing material, as one answer explains.",
+            "If the valve is badly worn, replace it with a ball valve."
+          ],
+          "rescue_tool_ids": [
+            "valve_packing_string",
+            "quarter_turn_ball_valve"
+          ],
+          "sources": [
+            {
+              "source_title": "Repairing a leaky valve stem",
+              "source_url": "https://diy.stackexchange.com/questions/143753/repairing-a-leaky-valve-stem",
+              "source_author": "Jimmy Fix-it",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "rounded_stem_flats",
+          "title": "The stem is rounded off and will not turn",
+          "description": "A valve that will not close may have a shaft with flats or a square end under the handle. Pliers round them off.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The handle spins without moving the shaft"
+          ],
+          "point_of_no_return_warning": "Do not keep gripping a rounding shaft with pliers. Once rounded, the valve cannot be closed.",
+          "contingency_steps": [
+            "Remove the handle and turn the shaft with a spanner or an adjustable wrench that fits its flats."
+          ],
+          "rescue_tool_ids": [
+            "adjustable_wrench_pair"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I stop water flow in a pipe if the valve isn't working?",
+              "source_url": "https://diy.stackexchange.com/questions/245472/how-can-i-stop-water-flow-in-a-pipe-if-the-valve-isnt-working",
+              "source_author": "Solar Mike",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "adjustable_wrench_pair",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "valve_packing_string",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "A shutoff leak is almost always a packing job."
+        },
+        {
+          "tool_id": "valve_bonnet_packing",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Buy it alongside the string and use whichever fits."
+        },
+        {
+          "tool_id": "quarter_turn_ball_valve",
+          "tier": "CONTINGENCY_ONLY",
+          "why": "If the old valve is past repair."
+        }
+      ],
+      "stop_and_call_pro": [
+        "You cannot shut off the water to the whole house.",
+        "The valve will not close and water still runs.",
+        "The pipes next to the valve are corroded, cracked or leaking."
+      ]
+    }
+  ]
+}

@@ -149,6 +149,12 @@ def validate(root: Path = ROOT) -> tuple[list[str], list[str]]:
                     if not img.get(field):
                         errors.append(f"{label}: image {img['image_id']}: {img['source_license']} requires {field}")
 
+        for task in doc["tasks"]:
+            for fm in task["failure_modes"]:
+                for src in fm.get("sources", []):
+                    if not src["source_url"].startswith("https://") or not src["source_author"].strip():
+                        errors.append(f"{label}: failure {fm['failure_id']}: source needs a https URL and an author")
+
         pending = sum(1 for i in doc["images"] if i.get("needs_url_verification"))
         if pending:
             warnings.append(f"{label}: {pending}/{len(doc['images'])} image URLs still need verification")

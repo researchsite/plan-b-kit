@@ -63,10 +63,19 @@
           "point_of_no_return_warning": "Do not keep forcing a stripped plastic thread. You will damage the valve body beyond a simple repair.",
           "contingency_steps": [
             "Stop and fit a new retaining nut from a matched kit.",
-            "If the body threads are stripped, stop and call a plumber."
+            "If the body threads are stripped, stop and call a plumber.",
+            "If only the handle screw spins freely in the plastic core, try a slightly larger self-threading screw first. The core is part of the cartridge, so if that fails, replace the cartridge."
           ],
           "rescue_tool_ids": [
             "screwdriver_set"
+          ],
+          "sources": [
+            {
+              "source_title": "Shower Water Handle central plastic core is stripped out - how to replace?",
+              "source_url": "https://diy.stackexchange.com/questions/200718/shower-water-handle-central-plastic-core-is-stripped-out-how-to-replace",
+              "source_author": "JACK",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         },
         {
@@ -102,7 +111,7 @@
             "Rock the cartridge a little as it comes out."
           ],
           "rescue_tool_ids": [
-            "ona_cartridge_puller"
+            "cartridge_puller"
           ]
         },
         {
@@ -150,9 +159,9 @@
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "ona_cartridge_puller",
+          "tool_id": "cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Confirm it fits before buying."
+          "why": "A seized cartridge is the most common way this job stalls. Any brand that fits your valve works."
         },
         {
           "tool_id": "headlamp",

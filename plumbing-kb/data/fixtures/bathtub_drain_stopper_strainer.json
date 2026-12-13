@@ -1,0 +1,177 @@
+{
+  "fixture_id": "bathtub_drain_stopper_strainer",
+  "brand": "Generic",
+  "model_series": "Bathtub drain stopper and strainer (old, seized)",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "tub_drain",
+  "visual_identifiers": [
+    "A stopper or a flat strainer in the bottom of the tub",
+    "A screw, a threaded stem, or a flange that grips the drain from above",
+    "Often corroded after years of use"
+  ],
+  "images": [
+    {
+      "image_id": "bathtub_drain_stopper_strainer_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/bathtub_drain_stopper_strainer__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new bathtub drain strainer on a plain background: clean and undamaged.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "bathtub_drain_stopper_strainer_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/bathtub_drain_stopper_strainer__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "bathtub drain strainer in place, in normal condition with ordinary wear.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "bathtub_drain_stopper_strainer_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/bathtub_drain_stopper_strainer__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "bathtub drain strainer caked with mineral crust or corrosion and likely seized.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "remove_tub_drain",
+      "task_name": "Remove an old tub stopper or drain strainer",
+      "estimated_minutes": 45,
+      "happy_path_steps": [
+        "Pull the stopper up as far as it goes and look beneath it with a torch for a set screw.",
+        "Loosen the set screw, or unscrew the toe-touch stopper from its threaded stem.",
+        "Fit a tub drain wrench into the strainer and turn it counter-clockwise.",
+        "Lift out the strainer and clean the threads.",
+        "Fit the new drain on fresh sealant and tighten it."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "hidden_set_screw",
+          "title": "The stopper will not come off",
+          "description": "Many lift-style stoppers are held by a small screw hidden under the top part.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "No visible screw",
+            "The top turns freely"
+          ],
+          "point_of_no_return_warning": "Do not yank the stopper hard. You can snap the stem.",
+          "contingency_steps": [
+            "Pull the stopper all the way up and look underneath with a torch for the screw.",
+            "Loosen it, then lift the stopper off."
+          ],
+          "rescue_tool_ids": [
+            "screwdriver_set",
+            "headlamp"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I remove this old tub drain stopper?",
+              "source_url": "https://diy.stackexchange.com/questions/12388/how-can-i-remove-this-old-tub-drain-stopper",
+              "source_author": "Tester101",
+              "source_license": "CC BY-SA 3.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "toe_touch_stem_broken",
+          "title": "A toe-touch stopper has snapped, leaving a stub",
+          "description": "Most toe-touch stoppers screw onto a threaded stem. If the top is broken, you see only the upper part of the stem.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "Only the top of a threaded stem shows"
+          ],
+          "point_of_no_return_warning": "Do not hammer or pry at the drain. You can crack the tub.",
+          "contingency_steps": [
+            "Soak the stem with penetrating oil, wait, and unscrew it.",
+            "Replace it with a matching stopper from a plumbing store."
+          ],
+          "rescue_tool_ids": [
+            "penetrating_oil",
+            "needle_nose_pliers"
+          ],
+          "sources": [
+            {
+              "source_title": "Remove old toe touch bathtub drain stopper with no screw",
+              "source_url": "https://diy.stackexchange.com/questions/85056/remove-old-toe-touch-bathtub-drain-stopper-with-no-screw",
+              "source_author": "Jimmy Fix-it",
+              "source_license": "CC BY-SA 3.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "strainer_will_not_unscrew",
+          "title": "The strainer is frozen in the drain",
+          "description": "Drain wrenches can break one after another. Expanding tools with big wrenches only dig grooves in the drain.",
+          "likelihood": "high",
+          "warning_signs": [
+            "The wrench slips or snaps",
+            "Grooves appear in the flange"
+          ],
+          "point_of_no_return_warning": "Do not use a grinder or rotary tool. You will damage the tub. If you cannot reach the underside to saw, stop and call a plumber.",
+          "contingency_steps": [
+            "As one DIYer found, saw the old trap piece off under the tub and tie its tailpiece to something so it does not drop.",
+            "From above, saw two slits in the soft flange with a hacksaw, then break the sawn piece out and bend the rest away.",
+            "Only do this if you can reach the drain from below."
+          ],
+          "rescue_tool_ids": [
+            "tub_drain_wrench",
+            "mini_hacksaw"
+          ],
+          "sources": [
+            {
+              "source_title": "How to remove old 1-3/8\" drain strainer from a bathtub?",
+              "source_url": "https://diy.stackexchange.com/questions/231303/how-to-remove-old-1-3-8-drain-strainer-from-a-bathtub",
+              "source_author": "jay613",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "screwdriver_set",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "tub_drain_wrench",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "plumbers_putty",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "penetrating_oil",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "mini_hacksaw",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Sawing is often what finally frees a seized strainer."
+        },
+        {
+          "tool_id": "headlamp",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "needle_nose_pliers",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "You cannot reach the drain from below to saw it free.",
+        "The tub is cracked or the surface is damaged.",
+        "Water leaks through the ceiling below.",
+        "You see rot around the drain."
+      ]
+    }
+  ]
+}

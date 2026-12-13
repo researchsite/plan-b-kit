@@ -76,8 +76,7 @@
             "Rock the cartridge a little as it comes up. Keep pulling straight."
           ],
           "rescue_tool_ids": [
-            "moen_104421_puller",
-            "ona_cartridge_puller"
+            "cartridge_puller"
           ]
         },
         {
@@ -134,9 +133,9 @@
           "tier": "MANDATORY"
         },
         {
-          "tool_id": "moen_104421_puller",
+          "tool_id": "cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Have it in hand before you open the faucet."
+          "why": "A seized cartridge is the most common way this job stalls. Any brand that fits your valve works."
         },
         {
           "tool_id": "oring_pick_set_90",
@@ -145,10 +144,6 @@
         {
           "tool_id": "bucket_and_towels",
           "tier": "MANDATORY"
-        },
-        {
-          "tool_id": "ona_cartridge_puller",
-          "tier": "CONTINGENCY_ONLY"
         }
       ],
       "stop_and_call_pro": [

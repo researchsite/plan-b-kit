@@ -84,11 +84,20 @@
           "point_of_no_return_warning": "Do not stack extra wax rings to fill the gap. Use a spacer or extender for a real seal.",
           "contingency_steps": [
             "Fit a flange extender or spacer ring so the flange sits at or just above the floor.",
-            "Use new bolts that fit the extender."
+            "Use new bolts that fit the extender.",
+            "The source answer warns that doubled-up wax rings leave you with a waste pipe made of wax, which is likely to fail eventually. A flange extender kit with spacers is made for exactly this."
           ],
           "rescue_tool_ids": [
             "flange_extender_spacer",
             "closet_bolt_set"
+          ],
+          "sources": [
+            {
+              "source_title": "What can I do about a toilet flange that is 1/4\" below the finished floor?",
+              "source_url": "https://diy.stackexchange.com/questions/28534/what-can-i-do-about-a-toilet-flange-that-is-1-4-below-the-finished-floor",
+              "source_author": "Tester101",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         },
         {
@@ -103,10 +112,76 @@
           "point_of_no_return_warning": "Do not set the toilet on a broken flange. It will leak and rot the floor.",
           "contingency_steps": [
             "Fit a repair ring over the broken flange and screw it into the subfloor.",
-            "If the subfloor is soft or rotted, stop and call a pro."
+            "If the subfloor is soft or rotted, stop and call a pro.",
+            "If the pipe is damaged below the flange, a push-in replacement flange with a rubber gasket may seal inside the pipe and anchor to the subfloor."
           ],
           "rescue_tool_ids": [
             "flange_repair_ring"
+          ],
+          "sources": [
+            {
+              "source_title": "Toilet bolt broke free from floor...recommendations?",
+              "source_url": "https://diy.stackexchange.com/questions/239577/toilet-bolt-broke-free-from-floor-recommendations",
+              "source_author": "JDługosz",
+              "source_license": "CC BY-SA 4.0"
+            },
+            {
+              "source_title": "PVC toilet flange replacement problems",
+              "source_url": "https://diy.stackexchange.com/questions/133403/pvc-toilet-flange-replacement-problems",
+              "source_author": "Kris",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "flange_anchor_over_hollow",
+          "title": "One screw spot sits over a hollow in the floor",
+          "description": "When a repair ring has to be anchored into concrete, one of the screw spots can land over a void and the screw has nothing to hold.",
+          "likelihood": "low",
+          "warning_signs": [
+            "A screw spins without tightening",
+            "The ring still wobbles"
+          ],
+          "point_of_no_return_warning": "Do not leave a ring half-anchored. A wobbly flange means a leaking toilet and, in time, a rotted floor.",
+          "contingency_steps": [
+            "Fill the void with hydraulic cement and drive the masonry screw into it as it cures, as one DIYer did.",
+            "Let it cure fully before you set the toilet."
+          ],
+          "rescue_tool_ids": [
+            "hydraulic_cement",
+            "masonry_screws"
+          ],
+          "sources": [
+            {
+              "source_title": "Anchoring toilet flange into hollow space in floor?",
+              "source_url": "https://diy.stackexchange.com/questions/91908/anchoring-toilet-flange-into-hollow-space-in-floor",
+              "source_author": "personal privacy advocate",
+              "source_license": "CC BY-SA 3.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "wax_ring_reused",
+          "title": "Reusing the old wax ring",
+          "description": "A wax ring squashes into shape once. Pressed a second time it often will not seal.",
+          "likelihood": "high",
+          "warning_signs": [
+            "Water or smell at the base after a few flushes"
+          ],
+          "point_of_no_return_warning": "Do not set the toilet again on an old ring just because it looked fine. Water on a subfloor is slow, hidden damage.",
+          "contingency_steps": [
+            "Fit a new wax ring every time the toilet is lifted. It is cheap compared with the risk."
+          ],
+          "rescue_tool_ids": [
+            "wax_ring"
+          ],
+          "sources": [
+            {
+              "source_title": "When to replace a toilet's wax ring?",
+              "source_url": "https://diy.stackexchange.com/questions/82323/when-to-replace-a-toilets-wax-ring",
+              "source_author": "isherwood",
+              "source_license": "CC BY-SA 3.0"
+            }
           ]
         }
       ],
@@ -150,6 +225,14 @@
         },
         {
           "tool_id": "oscillating_multitool",
+          "tier": "CONTINGENCY_ONLY"
+        },
+        {
+          "tool_id": "hydraulic_cement",
+          "tier": "CONTINGENCY_ONLY"
+        },
+        {
+          "tool_id": "masonry_screws",
           "tier": "CONTINGENCY_ONLY"
         }
       ],

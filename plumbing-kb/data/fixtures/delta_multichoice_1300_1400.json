@@ -73,11 +73,22 @@
           "contingency_steps": [
             "Hold a second wrench on the valve body as backup, turning against the first.",
             "Apply penetrating oil on the nut threads only, wait, and tap the nut sideways with a hammer handle to break scale.",
-            "If the corners round off, stop and call a plumber."
+            "If the corners round off, stop and call a plumber.",
+            "Gentle heat from a hair dryer can help. Check the nut with your fingers as you go, and never use a torch near the valve.",
+            "Tap lightly on the nut's sides with a hammer handle so the scale cracks. Keep it away from the threads and flats."
           ],
           "rescue_tool_ids": [
             "adjustable_wrench_pair",
-            "penetrating_oil"
+            "penetrating_oil",
+            "hair_dryer"
+          ],
+          "sources": [
+            {
+              "source_title": "Remove malleable stuck bonnet nut from kitchen faucet",
+              "source_url": "https://diy.stackexchange.com/questions/315294/remove-malleable-stuck-bonnet-nut-from-kitchen-faucet",
+              "source_author": "isherwood",
+              "source_license": "CC BY-SA 4.0"
+            }
           ]
         },
         {
@@ -114,7 +125,7 @@
             "Rinse out the valve body with water once it is free."
           ],
           "rescue_tool_ids": [
-            "series_cartridge_puller",
+            "cartridge_puller",
             "oring_pick_set_90"
           ]
         },
@@ -172,17 +183,18 @@
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "series_cartridge_puller",
+          "tool_id": "cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Check the listing names your valve series before buying."
+          "why": "A seized cartridge is the most common way this job stalls. Any brand that fits your valve works."
         },
         {
           "tool_id": "oring_pick_set_90",
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "series_cartridge_puller",
-          "tier": "CONTINGENCY_ONLY"
+          "tool_id": "hair_dryer",
+          "tier": "CONTINGENCY_ONLY",
+          "why": "A stuck bonnet nut sometimes loosens with gentle warmth."
         }
       ],
       "stop_and_call_pro": [

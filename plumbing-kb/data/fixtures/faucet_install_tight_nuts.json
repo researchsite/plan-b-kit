@@ -1,0 +1,199 @@
+{
+  "fixture_id": "faucet_install_tight_nuts",
+  "brand": "Generic",
+  "model_series": "Kitchen or bath faucet mounting nuts in a tight space",
+  "oem_part_number": "N/A (generic)",
+  "part_number_verified": false,
+  "category": "faucet_install",
+  "visual_identifiers": [
+    "Faucet mounted from above through the sink or counter, with nuts and flexible hoses underneath",
+    "A cramped cabinet and a metal collar around the mounting studs"
+  ],
+  "images": [
+    {
+      "image_id": "faucet_install_tight_nuts_oem_clean",
+      "url": "https://example.com/plumbing-kb/placeholder/faucet_install_tight_nuts__oem_clean.jpg",
+      "state": "OEM_CLEAN",
+      "vision_description": "Brand-new faucet mounting nut on a plain background: clean and undamaged.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "faucet_install_tight_nuts_installed_intact",
+      "url": "https://example.com/plumbing-kb/placeholder/faucet_install_tight_nuts__installed_intact.jpg",
+      "state": "INSTALLED_INTACT",
+      "vision_description": "faucet mounting nut in place, in normal condition with ordinary wear.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    },
+    {
+      "image_id": "faucet_install_tight_nuts_calcified_stuck",
+      "url": "https://example.com/plumbing-kb/placeholder/faucet_install_tight_nuts__calcified_stuck.jpg",
+      "state": "CALCIFIED_STUCK",
+      "vision_description": "faucet mounting nut caked with mineral crust or corrosion and likely seized.",
+      "source_license": "PLACEHOLDER",
+      "needs_url_verification": true
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "install_faucet",
+      "task_name": "Install or replace a faucet when the nuts are hard to reach",
+      "estimated_minutes": 75,
+      "happy_path_steps": [
+        "Shut off both shutoff valves and open the old faucet to drain it.",
+        "Disconnect the hoses, holding the crimped hose end so it does not turn.",
+        "Loosen the mounting nuts and lift the old faucet out.",
+        "Clean the sink surface and fit the new faucet.",
+        "Tighten the new mounting nuts from below with the right tool.",
+        "Connect the hoses, hand-tight plus a small extra turn, then turn the water on and check for drips."
+      ],
+      "failure_modes": [
+        {
+          "failure_id": "collar_blocks_basin_wrench",
+          "title": "A metal collar stops the basin wrench from reaching the nut",
+          "description": "Some faucets have a collar around the studs, so the usual basin wrench jaws will not fit over the nut.",
+          "likelihood": "high",
+          "warning_signs": [
+            "The wrench head will not seat on the nut"
+          ],
+          "point_of_no_return_warning": "Do not force a wrench onto a nut it does not fit. A rounded nut means cutting it off.",
+          "contingency_steps": [
+            "Use a deep socket or the installation tool, often included with the faucet.",
+            "Try a basin wrench first, since it sometimes works."
+          ],
+          "rescue_tool_ids": [
+            "faucet_deep_socket",
+            "basin_wrench"
+          ],
+          "sources": [
+            {
+              "source_title": "Trying to change a faucet, there's a piece of metal that prevent me to use a basin wrench... What to do?",
+              "source_url": "https://diy.stackexchange.com/questions/170717/trying-to-change-a-faucet-theres-a-piece-of-metal-that-prevent-me-to-use-a-bas",
+              "source_author": "Valkor",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "studs_too_long_for_wrench",
+          "title": "Studs are too long for a wrench to fit",
+          "description": "Long mounting studs leave no room for the wrench to grip the nut.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The wrench cannot slide down the studs"
+          ],
+          "point_of_no_return_warning": "Cut only the spare stud length. Never cut a supply hose or pipe you cannot replace.",
+          "contingency_steps": [
+            "Use a tubular (deep) wrench.",
+            "If still blocked, shorten the extra stud length with a mini hacksaw, then smooth the end so the nut still threads."
+          ],
+          "rescue_tool_ids": [
+            "faucet_deep_socket",
+            "mini_hacksaw"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I fasten nuts in narrow places when installing a faucet?",
+              "source_url": "https://diy.stackexchange.com/questions/61941/how-can-i-fasten-nuts-in-narrow-places-when-installing-a-faucet",
+              "source_author": "gRizzlyGR",
+              "source_license": "CC BY-SA 3.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "push_fit_hose_will_not_release",
+          "title": "A braided hose will not come off its push-fit fitting",
+          "description": "Some hoses end in a push-fit connector. Pulling on it does nothing, and twisting damages it.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "No thread to unscrew",
+            "A pale plastic ring sits inside the brass end"
+          ],
+          "point_of_no_return_warning": "Do not pry or cut the hose. Look for the release ring first.",
+          "contingency_steps": [
+            "Pull the light-coloured plastic ring back towards the brass end of the hose. The hose should then pop off."
+          ],
+          "rescue_tool_ids": [
+            "needle_nose_pliers"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I disconnect this brass fitting on my kitchen faucet?",
+              "source_url": "https://diy.stackexchange.com/questions/132081/how-can-i-disconnect-this-brass-fitting-on-my-kitchen-faucet",
+              "source_author": "brhans",
+              "source_license": "CC BY-SA 3.0"
+            }
+          ]
+        },
+        {
+          "failure_id": "hose_twists_while_tightening",
+          "title": "The hose twists when you tighten the nut",
+          "description": "Turning the nut drags the braided hose round with it, which can loosen the other end, kink the braid or crush the inner tube.",
+          "likelihood": "medium",
+          "warning_signs": [
+            "The hose turns with the nut",
+            "Drips at the far end"
+          ],
+          "point_of_no_return_warning": "Do not keep tightening while the hose turns. A damaged braid can burst later.",
+          "contingency_steps": [
+            "Hold the crimped hose end with pliers while you turn the nut.",
+            "Replace any kinked or flattened hose."
+          ],
+          "rescue_tool_ids": [
+            "braided_supply_line",
+            "adjustable_wrench_pair"
+          ],
+          "sources": [
+            {
+              "source_title": "How can I connect or union two flexible water supply lines with female connectors of diameters 1/2\" and 3/8\"?",
+              "source_url": "https://diy.stackexchange.com/questions/238317/how-can-i-connect-or-union-two-flexible-water-supply-lines-with-female-connector",
+              "source_author": "bobflux",
+              "source_license": "CC BY-SA 4.0"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "tool_id": "adjustable_wrench_pair",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "bucket_and_towels",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "braided_supply_line",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "putty_knife",
+          "tier": "MANDATORY"
+        },
+        {
+          "tool_id": "faucet_deep_socket",
+          "tier": "PRE_JOB_INSURANCE",
+          "why": "Check whether a collar or tight space will block the basin wrench."
+        },
+        {
+          "tool_id": "basin_wrench",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "headlamp",
+          "tier": "PRE_JOB_INSURANCE"
+        },
+        {
+          "tool_id": "mini_hacksaw",
+          "tier": "CONTINGENCY_ONLY"
+        }
+      ],
+      "stop_and_call_pro": [
+        "Water still flows when the shutoff valves are closed.",
+        "The supply pipes in the cabinet or wall twist, kink or leak.",
+        "A shutoff valve will not turn or starts to leak."
+      ]
+    }
+  ]
+}

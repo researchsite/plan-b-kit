@@ -94,7 +94,7 @@
             "If a second try fails, stop and call a plumber."
           ],
           "rescue_tool_ids": [
-            "series_cartridge_puller"
+            "cartridge_puller"
           ]
         },
         {
@@ -168,13 +168,9 @@
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "series_cartridge_puller",
+          "tool_id": "cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Check the listing names your valve series before buying."
-        },
-        {
-          "tool_id": "series_cartridge_puller",
-          "tier": "CONTINGENCY_ONLY"
+          "why": "A seized cartridge is the most common way this job stalls. Any brand that fits your valve works."
         }
       ],
       "stop_and_call_pro": [
