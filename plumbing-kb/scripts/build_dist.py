@@ -10,6 +10,7 @@ Output (served as-is by GitHub Pages, so every file is a JSON endpoint):
   dist/v1/failures.json            every failure mode, flattened, with rescue tools resolved
   dist/v1/tools_catalog.json       tool catalog
   dist/v1/image_manifest.json      every image with license + verification flag
+  dist/v1/license.json             dataset licence, attribution rules, disclaimer, licence URLs
   dist/v1/attribution.json         every community Q&A source (CC BY-SA) with author, licence and where used
 
 Run from anywhere: python plumbing-kb/scripts/build_dist.py
@@ -55,6 +56,7 @@ def insurance_tool_ids(fixture: dict) -> list[str]:
 
 
 def index_row(fixture: dict, tools: dict[str, dict]) -> dict:
+    sourced = bool(fixture_sources(fixture))
     fid = fixture["fixture_id"]
     failures = [(t["task_id"], f) for t in fixture["tasks"] for f in t["failure_modes"]]
     insurance = insurance_tool_ids(fixture)
@@ -82,17 +84,22 @@ def index_row(fixture: dict, tools: dict[str, dict]) -> dict:
         "unverified_tools": sorted({tools[r["tool_id"]]["canonical_name"] for t in fixture["tasks"] for r in t["tools"]
                                     if r["tool_id"] in tools and tools[r["tool_id"]].get("needs_verification")}),
         "has_real_photos": any(not i.get("needs_url_verification") for i in fixture["images"]),
+        "requires_attribution": sourced,
+        "license": "CC BY-SA 4.0",
         "sourced_failures": sum(1 for _, f in failures if f.get("sources")),
         "insurance_tool_ids": insurance,
         "insurance_tool_names": [tools[t]["canonical_name"] for t in insurance if t in tools],
         "insurance_cost_usd": round(sum(tools[t]["avg_cost_usd"] for t in insurance if t in tools), 2),
-        "thumbnail": {"url": thumb["url"], "state": thumb["state"], "needs_url_verification": bool(thumb.get("needs_url_verification"))},
+        "thumbnail": {"url": thumb["url"], "state": thumb["state"], "needs_url_verification": bool(thumb.get("needs_url_verification")),
+                      "alt": thumb["vision_description"], "source_license": thumb["source_license"], "source_author": thumb.get("source_author", ""),
+                      "source_url": thumb.get("source_url", ""),
+                      "requires_attribution": thumb["source_license"] not in ("CC0", "Public Domain", "Manufacturer-Permitted", "PLACEHOLDER")},
         "detail_url": f"fixtures/{fid}.json",
         "search_text": " ".join(search_bits).lower(),
     }
 
 
-def flatten_failures(fixtures: list[dict], tools: dict[str, dict]) -> list[dict]:
+def flatten_failures(fixtures: list[dict], tools: dict[str, dict], lic: dict | None = None) -> list[dict]:
     out = []
     for fx in fixtures:
         for task in fx["tasks"]:
@@ -104,6 +111,9 @@ def flatten_failures(fixtures: list[dict], tools: dict[str, dict]) -> list[dict]
                     "task_id": task["task_id"],
                     "task_name": task["task_name"],
                     **fm,
+                    "requires_attribution": bool(fm.get("sources")),
+                    "license": "CC BY-SA 4.0",
+                    "license_url": "../license.json",
                     "rescue_tools": [
                         {"tool_id": t, "canonical_name": tools[t]["canonical_name"], "avg_cost_usd": tools[t]["avg_cost_usd"]}
                         for t in fm.get("rescue_tool_ids", []) if t in tools
@@ -125,8 +135,51 @@ def attribution(fixtures: list[dict]) -> list[dict]:
     return sorted(by_url.values(), key=lambda r: r["source_url"])
 
 
-def image_manifest(fixtures: list[dict]) -> list[dict]:
-    return [{"fixture_id": fx["fixture_id"], **img} for fx in fixtures for img in fx["images"]]
+def image_manifest(fixtures: list[dict], lic: dict | None = None) -> list[dict]:
+    lic = lic or load_license()
+    out = []
+    for fx in fixtures:
+        for img in fx["images"]:
+            out.append({"fixture_id": fx["fixture_id"], **img,
+                        "requires_attribution": needs_credit(img["source_license"], lic),
+                        "license_url": lic["license_urls"].get(img["source_license"], ""),
+                        "display_ok": not img.get("needs_url_verification", False)})
+    return out
+
+
+def load_license(root: Path = ROOT) -> dict:
+    return load(root / "data" / "license.json")
+
+
+def needs_credit(license_name: str, lic: dict) -> bool:
+    return license_name not in lic["attribution_free_image_licenses"]
+
+
+def fixture_sources(fixture: dict) -> list[dict]:
+    seen: dict[str, dict] = {}
+    for task in fixture["tasks"]:
+        for fm in task["failure_modes"]:
+            for src in fm.get("sources", []):
+                seen.setdefault(src["source_url"], src)
+    return list(seen.values())
+
+
+def with_license(fixture: dict, lic: dict) -> dict:
+    """The fixture as served: the same data plus a licence block an app can display as-is."""
+    sources = fixture_sources(fixture)
+    images = []
+    for img in fixture["images"]:
+        img = dict(img)
+        img["requires_attribution"] = needs_credit(img["source_license"], lic)
+        img["license_url"] = lic["license_urls"].get(img["source_license"], "")
+        img["display_ok"] = not img.get("needs_url_verification", False)
+        images.append(img)
+    return {**fixture, "images": images, "license": {
+        "dataset_license": lic["dataset_license"]["name"], "dataset_license_url": lic["dataset_license"]["url"],
+        "requires_attribution": bool(sources) or any(i["requires_attribution"] and i["display_ok"] for i in images),
+        "required_notice": lic["required_notice"], "disclaimer": lic["disclaimer"],
+        "sources": [{**s, "license_url": lic["license_urls"].get(s["source_license"], "")} for s in sources],
+        "details": "../license.json"}}
 
 
 def write_json(path: Path, data) -> None:
@@ -141,6 +194,7 @@ def build(root: Path = ROOT) -> Path:
 
     catalog, fixtures = load_kb(root)
     tools = tool_lookup(catalog)
+    lic = load_license(root)
     dist = root / "dist"
     if dist.exists():  # clear contents, not the folder: a dev server may be holding it open (Windows)
         for child in dist.iterdir():
@@ -150,11 +204,17 @@ def build(root: Path = ROOT) -> Path:
     index = [index_row(fx, tools) for fx in fixtures]
     write_json(v1 / "fixtures_index.json", index)
     write_json(v1 / "tools_catalog.json", catalog)
-    write_json(v1 / "image_manifest.json", image_manifest(fixtures))
+    write_json(v1 / "image_manifest.json", image_manifest(fixtures, lic))
+    credits = attribution(fixtures)
+    write_json(v1 / "license.json", {
+        **lic,
+        "licenses_in_use": sorted({c["source_license"] for c in credits} | {i["source_license"] for f in fixtures for i in f["images"] if i["source_license"] != "PLACEHOLDER"}),
+        "attribution_url": "attribution.json",
+        "counts": {"community_sources": len(credits)}})
     write_json(v1 / "attribution.json", attribution(fixtures))
     write_json(v1 / "failures.json", flatten_failures(fixtures, tools))
     for fx in fixtures:
-        write_json(v1 / "fixtures" / f"{fx['fixture_id']}.json", fx)
+        write_json(v1 / "fixtures" / f"{fx['fixture_id']}.json", with_license(fx, lic))
     write_json(v1 / "meta.json", {
         "api_version": API_VERSION,
         "catalog_version": catalog["catalog_version"],
@@ -166,10 +226,11 @@ def build(root: Path = ROOT) -> Path:
             "images": sum(len(f["images"]) for f in fixtures),
             "community_sources": len(attribution(fixtures)),
         },
+        "license": {"name": lic["dataset_license"]["name"], "url": lic["dataset_license"]["url"], "required_notice": lic["required_notice"], "details": "license.json"},
         "note": "General guidance, not professional advice. Part numbers marked part_number_verified=false must be checked with the manufacturer.",
     })
 
-    for name in ("index.html", "llms.txt"):
+    for name in ("index.html", "help.html", "llms.txt"):
         src = root / "site" / name
         if src.exists():
             shutil.copy2(src, dist / name)

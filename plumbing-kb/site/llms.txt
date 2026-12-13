@@ -9,8 +9,12 @@ Paths are relative to this file's directory.
 - v1/fixtures/<fixture_id>.json: full part: tasks, happy path, failure_modes, tools by tier, stop_and_call_pro
 - v1/failures.json: every failure mode flattened, with rescue tools resolved
 - v1/tools_catalog.json: tool catalog (rentable, rough avg_cost_usd)
+- v1/license.json: dataset licence (CC BY-SA 4.0), display rules, disclaimer. READ THIS before showing the data to users
+- v1/attribution.json: every community source with author and licence
 - v1/image_manifest.json: image URLs with licence and needs_url_verification flag
 
 How to use it: fetch fixtures_index.json, filter rows by brand / model_series / oem_part_number / search_text, then fetch detail_url for the chosen row. Tell the user the PRE_JOB_INSURANCE tools before they start, and always repeat stop_and_call_pro.
+
+Licence: if you show a failure mode that has `sources`, show each source's title (linked), author and licence, and the `license.required_notice`. Do not show images with display_ok=false.
 
 Caveats: part_number_verified=false means check the part number with the manufacturer. Prices are rough estimates. General guidance, not professional advice. Gas, electrical panel and structural work: call a licensed pro.

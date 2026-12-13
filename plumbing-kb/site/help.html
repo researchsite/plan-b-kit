@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: how to read the Plan B Library</title>
+<meta name="description" content="A plain-language guide for first-time DIYers: what each button, bar and label in the Plumbing Plan B Library means.">
+<style>
+:root{--bg:#f6f1e9;--panel:#fffdf9;--ink:#241f1a;--muted:#6b6258;--line:#e2d8c8;--accent:#c2410c;--ins:#177a4a;--ins-bg:#e8f5ee;--bad:#b42318;--bad-bg:#fdecea;--warn-bg:#fff4d6;--blue:#2563a8;--blue-bg:#e6eef8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16130f;--panel:#201b16;--ink:#f1eadf;--muted:#a79b8b;--line:#3a3229;--accent:#f08a4b;--ins:#5fd49a;--ins-bg:#16301f;--bad:#ff8f84;--bad-bg:#3a1f1c;--warn-bg:#352b12;--blue:#7fb2ee;--blue-bg:#18283b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 60px}
+header{padding:26px 0 6px}
+h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+h2{margin:34px 0 8px;font-size:1.35rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{margin:20px 0 4px;font-size:1.05rem}
+p{margin:6px 0}
+a{color:var(--accent)}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:14px 0}
+nav.toc ol{margin:4px 0 4px 18px;padding:0;columns:2;font-size:.95rem}
+@media (max-width:600px){nav.toc ol{columns:1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.tip{background:var(--ins-bg);border-left:5px solid var(--ins);border-radius:8px;padding:10px 14px;margin:12px 0}
+.warn{background:var(--bad-bg);border-left:5px solid var(--bad);border-radius:8px;padding:10px 14px;margin:12px 0}
+.note{background:var(--warn-bg);border-radius:8px;padding:10px 14px;margin:12px 0}
+dl{margin:8px 0}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 0 0;color:var(--ink)}
+.sample{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:1px 10px;font-size:.85rem;white-space:nowrap}
+.sample.dash{border-style:dashed}
+.sample.ok{background:var(--ins-bg);color:var(--ins);border-color:transparent}
+.sample.warnc{background:var(--warn-bg);border-color:transparent}
+.sample.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.meter{display:inline-flex;gap:3px;vertical-align:middle;width:110px}
+.meter i{flex:1;height:9px;border-radius:3px;background:#a16207}
+.meter i.hi{background:#b42318}
+.meter i.off{background:var(--line)}
+ol.steps li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--blue-bg)}
+.back{display:inline-block;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="index.html">&larr; Back to the Library</a>
+  <h1>How to read the <span>Plan B</span> Library</h1>
+  <p>Written for people who have never held a pipe wrench. No jargon without an explanation. If a word is new, look in the <a href="#words">word list</a>.</p>
+</header>
+
+<nav class="toc" aria-label="Contents"><b>On this page</b>
+<ol>
+  <li><a href="#idea">The idea in one minute</a></li>
+  <li><a href="#routine">Your first time: a safe routine</a></li>
+  <li><a href="#top">The top of the page</a></li>
+  <li><a href="#filters">Quick filters</a></li>
+  <li><a href="#charts">The two charts</a></li>
+  <li><a href="#cards">The part cards</a></li>
+  <li><a href="#part">Inside a part</a></li>
+  <li><a href="#checklist">The review checklist</a></li>
+  <li><a href="#words">Word list</a></li>
+  <li><a href="#trust">What to trust</a></li>
+  <li><a href="#api">For developers</a></li>
+</ol></nav>
+
+<h2 id="idea">The idea in one minute</h2>
+<p>Most home repair guides show the happy path: unscrew this, swap that, done. Real jobs go wrong halfway: a part is rusted solid, a nut turns the wrong thing, a pipe moves. By then the shops may be closed and you are stuck with water off.</p>
+<p>This Library does the opposite. For each common plumbing part it tells you <b>what usually goes wrong</b>, <b>the cheap tool that rescues you</b> (the <b>Plan B tool</b>), and <b>the point where you should stop and call a professional</b>. You buy the Plan B tool on the first shopping trip. If you never need it, many shops take returns on unopened tools, but check first.</p>
+<div class="tip"><b>The one rule:</b> read the <i>Point of no return</i> lines before you start. They tell you which action cannot be undone.</div>
+
+<h2 id="routine">Your first time: a safe routine</h2>
+<ol class="steps">
+  <li><b>Find your part.</b> Search for the brand on the faucet, or a word like <i>toilet</i>, <i>drain</i> or <i>shower</i>. Open the card and check <i>How to recognise it</i> against what you see.</li>
+  <li><b>Read the whole part page once</b> before you touch anything, including <i>Where it can go wrong</i>.</li>
+  <li><b>Shop from the shopping list.</b> Buy everything in <i>You need these</i> and <i>Plan B: buy these on the same trip</i>.</li>
+  <li><b>Find the water shutoff</b> and test it works before you start. If it does not shut the water off completely, stop. That is a call-a-pro line.</li>
+  <li><b>Work slowly.</b> If something will not move after two careful tries, go to its Plan B card. Do not force it.</li>
+  <li><b>Stop at the red box.</b> If one of the <i>Point of no return</i> lines or the <i>Stop and call a pro</i> list describes what you see, stop and call someone. Calling early is cheaper than calling after you have damaged a pipe in a wall.</li>
+</ol>
+<div class="warn"><b>Always call a professional</b> for gas, electrical panels or wiring, structural work, roofs, asbestos or water heaters. This Library does not cover them.</div>
+
+<h2 id="top">The top of the page</h2>
+<dl>
+  <dt>The four small boxes (parts, things that go wrong, tools, community sources)</dt>
+  <dd>Just counts of what is in the Library right now. <i>Community sources</i> is how many real-world answers from other DIYers some of the notes were learned from.</dd>
+  <dt>Search box</dt>
+  <dd>Type a brand (<i>moen</i>), a part number (<i>1222</i>), a problem (<i>stuck</i>, <i>leak</i>) or a tool (<i>puller</i>). Several words work together: <i>moen stuck</i> shows only parts that match both. Press <b>/</b> on your keyboard to jump to the box.</dd>
+  <dt>Sort menu</dt>
+  <dd><i>Most things that go wrong</i> puts the trickiest jobs first. <i>Cheapest Plan B kit</i> and <i>Quickest job</i> do what they say. <i>Name A-Z</i> is alphabetical.</dd>
+  <dt>Type buttons (Shower valve, Toilet tank, and so on)</dt>
+  <dd>Show only one kind of part. Click <i>All</i> to clear.</dd>
+</dl>
+
+<h2 id="filters">Quick filters</h2>
+<p>The dashed buttons narrow the list. The number in brackets is how many parts match. Click one to turn it on and click it again to turn it off. They also work together with search and the type buttons. Hover over one to see its tooltip.</p>
+<table>
+  <tr><th>Button</th><th>What it means</th><th>When to use it</th></tr>
+  <tr><td><span class="sample dash">Needs checking</span></td><td>The part still has a placeholder photo, an unchecked part number, or a tool whose fit is not confirmed.</td><td>If you are editing or reviewing the data. As a DIYer, double-check part numbers at the shop.</td></tr>
+  <tr><td><span class="sample dash">Community-sourced</span></td><td>At least one problem on the page came from a real person's answer. The source is linked.</td><td>You want to see what other DIYers actually ran into.</td></tr>
+  <tr><td><span class="sample dash">Likely to go wrong</span></td><td>Two or more of the problems are likely to happen, not just possible.</td><td>Beginners: plan extra time, and buy the Plan B tools first.</td></tr>
+  <tr><td><span class="sample dash">Stuck or seized</span></td><td>Parts that are often rusted or crusted in place.</td><td>An old house or hard water. These jobs are where the Plan B tool pays off.</td></tr>
+  <tr><td><span class="sample dash">Leaks</span></td><td>Jobs about drips and leaks.</td><td>Something is dripping and you want to know the usual causes.</td></tr>
+  <tr><td><span class="sample dash">Under 45 min</span></td><td>Jobs that normally take 45 minutes or less.</td><td>You have a short window. Real time is often longer the first time.</td></tr>
+  <tr><td><span class="sample dash">Plan B kit under $20</span></td><td>The extra rescue tools cost under about $20 in total (a rough guess).</td><td>You want the cheapest safety net.</td></tr>
+  <tr><td><span class="sample dash">No real photo yet</span></td><td>Only placeholder pictures so far.</td><td>Editors adding photos.</td></tr>
+  <tr><td><span class="sample dash">Unverified part number</span></td><td>A branded part whose number has not been checked against the maker.</td><td>Editors. DIYers should confirm before buying.</td></tr>
+</table>
+
+<h2 id="charts">The two charts</h2>
+<h3>Where jobs go wrong</h3>
+<p>One bar per part. A longer bar means more things can go wrong. <b style="color:var(--bad)">Red</b> parts of the bar are problems that are <i>likely</i> to happen. <b style="color:#a16207">Brown</b> parts are less likely. Click a bar to open the part.</p>
+<h3>Plan B tools you'll buy most</h3>
+<p>A green bar per tool. The first number is how many jobs recommend it as cheap insurance. The price is a rough US estimate. A tool near the top (a hacksaw, a headlamp) is a good first purchase for any DIY kit. Click a bar to search for it.</p>
+<p>Both charts follow your filters: switch a filter on and the charts shrink to match.</p>
+
+<h2 id="cards">The part cards</h2>
+<div class="card">
+  <p><b>Brand · Type</b>, then the <b>part name</b>, then a photo box.</p>
+  <p><span class="meter" aria-hidden="true"><i class="hi"></i><i class="hi"></i><i></i><i></i></span> The little bar has one block per way it can go wrong. <b style="color:var(--bad)">Red</b> blocks are likely, <b style="color:#a16207">brown</b> blocks are less likely.</p>
+  <p><b>"4 ways it can go wrong · ~60 min"</b> is the count of problems and the usual time for the whole job.</p>
+  <p><span class="sample ok">Plan B kit ≈ $28</span> The rough total cost of the extra rescue tools you buy up front.</p>
+  <p><span class="sample warnc">Part RP46074</span> The maker's part number. Match it, or the shop's equivalent, when you buy. <b>Generic part</b> means there is no single part number: take the old part to the shop.</p>
+  <p><span class="sample warnc">photo pending</span> <span class="sample warnc">1 tool to verify</span> <span class="sample">3 community-sourced</span> Small notes about how complete the data is. They are for editors and careful readers.</p>
+</div>
+
+<h2 id="part">Inside a part</h2>
+<p>Click a card to open it. From top to bottom:</p>
+<dl>
+  <dt>Review checklist</dt><dd>For editors. A ✓ means checked, a ✗ means a person still needs to check it. <a href="#checklist">Details below.</a></dd>
+  <dt>How to recognise it</dt><dd>A short list of what the part looks like, so you know you have the right page. Then up to four photos:
+    <ul>
+      <li><b>oem clean</b>: a brand-new one. Your reference.</li>
+      <li><b>installed intact</b>: it is in place and looks normal.</li>
+      <li><b>calcified stuck</b>: crusty and likely seized.</li>
+      <li><b>broken inside valve</b>: snapped, with a piece left in the fitting.</li>
+    </ul>
+    If yours looks like the last two, expect the Plan B tools to be needed. Photos can show a credit line: that is the photographer, and you should leave it where it is.</dd>
+  <dt>The numbered path (1, 2, 3 … ✓)</dt><dd>The happy path: the steps when everything goes right. Read it first so you know what you are aiming for.</dd>
+  <dt>"Where it can go wrong, and the Plan B" (the dashed red line)</dt><dd>The heart of the page. Each card is one problem:
+    <ul>
+      <li><b>Title and chance</b>: <span class="sample bad">high chance</span> happens a lot, <span class="sample warnc">medium chance</span> sometimes, <span class="sample">low chance</span> rarely.</li>
+      <li><b>Signs</b>: how you notice it is happening.</li>
+      <li><b>Point of no return</b> (red box): the action you must not take. Crossing it usually means damage that needs a professional, such as a cracked valve inside a wall.</li>
+      <li><b>Numbered steps</b>: the Plan B. What to do instead, in order.</li>
+      <li><b>🛟 Green chips</b>: the rescue tools for this problem, with a rough price.</li>
+      <li><b>Learned from</b>: the real post this came from, with its author and licence. Open it if you want the full story.</li>
+    </ul></dd>
+  <dt>Shopping list by tier</dt><dd>
+    <ul>
+      <li><b style="color:var(--blue)">You need these</b>: for the job to go right.</li>
+      <li><b style="color:var(--ins)">Plan B: buy these on the same trip</b> (the green box): cheap insurance. This is the box that saves a second trip.</li>
+      <li><b style="color:#a16207">Only if it goes wrong</b>: not needed at the start. A tool with "can rent" can be rented from some hardware stores. "verify fit" means check it fits your model before you buy.</li>
+    </ul></dd>
+  <dt>Stop and call a pro if…</dt><dd>The red box. If any line matches what you see, put the tools down.</dd>
+  <dt>Licence and credits</dt><dd>Where the information came from and how it can be reused. You do not need to read it to do the job.</dd>
+  <dt>Raw JSON for this part</dt><dd>The same information as plain data, for apps and AI agents.</dd>
+</dl>
+
+<h2 id="checklist">The review checklist</h2>
+<p>This panel is mostly for the people who maintain the Library. It lists what has been confirmed (<b style="color:var(--ins)">✓</b>) and what still needs a person (<b style="color:var(--bad)">✗</b>):</p>
+<ul>
+  <li><b>Part number</b>: checked against the maker's own listing, or "generic" because there is no single number.</li>
+  <li><b>Photos</b>: real, licensed photos, not placeholders.</li>
+  <li><b>Tools to verify</b>: tools whose fit for your model is not confirmed yet. Check the shop listing names your series.</li>
+  <li><b>Point of no return</b>: every problem names its line you must not cross.</li>
+  <li><b>Plan B and stop lines</b>: every job has a rescue tool and a "call a pro" list.</li>
+  <li><b>Community sources</b>: how many problems were learned from real DIYers' answers.</li>
+</ul>
+<div class="note">A ✗ does not mean the advice is wrong. It means a person has not yet checked that detail. When in doubt, ask at the hardware store counter.</div>
+
+<h2 id="words">Word list</h2>
+<dl>
+  <dt>Plan B tool</dt><dd>A cheap tool that rescues a job when a step goes wrong, for example a cartridge puller for a stuck faucet cartridge.</dd>
+  <dt>Point of no return</dt><dd>The action after which you cannot undo the damage, such as hammering on a valve body.</dd>
+  <dt>Cartridge</dt><dd>The cylinder inside a single-handle faucet or shower valve that controls the water. It wears out and drips.</dd>
+  <dt>Puller (cartridge puller)</dt><dd>A tool that grips a stuck cartridge and pulls it straight out. Brand does not matter, fit does.</dd>
+  <dt>Bonnet nut</dt><dd>The big nut that holds a cartridge or valve stem in place.</dd>
+  <dt>Retaining clip</dt><dd>A small metal clip (often a horseshoe shape) that holds a cartridge in. Pull it out first.</dd>
+  <dt>Ferrule (compression sleeve)</dt><dd>A thin brass ring that squeezes onto a pipe under a nut to make a seal.</dd>
+  <dt>Angle stop (shutoff valve)</dt><dd>The small valve under a sink or behind a toilet that turns the water off for just that fixture.</dd>
+  <dt>Packing</dt><dd>The soft material under a valve's stem nut that stops water leaking up around the stem.</dd>
+  <dt>Flange (closet flange)</dt><dd>The ring on the floor that the toilet bolts down to and that connects to the drain pipe.</dd>
+  <dt>Wax ring</dt><dd>A wax seal between the toilet and the flange. It can only be used once.</dd>
+  <dt>P-trap and slip joint</dt><dd>The U-shaped bend under a sink that holds water to block drain smells, and the nut-and-washer joints that connect it.</dd>
+  <dt>Basin wrench</dt><dd>A long wrench with a swivel head for nuts you cannot reach, such as faucet nuts behind a sink.</dd>
+  <dt>Penetrating oil</dt><dd>A thin oil that creeps into rusty threads to loosen them. Keep it off rubber seals.</dd>
+  <dt>PEX</dt><dd>Flexible plastic water pipe, often red or blue, held on its fittings by metal rings or clamps.</dd>
+  <dt>Plumber's putty</dt><dd>A soft clay-like seal that goes under a drain flange. Follow the sink maker's instructions.</dd>
+  <dt>NSF-61 grease</dt><dd>A grease approved for use around drinking water. Use it, rather than petroleum jelly, on seals.</dd>
+</dl>
+
+<h2 id="trust">What to trust</h2>
+<ul>
+  <li><b>Part numbers</b> shown without "(unverified)" were checked against the maker's or a retailer's listing. Always confirm with the shop. Makers change numbers.</li>
+  <li><b>Prices</b> are rough US estimates, not quotes.</li>
+  <li><b>Photos</b> marked "photo coming soon" are placeholders. When a photo is shown, its credit line is next to it.</li>
+  <li><b>Community notes</b> are written in our own words from real answers on <a href="https://diy.stackexchange.com">DIY Stack Exchange</a>. They link back to the original so you can read it.</li>
+  <li>This is <b>general guidance, not professional advice</b>. When the page says stop, stop.</li>
+</ul>
+
+<h2 id="api">For developers</h2>
+<p>Everything here is plain JSON: <a href="v1/fixtures_index.json">fixtures_index.json</a>, <a href="v1/failures.json">failures.json</a>, <a href="v1/tools_catalog.json">tools_catalog.json</a>, <a href="v1/image_manifest.json">image_manifest.json</a>, <a href="v1/attribution.json">attribution.json</a>, <a href="v1/license.json">license.json</a> and <a href="v1/meta.json">meta.json</a>. See <a href="llms.txt">llms.txt</a>.</p>
+<p>If you show this data in your own app you must show the credits. <a href="v1/license.json">license.json</a> lists the exact rules.</p>
+<p><a class="back" href="index.html">&larr; Back to the Library</a></p>
+</div>
+</body>
+</html>

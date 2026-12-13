@@ -1,0 +1,26 @@
+{
+  "license_version": "1.0.0",
+  "dataset_license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "required_notice": "Plumbing Plan B Library. Some failure notes are paraphrased from community answers on DIY Stack Exchange (CC BY-SA 3.0 or 4.0). Keep the credit shown with each note.",
+  "attribution_rules": [
+    "If you show a failure mode that has a non-empty `sources` list, show each source: its title as a link to `source_url`, the `source_author`, and the `source_license`. Linking to the part's page in the Library instead is not enough on its own.",
+    "If you show text from a part that has `requires_attribution: true`, also show the `required_notice` somewhere on the same screen or message.",
+    "Share-alike: if you publish a dataset or text derived from this data, keep it under CC BY-SA and keep the credits.",
+    "Images: if an image has `requires_attribution: true`, show its `source_license`, `source_author` and a link to `source_url` next to it. Images flagged `needs_url_verification: true` are placeholders: do not display them.",
+    "Do not remove or shorten the safety disclaimer, or the `stop_and_call_pro` list, when you show a plan."
+  ],
+  "disclaimer": "General guidance, not professional advice. If a job involves gas, an electrical panel or wiring, structural work, a roof, asbestos or a water heater, stop and call a licensed professional. Part numbers and prices may be out of date: check with the manufacturer.",
+  "license_urls": {
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Public Domain": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "attribution_free_image_licenses": ["CC0", "Public Domain", "Manufacturer-Permitted", "PLACEHOLDER"],
+  "legal_note": "Sources use CC BY-SA 3.0 and 4.0. Each failure mode keeps its own source licence, and we describe the dataset as CC BY-SA 4.0 as our best reading. This is not legal advice: ask a lawyer if you plan commercial reuse."
+}

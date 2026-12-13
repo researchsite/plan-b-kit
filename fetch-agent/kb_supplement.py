@@ -70,8 +70,15 @@ def format_supplement(rows: list[dict], fixture: dict | None, base: str) -> str:
     lines = [head, f"**{fixture['brand']} {fixture['model_series']}** (part {fixture['oem_part_number']})"]
     failures = [f for t in fixture["tasks"] for f in t["failure_modes"]]
     failures.sort(key=lambda f: f.get("likelihood") != "high")
-    for f in failures[:2]:
+    shown = failures[:2]
+    for f in shown:
         lines.append(f"- {f['title']}. Point of no return: {f['point_of_no_return_warning']}")
+    credits = list(dict.fromkeys(
+        f"{x['source_author']} ({x['source_license']}) {x['source_url']}" for f in shown for x in f.get("sources", [])))
+    if credits:  # CC BY-SA: credit every source behind what we show
+        notice = (fixture.get("license") or {}).get("required_notice", "Learned from community answers on DIY Stack Exchange (CC BY-SA).")
+        lines.append(f"Credit: {notice}")
+        lines.extend(f"- {c}" for c in credits)
     lines.append(f"Full details: {base}/#{fixture['fixture_id']}")
     return "\n".join(lines)
 

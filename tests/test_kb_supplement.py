@@ -49,7 +49,7 @@ def test_single_match_text_is_labelled_and_short():
     text = kb.format_supplement([INDEX[[r["fixture_id"] for r in INDEX].index("moen_positemp_1222")]], fx, "https://kb.example")
     assert "adds to the plan above" in text and "check part numbers" in text
     assert "https://kb.example/#moen_positemp_1222" in text
-    assert text.count("\n- ") <= 2
+    assert text.count("Point of no return") <= 2
 
 
 def test_disabled_without_url():
@@ -77,3 +77,16 @@ def test_happy_path_with_fake_site(monkeypatch):
     monkeypatch.setattr(kb, "_get", fake)
     out = asyncio.run(kb.kb_supplement("kohler gp800820 stuck", base="https://kb.example"))
     assert out and "Kohler" in out and "Extra from the Plumbing Plan B Library" in out
+
+
+def test_credit_line_when_a_source_is_shown():
+    fx = BY_ID["moen_positemp_1222"]  # its first (high-chance) failure cites a CC BY-SA answer
+    row = next(r for r in INDEX if r["fixture_id"] == "moen_positemp_1222")
+    text = kb.format_supplement([row], fx, "https://kb.example")
+    assert "Credit:" in text and "CC BY-SA" in text and "https://diy.stackexchange.com" in text
+
+
+def test_no_credit_line_without_sources():
+    fx = BY_ID["kohler_ritetemp_gp800820"]  # no community sources
+    row = next(r for r in INDEX if r["fixture_id"] == "kohler_ritetemp_gp800820")
+    assert "Credit:" not in kb.format_supplement([row], fx, "https://kb.example")

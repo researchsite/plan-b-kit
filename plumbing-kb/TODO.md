@@ -9,7 +9,7 @@
 ## 2. Replace placeholder images
 - A search of Wikimedia Commons found no usable photos of these parts, so all images are still placeholders. Take your own photos (you then own the licence) or get written permission.
 - [ ] Every image URL is a placeholder (`https://example.com/plumbing-kb/placeholder/...`) tagged `needs_url_verification: true`.
-- [ ] For each: find a photo you may use, set `url`, `source_license`, `source_url`, `source_author` (required for CC BY-SA), and remove the flag.
+- [ ] For each: find a photo you may use, then run `python plumbing-kb/scripts/set_image.py <fixture_id> <STATE> --url ... --license ... --author ... --source-url ...` (it checks the URL, sets the credit fields and removes the flag). Credit is required for CC BY and CC BY-SA.
 - [ ] `python plumbing-kb/scripts/check_links.py` (add `--strict` once all are real). The weekly workflow `plumbing-kb link check` runs it every Monday 06:00 UTC.
 
 ## 3. Verify the facts
@@ -37,3 +37,6 @@
 ## 6. Nice to have
 - [ ] Add more fixtures (use the schema; keep the safety rules).
 - [ ] Add a short `CHANGELOG.md` line in the main project when this is announced (kept out of this commit to avoid touching existing files).
+
+## 7. Wire it into the main app
+- [ ] Give `plumbing-kb/INTEGRATION.md` to a coding session. It lists every endpoint, the licence display rules and the exact file-by-file changes.

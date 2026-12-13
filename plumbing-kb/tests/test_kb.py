@@ -127,3 +127,39 @@ def test_index_has_review_fields():
     assert all(isinstance(r["has_real_photos"], bool) and isinstance(r["unverified_tools"], list) for r in rows.values())
     assert any("Cartridge puller" in n for n in rows["moen_positemp_1222"]["unverified_tools"])
     assert rows["bathtub_drain_stopper_strainer"]["sourced_failures"] == 3
+
+
+def test_license_in_every_served_file(tmp_path):
+    import json, shutil
+    root = tmp_path / "kb"
+    for d in ("schema", "data", "site", "scripts"):
+        shutil.copytree(KB / d, root / d)
+    dist = build_dist.build(root)
+    v1 = dist / "v1"
+    lic = json.loads((v1 / "license.json").read_text(encoding="utf-8"))
+    assert lic["dataset_license"]["name"].startswith("CC BY-SA") and lic["attribution_rules"] and lic["disclaimer"]
+    assert json.loads((v1 / "meta.json").read_text(encoding="utf-8"))["license"]["required_notice"]
+    for f in (v1 / "fixtures").glob("*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        assert d["license"]["required_notice"] and d["license"]["disclaimer"]
+        has_sources = any(fm.get("sources") for t in d["tasks"] for fm in t["failure_modes"])
+        assert d["license"]["requires_attribution"] == has_sources or any(i["requires_attribution"] and i["display_ok"] for i in d["images"])
+        assert all("display_ok" in i for i in d["images"])
+    idx = json.loads((v1 / "fixtures_index.json").read_text(encoding="utf-8"))
+    assert all("requires_attribution" in r for r in idx)
+
+
+def test_verified_image_needs_real_licence_and_credit(tmp_path):
+    import json, shutil
+    root = tmp_path / "kb"
+    shutil.copytree(KB / "schema", root / "schema")
+    shutil.copytree(KB / "data", root / "data")
+    p = root / "data" / "fixtures" / "toilet_wax_ring_flange.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["images"][0].pop("needs_url_verification")  # still PLACEHOLDER + example.com
+    p.write_text(json.dumps(d), encoding="utf-8")
+    assert any("verified image needs a real licence" in e for e in validate_kb.validate(root)[0])
+    d["images"][0].update({"url": "https://upload.example.org/a.jpg", "source_license": "CC BY 4.0"})
+    p.write_text(json.dumps(d), encoding="utf-8")
+    errs = validate_kb.validate(root)[0]
+    assert any("requires source_author" in e for e in errs) and any("requires source_url" in e for e in errs)

@@ -15,10 +15,11 @@ schema/fixture.schema.json   Draft-07 schema: fixtures, tools catalog (#/definit
 data/tools_catalog.json      tools, rescue tools, parts: rentable flag + rough avg_cost_usd
 data/fixtures/*.json         one file per part family (file name = fixture_id)
 data/candidates/             mined drafts (needs_review), never published automatically
+data/license.json            dataset licence, display rules, disclaimer (copied into every served file)
 scripts/validate_kb.py       schema + tool references + safety linter + CC BY-SA attribution
 scripts/build_dist.py        data -> dist/ (also copies site/)
-scripts/mine_stackexchange.py, scripts/check_links.py
-site/                        index.html (search UI) and llms.txt, copied into dist/
+scripts/mine_stackexchange.py, scripts/check_links.py, scripts/set_image.py, scripts/dev_server.py
+site/                        index.html (search UI), help.html and llms.txt, copied into dist/
 app/main.py                  FastAPI photo-identify demo
 tests/test_kb.py             offline tests
 dist/                        build output (gitignored)
@@ -67,6 +68,24 @@ Without a key it runs in a clearly labelled **DEMO mode**: it matches on the tex
 curl https://<owner>.github.io/<repo>/v1/fixtures_index.json
 ```
 Tool tiers: `MANDATORY` (you need it), `PRE_JOB_INSURANCE` (cheap Plan B, buy it up front), `CONTINGENCY_ONLY` (only if it goes wrong).
+
+## Photos: external links with credit
+Photos are **linked, not copied**: `images[].url` is the external address, next to `source_license`, `source_author` and `source_url`. To add one:
+```bash
+python plumbing-kb/scripts/set_image.py moen_positemp_1222 OEM_CLEAN \
+  --url https://upload.wikimedia.org/.../photo.jpg --license "CC BY-SA 4.0" \
+  --author "Jane Doe" --source-url https://commons.wikimedia.org/wiki/File:Photo.jpg
+```
+It checks that the URL really serves an image, clears the placeholder flag, validates, and undoes the change if validation fails. Rules enforced by `validate_kb.py`: a real image cannot use the `PLACEHOLDER` licence or an `example.com` URL; CC BY and CC BY-SA need author and source URL; Manufacturer-Permitted needs a source URL. The UI shows real photos with a credit line and falls back to "photo unavailable" if the host stops serving them. If a host blocks hotlinking, host a copy you have the right to use instead.
+
+## Help for first-time DIYers
+`site/help.html` (served at `/help.html`) explains every button, filter, chart, card, label and checklist item in plain language, with a safe first-time routine and a word list. The main page links to it. Quick-filter buttons also have tooltips.
+
+## Licence is part of the API
+`v1/license.json` carries the dataset licence (CC BY-SA 4.0), the display rules for apps (`attribution_rules`), the disclaimer and licence URLs. Every served fixture has a `license` block (notice, disclaimer, the sources to credit), index rows and failure rows have `requires_attribution`, and images have `requires_attribution` and `display_ok`. `meta.json` summarises it. A calling app must show the credits; see `INTEGRATION.md` section 4.
+
+## Using it from the main app
+See [INTEGRATION.md](INTEGRATION.md): endpoints, the licence rules, and the exact changes to make in the main project.
 
 ## Tools are brand-neutral
 A tool entry names what it does, not a brand (`cartridge_puller`, not a Moen or Delta part). `compatible_with` lists what it is known to fit, and `notes` say to check the listing names your valve series. Another brand that fits works just as well.

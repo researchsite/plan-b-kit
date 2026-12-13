@@ -105,6 +105,15 @@ def validate(root: Path = ROOT) -> tuple[list[str], list[str]]:
         errors.append(f"tools_catalog.json: duplicate tool_id {tid!r}")
     known = set(tool_ids)
 
+    lic_path = root / "data" / "license.json"
+    if not lic_path.exists():
+        errors.append("data/license.json is missing")
+    else:
+        lic = load_json(lic_path)
+        for key in ("dataset_license", "required_notice", "attribution_rules", "disclaimer", "license_urls"):
+            if not lic.get(key):
+                errors.append(f"data/license.json: missing {key}")
+
     files = sorted((root / "data" / "fixtures").glob("*.json"))
     if not files:
         errors.append("no fixtures found in data/fixtures/")
@@ -144,10 +153,19 @@ def validate(root: Path = ROOT) -> tuple[list[str], list[str]]:
 
         # CC BY-SA attribution
         for img in doc["images"]:
-            if img["source_license"].startswith("CC BY-SA"):
+            lic_name = img["source_license"]
+            if lic_name.startswith("CC BY"):  # BY and BY-SA both require credit
                 for field in ("source_url", "source_author"):
                     if not img.get(field):
-                        errors.append(f"{label}: image {img['image_id']}: {img['source_license']} requires {field}")
+                        errors.append(f"{label}: image {img['image_id']}: {lic_name} requires {field}")
+            if lic_name == "Manufacturer-Permitted" and not img.get("source_url"):
+                errors.append(f"{label}: image {img['image_id']}: Manufacturer-Permitted requires source_url (where the permission is)")
+            if not img.get("needs_url_verification"):
+                host = img["url"].split("/")[2] if "//" in img["url"] else ""
+                if lic_name == "PLACEHOLDER" or host.endswith("example.com"):
+                    errors.append(f"{label}: image {img['image_id']}: a verified image needs a real licence and URL (got {lic_name} {host})")
+                if not img["url"].startswith("https://"):
+                    errors.append(f"{label}: image {img['image_id']}: verified images must use https")
 
         for task in doc["tasks"]:
             for fm in task["failure_modes"]:

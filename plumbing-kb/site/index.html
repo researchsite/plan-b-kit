@@ -82,6 +82,12 @@ select{padding:10px;border-radius:10px;border:2px solid var(--line);background:v
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card .brand{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .card h3{margin:0;font-size:1.02rem;line-height:1.3}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.credit{font-size:.7rem;color:var(--muted);margin-top:3px;line-height:1.3}
+.credit a{color:var(--accent)}
+.helplink{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--accent);font-weight:600}
+.lic{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.lic a{color:var(--accent)}
 .thumb{height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--blue-bg),var(--blue-bg) 8px,transparent 8px,transparent 16px);border:1px dashed var(--line);font-size:.78rem;color:var(--muted);text-align:center;padding:4px}
 .meter{display:flex;gap:3px}
 .meter i{flex:1;height:8px;border-radius:3px;background:var(--line)}
@@ -151,6 +157,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <h1>Plumbing <span>Plan B</span> Library</h1>
     <p class="sub">What usually goes wrong halfway through a plumbing repair, and the cheap tool that rescues it. Search a faucet, valve or toilet part and see the trouble spots before you start.</p>
     <div class="stats" id="stats" aria-live="polite"></div>
+    <a class="helplink" href="help.html">? New to DIY? How to read this page</a>
   </header>
 
   <div class="controls">
@@ -191,9 +198,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </main>
 
   <footer>
-    <p><b>Use it as an API.</b> Everything here is static JSON: <a href="v1/fixtures_index.json">fixtures_index.json</a> ·
+    <p><b>New to this?</b> <a href="help.html">Read the help page</a> for what every button, bar and label means. <b>Use it as an API.</b> Everything here is static JSON: <a href="v1/fixtures_index.json">fixtures_index.json</a> ·
     <a href="v1/failures.json">failures.json</a> · <a href="v1/tools_catalog.json">tools_catalog.json</a> ·
-    <a href="v1/image_manifest.json">image_manifest.json</a> · <a href="v1/attribution.json">attribution.json</a> · <a href="v1/meta.json">meta.json</a> · <a href="llms.txt">llms.txt</a>.
+    <a href="v1/image_manifest.json">image_manifest.json</a> · <a href="v1/attribution.json">attribution.json</a> · <a href="v1/license.json">license.json</a> · <a href="v1/meta.json">meta.json</a> · <a href="llms.txt">llms.txt</a>.
     One fixture: <code>v1/fixtures/&lt;fixture_id&gt;.json</code>.</p>
     <p>General guidance, not professional advice. If you smell gas, or the job touches gas lines, electrical or structural work, stop and call a licensed pro. Part numbers marked “unverified” come from general knowledge: check them with the maker. Prices are rough estimates.</p>
     <p>Some failure notes are paraphrased from community answers on <a href="https://diy.stackexchange.com">DIY Stack Exchange</a> (CC BY-SA 3.0/4.0). Each one names its source, author and licence in the part's page. The text here can be reused under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> with the same credit.</p>
@@ -215,15 +222,15 @@ var BASE = "v1/";
 var STATE = { index: [], tools: {}, meta: null, cat: "all", q: "", sort: "risk", preset: "" };
 var isGeneric = function (f) { return /^N\/A/.test(f.oem_part_number); };
 var PRESETS = [
-  { id: "check", label: "Needs checking", test: function (f) { return (!f.part_number_verified && !isGeneric(f)) || f.unverified_tools.length > 0 || !f.has_real_photos; } },
-  { id: "sourced", label: "Community-sourced", test: function (f) { return f.sourced_failures > 0; } },
-  { id: "likely", label: "Likely to go wrong", test: function (f) { return f.high_likelihood_failures >= 2; } },
-  { id: "stuck", label: "Stuck or seized", test: function (f) { return /stuck|seiz|frozen|will not (come|budge|unscrew)/.test(f.search_text); } },
-  { id: "leak", label: "Leaks", test: function (f) { return /leak|drip|weep|seep/.test(f.search_text); } },
-  { id: "quick", label: "Under 45 min", test: function (f) { return f.estimated_minutes <= 45; } },
-  { id: "cheap", label: "Plan B kit under $20", test: function (f) { return f.insurance_cost_usd < 20; } },
-  { id: "nophoto", label: "No real photo yet", test: function (f) { return !f.has_real_photos; } },
-  { id: "unverified", label: "Unverified part number", test: function (f) { return !f.part_number_verified && !isGeneric(f); } }
+  { id: "check", label: "Needs checking", tip: "Parts that still have a placeholder photo, an unchecked part number or a tool whose fit is not confirmed. Editors: start here.", test: function (f) { return (!f.part_number_verified && !isGeneric(f)) || f.unverified_tools.length > 0 || !f.has_real_photos; } },
+  { id: "sourced", label: "Community-sourced", tip: "Parts where at least one problem was learned from a real person's answer. Each links to its source.", test: function (f) { return f.sourced_failures > 0; } },
+  { id: "likely", label: "Likely to go wrong", tip: "Parts with two or more problems that are likely to happen. Buy the Plan B tools first.", test: function (f) { return f.high_likelihood_failures >= 2; } },
+  { id: "stuck", label: "Stuck or seized", tip: "Jobs where a part may be stuck, usually from mineral build-up or rust.", test: function (f) { return /stuck|seiz|frozen|will not (come|budge|unscrew)/.test(f.search_text); } },
+  { id: "leak", label: "Leaks", tip: "Jobs that involve drips or leaks.", test: function (f) { return /leak|drip|weep|seep/.test(f.search_text); } },
+  { id: "quick", label: "Under 45 min", tip: "Jobs that usually take 45 minutes or less if nothing goes wrong.", test: function (f) { return f.estimated_minutes <= 45; } },
+  { id: "cheap", label: "Plan B kit under $20", tip: "Parts where the pre-job insurance tools cost under about $20 in total (rough estimate).", test: function (f) { return f.insurance_cost_usd < 20; } },
+  { id: "nophoto", label: "No real photo yet", tip: "Parts that only have placeholder pictures so far.", test: function (f) { return !f.has_real_photos; } },
+  { id: "unverified", label: "Unverified part number", tip: "Branded parts whose part number has not been checked against the maker.", test: function (f) { return !f.part_number_verified && !isGeneric(f); } }
 ];
 var CAT_LABEL = {
   shower_valve_cartridge: "Shower valve", faucet_cartridge: "Faucet", supply_stop_valve: "Shutoff valve",
@@ -242,6 +249,24 @@ function el(tag, cls, text) {
   return n;
 }
 function $(id) { return document.getElementById(id); }
+function photoNode(im, cls) {
+  var box = el('div', cls);
+  var ok = im && im.display_ok !== false && !im.needs_url_verification && /^https:\/\//.test(im.url);
+  if (!ok) { box.textContent = "photo coming soon"; return box; }
+  var img = document.createElement("img");
+  img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.alt = im.vision_description || im.alt || "";
+  img.addEventListener("error", function () { clear(box); box.textContent = "photo unavailable"; });
+  img.src = im.url; box.appendChild(img);
+  return box;
+}
+function creditNode(im) {
+  if (!im || im.needs_url_verification || !im.requires_attribution) return null;
+  var d = el("div", "credit"); d.appendChild(document.createTextNode("Photo: "));
+  if (im.source_url && /^https:\/\//.test(im.source_url)) { var a = el("a", null, im.source_author || "source"); a.href = im.source_url; a.target = "_blank"; a.rel = "noopener noreferrer"; d.appendChild(a); }
+  else d.appendChild(document.createTextNode(im.source_author || "source"));
+  d.appendChild(document.createTextNode(" (" + im.source_license + ")"));
+  return d;
+}
 function partLabel(num, verified) {
   if (/^N\/A/.test(num)) return "Generic part";
   return "Part " + num + (verified ? "" : " (unverified)");
@@ -289,7 +314,7 @@ function renderPresets() {
   PRESETS.forEach(function (p) {
     var n = STATE.index.filter(p.test).length;
     var b = el("button", "chip preset", p.label + " (" + n + ")"); b.type = "button";
-    b.setAttribute("aria-pressed", String(STATE.preset === p.id));
+    b.setAttribute("aria-pressed", String(STATE.preset === p.id)); b.title = p.tip;
     b.addEventListener("click", function () { STATE.preset = STATE.preset === p.id ? "" : p.id; renderPresets(); render(); });
     box.appendChild(b);
   });
@@ -333,7 +358,8 @@ function renderGrid(rows) {
     var c = el("button", "card"); c.type = "button";
     c.appendChild(el("div", "brand", f.brand + " · " + (CAT_LABEL[f.category] || f.category)));
     c.appendChild(el("h3", null, f.model_series));
-    c.appendChild(el("div", "thumb", f.thumbnail.needs_url_verification ? "photo coming soon" : "photo"));
+    c.appendChild(photoNode(f.thumbnail, "thumb"));
+    var cr = creditNode(f.thumbnail); if (cr) c.appendChild(cr);
     c.appendChild(meter(f));
     var m1 = el("div", "meta");
     m1.appendChild(el("span", null, f.failure_count + " ways it can go wrong"));
@@ -404,14 +430,22 @@ function openFixture(id, fromHash) {
     var ph = el("div", "photos");
     fx.images.forEach(function (im) {
       var p = el("div", "photo");
-      p.appendChild(el("div", "thumb", im.needs_url_verification ? "photo coming soon" : "photo"));
+      p.appendChild(photoNode(im, "thumb"));
       p.appendChild(el("b", null, im.state.replace(/_/g, " ").toLowerCase()));
       p.appendChild(el("div", null, im.vision_description));
+      var cn = creditNode(im); if (cn) p.appendChild(cn);
       ph.appendChild(p);
     });
     s1.appendChild(ph); body.appendChild(s1);
 
     fx.tasks.forEach(function (t) { body.appendChild(renderTask(t)); });
+    if (fx.license) {
+      var lc = el("div", "lic");
+      lc.appendChild(el("p", null, fx.license.required_notice));
+      var l2 = el("p", null, "Licence: "); var la = el("a", null, fx.license.dataset_license); la.href = fx.license.dataset_license_url; la.target = "_blank"; la.rel = "noopener noreferrer";
+      l2.appendChild(la); l2.appendChild(document.createTextNode(". " + fx.license.disclaimer)); lc.appendChild(l2);
+      body.appendChild(lc);
+    }
     var raw = el("p", "links"); var a = el("a", null, "Raw JSON for this part"); a.href = BASE + "fixtures/" + encodeURIComponent(id) + ".json"; raw.appendChild(a); body.appendChild(raw);
 
     if (!$("dlg").open) $("dlg").showModal();
