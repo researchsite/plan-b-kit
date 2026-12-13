@@ -48,6 +48,18 @@ server-only `NEBIUS_API_KEY`; the browser never sees it.
 
 With `MOCK_LLM=1` (offline development) the badge reads **SIMULATED (offline mock)** and nothing is sent to Nebius.
 
+## Optional: Plumbing Plan B Library
+`plumbing-kb/` is a separate plumbing knowledge base published as a static JSON API on GitHub Pages
+(what goes wrong for specific parts, the point of no return, cheap rescue tools). Set `PLUMBING_KB_URL`
+(for example `https://researchsite.github.io/plan-b-kit`) and, when a job clearly names a known part
+(brand, model or part number), the plan gets an extra labelled block under it, in the web app and in the
+chat agent. It only **adds** to the plan: off by default, no extra AI calls, never shown on a "stop" result,
+and any failure leaves the answer exactly as it was. `/api/library/status` shows whether it is reachable.
+
+**Licence:** the Library is CC BY-SA 4.0. Some failure notes are paraphrased from DIY Stack Exchange answers
+(CC BY-SA 3.0 or 4.0). The app always shows each source's title, author and licence next to what it uses.
+Anything you publish from this data must keep those credits and the same licence.
+
 ## Deploy
 `render.yaml` deploys the web app on Render. Set the env vars from `.env.example` in the Render dashboard.
 

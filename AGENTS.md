@@ -14,6 +14,8 @@ Built for the Merry Shipmas hackathon (Dec 12–19, 2026). Main challenge: **Fet
 app/main.py            FastAPI app: /, /api/analyze, /api/plan-text, /api/feedback, /api/health, /api/jobs
 app/planner.py         classify (1 AI call) -> curated plan, or a 2nd AI call for unknown jobs
 app/knowledge/jobs.json  curated, human-checked Plan B knowledge (THE moat)
+app/kb.py              optional supplement from the Plumbing Plan B Library (off unless PLUMBING_KB_URL is set)
+plumbing-kb/           separate plumbing knowledge base (static JSON API)
 app/llm.py             OpenAI-compatible client (Nebius), MockLLM for offline dev
 app/tracking.py        HMAC-hashed user reporting to Merry Shipmas
 static/                index.html, app.js (plain JS, no build), style.css
