@@ -14,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import os
 from datetime import datetime, timezone
+from math import asin, cos, radians, sin, sqrt
 from uuid import uuid4
 
 import httpx
@@ -68,7 +69,7 @@ def text_reply(text: str, end: bool = True) -> ChatMessage:
     return ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=content)
 
 
-async def ask_planner(description: str, sender: str) -> str:
+async def ask_planner(description: str, sender: str) -> tuple[str, dict | None]:
     async with httpx.AsyncClient(timeout=REPLY_TIMEOUT) as client:
         response = await client.post(
             f"{API_URL}/api/plan-text",
@@ -76,9 +77,48 @@ async def ask_planner(description: str, sender: str) -> str:
             headers={"X-Agent-Secret": SECRET, "X-Sender": sender},
         )
     if response.status_code != 200:
-        return "Sorry, I couldn't make a plan right now. Please try again in a minute."
+        return "Sorry, I couldn't make a plan right now. Please try again in a minute.", None
     from_api = response.json()
-    return format_plan(from_api)
+    return format_plan(from_api), from_api
+
+
+# --- Live lookup: hardware stores near the user (OpenStreetMap Nominatim, no API key) ---
+OSM_UA = {"User-Agent": "PlanBKit/0.1 (Merry Shipmas hackathon agent)"}
+NOMINATIM = "https://nominatim.openstreetmap.org/search"
+AWAITING_PLACE: dict[str, str] = {}  # sender -> the Plan B tool they should shop for
+
+
+def km_between(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    p1, p2 = radians(lat1), radians(lat2)
+    a = sin((p2 - p1) / 2) ** 2 + cos(p1) * cos(p2) * sin(radians(lon2 - lon1) / 2) ** 2
+    return 6371 * 2 * asin(sqrt(a))
+
+
+async def find_hardware_stores(place: str, plan_b_tool: str) -> str:
+    async with httpx.AsyncClient(timeout=6, headers=OSM_UA) as client:
+        geo = await client.get(NOMINATIM, params={"q": place, "format": "json", "limit": 1})
+        hits = geo.json()
+        if not hits:
+            return f"I couldn't find \u201c{place}\u201d. Try a city name or ZIP code."
+        lat, lon = float(hits[0]["lat"]), float(hits[0]["lon"])
+        d = 0.1  # about 10 km each way
+        found = await client.get(NOMINATIM, params={
+            "q": "hardware store", "format": "json", "limit": 8, "bounded": 1,
+            "viewbox": f"{lon - d},{lat + d},{lon + d},{lat - d}"})
+        places = found.json()
+    stores = sorted(
+        (km_between(lat, lon, float(p["lat"]), float(p["lon"])), p.get("name") or "Hardware store",
+         p["lat"], p["lon"]) for p in places)
+    if not stores:
+        return (f"No hardware stores found near {place}. Try a bigger nearby city, "
+                f"or look for \u201c{plan_b_tool}\u201d online.")
+    lines = [f"\U0001F4CD **Hardware stores near {place}** (look for: {plan_b_tool})"]
+    for dist, name, s_lat, s_lon in stores[:4]:
+        link = f"https://www.openstreetmap.org/?mlat={s_lat}&mlon={s_lon}#map=17/{s_lat}/{s_lon}"
+        lines.append(f"- {name}, {dist:.1f} km: {link}")
+    lines.append("\n\U0001F4A1 Buy the Plan B tool now and return it if you don't need it. "
+                 "Call ahead to check stock.")
+    return "\n".join(lines)
 
 
 def format_plan(result: dict) -> str:
@@ -106,16 +146,30 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
     if len(text) < 6 or text.lower() in {"hi", "hello", "help", "hey"}:
         await ctx.send(sender, text_reply(HELP))
         return
+    end_session = True
     try:
-        reply = await asyncio.wait_for(ask_planner(text, sender), timeout=AGENT_SLA_SECONDS)
+        if sender in AWAITING_PLACE and len(text) <= 60:
+            tool = AWAITING_PLACE.pop(sender)
+            reply = await asyncio.wait_for(find_hardware_stores(text, tool),
+                                           timeout=AGENT_SLA_SECONDS)
+        else:
+            AWAITING_PLACE.pop(sender, None)
+            reply, result = await asyncio.wait_for(ask_planner(text, sender),
+                                                   timeout=AGENT_SLA_SECONDS)
+            if result and result.get("status") != "stop" and result.get("plan"):
+                tools = [g["plan_b_tool"] for g in result["plan"]["goes_wrong"]]
+                AWAITING_PLACE[sender] = ", ".join(tools[:2])
+                reply += ("\n\n📍 **Reply with your city or ZIP** and I'll find hardware "
+                          "stores near you for the Plan B tool.")
+                end_session = False
     except asyncio.TimeoutError:
         ctx.logger.warning("Planner too slow; sent fallback")
         reply = ("That one is taking too long. Please try again in a minute, "
                  f"or use the photo version: {WEB_URL}")
-    except httpx.HTTPError:
-        ctx.logger.warning("Planner API unreachable")
+    except (httpx.HTTPError, ValueError, KeyError) as exc:  # never leave the user hanging
+        ctx.logger.warning("Lookup failed: %s", type(exc).__name__)
         reply = "Sorry, my workshop is offline for a moment. Please try again shortly."
-    await ctx.send(sender, text_reply(reply))
+    await ctx.send(sender, text_reply(reply, end=end_session))
 
 
 @chat.on_message(ChatAcknowledgement)
