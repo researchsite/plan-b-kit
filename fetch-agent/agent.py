@@ -26,6 +26,21 @@ from uagents_core.contrib.protocols.chat import (
     chat_protocol_spec,
 )
 
+def _load_dotenv() -> None:
+    """Read ../.env (gitignored) so AGENT_SEED etc. don't have to be exported by hand."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".env")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_dotenv()
+
 API_URL = os.environ.get("PLANB_API_URL", "http://localhost:8000").rstrip("/")
 SECRET = os.environ.get("AGENT_SHARED_SECRET", "")
 WEB_URL = os.environ.get("PLANB_WEB_URL", API_URL)
@@ -70,7 +85,7 @@ def format_plan(result: dict) -> str:
     if result.get("status") == "stop":
         return f"🚦 Stop: {result['stop_reason']} Please call a licensed professional."
     p = result["plan"]
-    lines = [f"**{p['name']}** ({p['difficulty']}, {p['time']})"]
+    lines = ["🛟 **Plan B Kit**", f"**{p['name']}** ({p['difficulty']}, {p['time']})"]
     if result.get("source") == "ai":
         lines.append("_AI-generated plan: double-check before buying._")
     lines.append("\n⚠️ **What usually goes wrong** (buy the Plan B tool on the same trip):")
