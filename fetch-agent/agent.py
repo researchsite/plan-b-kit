@@ -164,17 +164,36 @@ def format_plan(result: dict) -> str:
     return "\n".join(lines)
 
 
+def chat_text(content) -> str:
+    """The user's words only: non-empty text parts. Session start/end frames give an empty string."""
+    parts = [c.text.strip() for c in content
+             if isinstance(c, TextContent) and isinstance(c.text, str) and c.text.strip()]
+    return "\n".join(parts)
+
+
+JOB_WORDS = {"fix", "replace", "repair", "install", "leak", "leaking", "drip", "dripping", "clog", "clogged",
+             "running", "broken", "stuck", "patch", "how", "what", "need", "help", "my", "the"}
+
+
+def looks_like_place(text: str) -> bool:
+    """A short reply like 'Seattle' or '98101', not a new repair question like 'fix a running toilet'."""
+    words = text.lower().replace(",", " ").split()
+    return 0 < len(words) <= 5 and len(text) <= 40 and not JOB_WORDS & set(words)
+
+
 @chat.on_message(ChatMessage)
 async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
     await ctx.send(sender, ChatAcknowledgement(
         timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id))
-    text = " ".join(c.text for c in msg.content if isinstance(c, TextContent)).strip()
+    text = chat_text(msg.content)
+    if not text:
+        return  # session start/end frames carry no question: acknowledge only, never end the session
     if len(text) < 6 or text.lower() in {"hi", "hello", "help", "hey"}:
-        await ctx.send(sender, text_reply(HELP))
+        await ctx.send(sender, text_reply(HELP, end=False))  # keep the session open for the real question
         return
     end_session = True
     try:
-        if sender in AWAITING_PLACE and len(text) <= 60:
+        if sender in AWAITING_PLACE and looks_like_place(text):
             tool = AWAITING_PLACE.pop(sender)
             reply = await asyncio.wait_for(find_hardware_stores(text, tool),
                                            timeout=AGENT_SLA_SECONDS)

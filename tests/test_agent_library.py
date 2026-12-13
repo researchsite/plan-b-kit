@@ -42,3 +42,25 @@ def test_ambiguous_match_shows_links_only():
 def test_stop_result_never_shows_library():
     stop = {"status": "stop", "stop_reason": "Gas.", "library": LIBRARY}
     assert "Library" not in agent.format_plan(stop)
+
+
+# ---- chat handling: session frames and the city reply ----
+from uagents_core.contrib.protocols.chat import EndSessionContent, StartSessionContent, TextContent  # noqa: E402
+
+
+def test_session_frames_have_no_text():
+    assert agent.chat_text([StartSessionContent(type="start-session")]) == ""
+    assert agent.chat_text([EndSessionContent(type="end-session")]) == ""
+    assert agent.chat_text([TextContent(type="text", text="   ")]) == ""
+
+
+def test_chat_text_keeps_the_users_words():
+    content = [StartSessionContent(type="start-session"), TextContent(type="text", text=" fix my toilet ")]
+    assert agent.chat_text(content) == "fix my toilet"
+
+
+def test_city_replies_are_places_and_new_jobs_are_not():
+    for place in ["Seattle", "98101", "Austin, TX", "New York"]:
+        assert agent.looks_like_place(place), place
+    for job in ["fix a running toilet", "my moen 1222 shower cartridge is stuck", "replace the wax ring"]:
+        assert not agent.looks_like_place(job), job
