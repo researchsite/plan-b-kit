@@ -3,6 +3,8 @@
 Every version lists the feedback that drove it (Merry Shipmas scores progress across shipped versions).
 
 ## Unreleased
+- Chat agent can add an optional "Extra from the Plumbing Plan B Library" block (failure points of no return for recognised plumbing parts). It only adds to the plan, is off unless `PLUMBING_KB_URL` is set, and is skipped on any error or safety stop
+- New `plumbing-kb/`: separate plumbing knowledge base (10 checked parts, static JSON API for GitHub Pages, search page, photo demo, Stack Exchange miner)
 
 ## v0.1.1 — 2026-12-12 — Real Nebius model, workshop look
 **Feedback behind it:** builder's own first test: plain look felt generic, and the AI timeout was too long.

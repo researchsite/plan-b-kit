@@ -14,4 +14,6 @@ Keywords: DIY, home repair, plumbing, faucet, toilet, drain, caulk, drywall, doo
 
 After the plan, reply with your city or ZIP and I'll find hardware stores near you that may stock the Plan B tool.
 
+For recognised plumbing parts (for example a Moen 1222 shower cartridge) I may add a short extra from the Plumbing Plan B Library with the point where a job can no longer be saved.
+
 *General guidance, not professional advice. Gas, electrical panel, and structural work: call a licensed pro.*

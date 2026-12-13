@@ -18,6 +18,7 @@ from math import asin, cos, radians, sin, sqrt
 from uuid import uuid4
 
 import httpx
+from kb_supplement import kb_supplement
 from uagents import Agent, Context, Protocol
 from uagents_core.contrib.protocols.chat import (
     ChatAcknowledgement,
@@ -154,9 +155,13 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
                                            timeout=AGENT_SLA_SECONDS)
         else:
             AWAITING_PLACE.pop(sender, None)
-            reply, result = await asyncio.wait_for(ask_planner(text, sender),
-                                                   timeout=AGENT_SLA_SECONDS)
+            # The plumbing-kb extra runs in parallel (adds no wait) and never raises.
+            (reply, result), extra = await asyncio.wait_for(
+                asyncio.gather(ask_planner(text, sender), kb_supplement(text)),
+                timeout=AGENT_SLA_SECONDS)
             if result and result.get("status") != "stop" and result.get("plan"):
+                if extra:
+                    reply += "\n\n" + extra
                 tools = [g["plan_b_tool"] for g in result["plan"]["goes_wrong"]]
                 AWAITING_PLACE[sender] = ", ".join(tools[:2])
                 reply += ("\n\n📍 **Reply with your city or ZIP** and I'll find hardware "
