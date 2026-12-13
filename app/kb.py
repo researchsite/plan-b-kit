@@ -23,7 +23,8 @@ log = logging.getLogger("planb.kb")
 LABEL = "Extra from the Plumbing Plan B Library (reference data, adds to the plan above)"
 MAX_HIGHLIGHTS = 2
 
-_cache: dict = {"at": 0.0, "index": None, "tools": {}, "fixtures": {}}
+DOWN_PAUSE_SECONDS = 60
+_cache: dict = {"at": 0.0, "index": None, "tools": {}, "fixtures": {}, "down_until": 0.0}
 
 # Words too common to identify a part.
 GENERIC = {"generic", "series", "single", "handle", "shower", "valve", "cartridge", "faucet", "toilet", "sink",
@@ -129,7 +130,7 @@ def _highlight(failure: dict, tool_names: dict[str, str]) -> dict:
 def lookup(user_text: str, what_i_see: str = "", fixture_details: str = "") -> dict | None:
     """The `library` block for a plan, or None. Never raises."""
     settings = get_settings()
-    if not settings.kb_url:
+    if not settings.kb_url or time.time() < _cache["down_until"]:
         return None
     try:
         text = " ".join(part for part in (user_text, what_i_see, fixture_details) if part)
@@ -156,6 +157,7 @@ def lookup(user_text: str, what_i_see: str = "", fixture_details: str = "") -> d
                                                   for s in task.get("stop_and_call_pro", [])][:4]}}
     except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
         log.warning("Library lookup failed: %s", type(exc).__name__)  # error type only, never user text
+        _cache["down_until"] = time.time() + DOWN_PAUSE_SECONDS  # don't make every request wait on a dead site
         return None
 
 

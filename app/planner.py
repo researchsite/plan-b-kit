@@ -6,6 +6,7 @@ Only unknown jobs trigger a second, clearly labeled AI-generated call.
 """
 from __future__ import annotations
 
+from . import kb
 from .knowledge import catalog_for_prompt, get_job
 from .llm import LLM
 
@@ -70,7 +71,7 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None) -> dict:
         plan = {k: job[k] for k in ("id", "name", "difficulty", "time", "tools", "materials",
                                     "goes_wrong", "stop_and_call_pro", "verified")}
         status = "ok" if base["confidence"] >= LOW_CONFIDENCE else "unsure"
-        return {**base, "status": status, "source": "curated", "plan": plan}
+        return _with_library({**base, "status": status, "source": "curated", "plan": plan}, user_text)
 
     generated = llm.json_call(
         GENERATE_SYSTEM,
@@ -94,5 +95,12 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None) -> dict:
         "stop_and_call_pro": str(g.get("stop_and_call_pro", "")),
         "verified": False,
     }
-    return {**base, "status": "ok", "source": "ai", "plan": plan}
+    return _with_library({**base, "status": "ok", "source": "ai", "plan": plan}, user_text)
+
+
+def _with_library(result: dict, user_text: str) -> dict:
+    """Add the optional Plumbing Plan B Library block. Never changes `plan`, never runs for `stop`,
+    and does nothing (the result is returned as is) when the Library is off or has no clear match."""
+    block = kb.lookup(user_text, result["what_i_see"], result["fixture_details"])
+    return {**result, "library": block} if block else result
 

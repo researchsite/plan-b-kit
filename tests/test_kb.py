@@ -42,7 +42,20 @@ def fake_site(url, timeout):
 def library_on(monkeypatch):
     monkeypatch.setenv("PLUMBING_KB_URL", BASE)
     monkeypatch.setattr(kb, "_get", fake_site)
-    kb._cache.update(at=0.0, index=None, tools={}, fixtures={})
+    kb._cache.update(at=0.0, index=None, tools={}, fixtures={}, down_until=0.0)
+
+
+def test_a_dead_library_is_not_retried_on_every_request(monkeypatch):
+    calls = []
+
+    def boom(url, timeout):
+        calls.append(url)
+        raise httpx.ConnectError("down")
+
+    monkeypatch.setattr(kb, "_get", boom)
+    assert kb.lookup("my moen 1222 shower cartridge") is None
+    assert kb.lookup("my moen 1222 shower cartridge") is None
+    assert len(calls) == 1
 
 
 def test_disabled_when_url_is_empty(monkeypatch):
@@ -118,3 +131,41 @@ def test_matching_rules_match_the_agents_copy():
     for text in ["my moen 1222 shower cartridge", "delta 1700", "wax ring toilet flange",
                  "kohler gp800820", "moen shower cartridge", "fix a dripping faucet"]:
         assert kb.match_fixtures(text, INDEX) == kb_supplement.match_fixtures(text, INDEX)
+
+
+# ---- through the API (MOCK_LLM=1, fake library) ----
+from fastapi.testclient import TestClient  # noqa: E402
+
+import app.main as main  # noqa: E402
+
+client = TestClient(main.app)
+STUCK = {"description": "my moen 1222 shower cartridge is stuck"}
+
+
+def post(body):
+    main._usage.clear()  # the per-IP daily limit is not what these tests are about
+    headers = {"X-Agent-Secret": main.settings.agent_shared_secret}
+    return client.post("/api/plan-text", json=body, headers=headers).json()
+
+
+def test_api_adds_library_and_never_changes_the_plan(monkeypatch):
+    with_library = post(STUCK)
+    monkeypatch.setenv("PLUMBING_KB_URL", "")
+    without = post(STUCK)
+    assert "library" in with_library and "library" not in without
+    assert with_library["plan"] == without["plan"]
+    assert {k: v for k, v in with_library.items() if k != "library"} == without
+
+
+def test_api_has_no_library_key_for_vague_jobs():
+    assert "library" not in post({"description": "fix a dripping faucet"})
+
+
+def test_stop_result_never_carries_library():
+    result = post({"description": "gas line smell near my moen 1222 shower cartridge"})
+    assert result["status"] == "stop" and "library" not in result
+
+
+def test_health_and_library_status():
+    assert client.get("/api/health").json()["library"]["enabled"] in (True, False)
+    assert client.get("/api/library/status").json()["ok"] is True

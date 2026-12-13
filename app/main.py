@@ -11,12 +11,14 @@ import time
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import kb
 from .config import ROOT, get_settings
 from .knowledge import load_jobs
 from .llm import MockLLM, OpenAICompatibleLLM
@@ -81,8 +83,16 @@ def index() -> FileResponse:
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "ai_ready": settings.llm_ready, "simulated": settings.mock_llm,
+            "library": {"enabled": bool(settings.kb_url),
+                        "base_url_host": urlparse(settings.kb_url).hostname or ""},
             "model": "mock-llm" if settings.mock_llm else settings.llm_model,
             "jobs": len(load_jobs())}
+
+
+@app.get("/api/library/status")
+def library_status() -> dict:
+    """For judges and debugging: is the optional Plumbing Plan B Library reachable?"""
+    return kb.status()
 
 
 @app.get("/api/jobs")
