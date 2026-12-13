@@ -186,6 +186,9 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
     await ctx.send(sender, ChatAcknowledgement(
         timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id))
     text = chat_text(msg.content)
+    # Debug line: frame types and length only, never the user's words or the sender address.
+    ctx.logger.info("Chat message in: frames=%s, text_chars=%d",
+                    [getattr(c, "type", type(c).__name__) for c in msg.content], len(text))
     if not text:
         return  # session start/end frames carry no question: acknowledge only, never end the session
     if len(text) < 6 or text.lower() in {"hi", "hello", "help", "hey"}:
@@ -215,6 +218,7 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
         ctx.logger.warning("Lookup failed: %s", type(exc).__name__)
         reply = "Sorry, my workshop is offline for a moment. Please try again shortly."
     await ctx.send(sender, text_reply(reply, end=end_session))
+    ctx.logger.info("Reply sent: chars=%d, end_session=%s", len(reply), end_session)
 
 
 @chat.on_message(ChatAcknowledgement)
