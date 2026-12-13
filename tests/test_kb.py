@@ -189,3 +189,45 @@ def test_chips_empty_when_library_off(monkeypatch):
 
 def test_chips_endpoint_lists_parts():
     assert len(client.get("/api/library/parts").json()) == len(INDEX)
+
+
+# ---- live progress steps ----
+def stream_events(**form):
+    main._usage.clear()
+    response = client.post("/api/analyze/stream", data=form)
+    return [json.loads(line) for line in response.text.splitlines() if line]
+
+
+def test_stream_sends_real_steps_then_the_same_result():
+    note = "my moen 1222 shower cartridge is stuck"
+    events = stream_events(note=note)
+    steps = [e["text"] for e in events if e["event"] == "step"]
+    assert events[-1]["event"] == "result" and len(steps) >= 4
+    assert any("Safety check" in s for s in steps) and any("Found tips for" in s for s in steps)
+    main._usage.clear()
+    assert events[-1]["data"] == client.post("/api/analyze", data={"note": note}).json()
+
+
+def test_stream_says_when_a_vague_job_has_no_part_match():
+    steps = [e["text"] for e in stream_events(note="fix a dripping faucet") if e["event"] == "step"]
+    assert any("No part-specific match" in s for s in steps)
+
+
+def test_stream_errors_arrive_as_an_event():
+    original = main._llm
+
+    class Bad:
+        def json_call(self, *args, **kwargs):
+            raise ValueError("garbled")
+
+    main._llm = Bad()
+    try:
+        events = stream_events(note="dripping faucet")
+    finally:
+        main._llm = original
+    assert events[-1]["event"] == "error" and events[-1]["status"] == 502
+
+
+def test_stream_rejects_an_empty_job():
+    main._usage.clear()
+    assert client.post("/api/analyze/stream", data={"note": ""}).status_code == 400

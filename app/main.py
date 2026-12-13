@@ -4,6 +4,7 @@ Run locally:  uvicorn app.main:app --reload
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import logging
@@ -14,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -62,9 +63,9 @@ def check_rate_limit(request: Request) -> None:
         raise HTTPException(429, "Daily limit reached. Please come back tomorrow.")
 
 
-def run_plan(user_text: str, image_b64: str | None) -> dict:
+def run_plan(user_text: str, image_b64: str | None, progress=None) -> dict:
     try:
-        return build_plan(get_llm(), user_text, image_b64)
+        return build_plan(get_llm(), user_text, image_b64, progress)
     except HTTPException:
         raise
     except (ValueError, KeyError) as exc:
@@ -116,10 +117,8 @@ def jobs() -> list[dict]:
             for j in load_jobs().values()]
 
 
-@app.post("/api/analyze")
-async def analyze(request: Request, image: UploadFile | None = File(None),
-                  note: str = Form("")) -> dict:
-    check_rate_limit(request)
+async def _read_job(image: UploadFile | None, note: str) -> str | None:
+    """Validate the upload and return it as base64 (or None for a text-only job)."""
     image_b64 = None
     if image is not None and image.filename:
         if not (image.content_type or "").startswith("image/"):
@@ -130,7 +129,44 @@ async def analyze(request: Request, image: UploadFile | None = File(None),
         image_b64 = base64.b64encode(raw).decode()
     if not image_b64 and not note.strip():
         raise HTTPException(400, "Add a photo or describe the job.")
-    return run_plan(note, image_b64)
+    return image_b64
+
+
+@app.post("/api/analyze")
+async def analyze(request: Request, image: UploadFile | None = File(None),
+                  note: str = Form("")) -> dict:
+    check_rate_limit(request)
+    return run_plan(note, await _read_job(image, note))
+
+
+@app.post("/api/analyze/stream")
+async def analyze_stream(request: Request, image: UploadFile | None = File(None),
+                         note: str = Form("")) -> StreamingResponse:
+    """Same job as /api/analyze, but sends one JSON line per real step, then the result."""
+    check_rate_limit(request)
+    image_b64 = await _read_job(image, note)
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue = asyncio.Queue()
+
+    def put(event: dict | None) -> None:
+        loop.call_soon_threadsafe(queue.put_nowait, event)
+
+    def work() -> None:
+        try:
+            put({"event": "result", "data": run_plan(
+                note, image_b64, lambda text: put({"event": "step", "text": text}))})
+        except HTTPException as exc:
+            put({"event": "error", "detail": exc.detail, "status": exc.status_code})
+        finally:
+            put(None)
+
+    async def lines():
+        task = asyncio.create_task(asyncio.to_thread(work))
+        while (event := await queue.get()) is not None:
+            yield json.dumps(event) + "\n"
+        await task
+
+    return StreamingResponse(lines(), media_type="application/x-ndjson")
 
 
 class TextRequest(BaseModel):

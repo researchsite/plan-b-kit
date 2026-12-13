@@ -50,10 +50,15 @@ def _classify(llm: LLM, user_text: str, image_b64: str | None):
     return llm.json_call(system, user_text, image_b64=image_b64, max_tokens=250)
 
 
-def build_plan(llm: LLM, user_text: str, image_b64: str | None = None) -> dict:
+def build_plan(llm: LLM, user_text: str, image_b64: str | None = None, progress=None) -> dict:
+    """`progress` (optional) gets a short plain-language line as each real step happens."""
+    say = progress or (lambda _text: None)
     user_text = (user_text or "").strip()[:500] or "What repair is this? Use the photo."
+    say("Looking at your photo for the fixture, brand and model clues…" if image_b64
+        else "Reading your description…")
     classified = _classify(llm, user_text, image_b64)
     c = classified.data
+    say(f"{classified.model} answered in {classified.latency_ms / 1000:.1f}s")
     telemetry = [_telemetry("classify", classified)]
     base = {
         "what_i_see": str(c.get("what_i_see", "")),
@@ -62,6 +67,11 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None) -> dict:
         "telemetry": telemetry,
     }
 
+    if base["what_i_see"]:
+        say(f"I see: {base['what_i_see']}")
+    if base["fixture_details"]:
+        say(f"Clues I found: {base['fixture_details']}")
+    say("Safety check: this one needs a pro" if c.get("safety") == "stop" else "Safety check passed")
     if c.get("safety") == "stop":
         return {**base, "status": "stop", "source": "safety",
                 "stop_reason": str(c.get("safety_reason") or "This job needs a licensed pro.")}
@@ -71,8 +81,10 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None) -> dict:
         plan = {k: job[k] for k in ("id", "name", "difficulty", "time", "tools", "materials",
                                     "goes_wrong", "stop_and_call_pro", "verified")}
         status = "ok" if base["confidence"] >= LOW_CONFIDENCE else "unsure"
-        return _with_library({**base, "status": status, "source": "curated", "plan": plan}, user_text)
+        say(f"Matched a human-checked plan: {plan['name']}")
+        return _with_library({**base, "status": status, "source": "curated", "plan": plan}, user_text, say)
 
+    say("Not in my checked list, so I'm writing a plan (AI-generated, double-check it)…")
     generated = llm.json_call(
         GENERATE_SYSTEM,
         f"Job: {base['what_i_see']}\nDetails: {base['fixture_details']}\nUser said: {user_text}",
@@ -95,12 +107,18 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None) -> dict:
         "stop_and_call_pro": str(g.get("stop_and_call_pro", "")),
         "verified": False,
     }
-    return _with_library({**base, "status": "ok", "source": "ai", "plan": plan}, user_text)
+    return _with_library({**base, "status": "ok", "source": "ai", "plan": plan}, user_text, say)
 
 
-def _with_library(result: dict, user_text: str) -> dict:
+def _with_library(result: dict, user_text: str, say=lambda _text: None) -> dict:
     """Add the optional Plumbing Plan B Library block. Never changes `plan`, never runs for `stop`,
     and does nothing (the result is returned as is) when the Library is off or has no clear match."""
+    if kb.enabled():
+        say("Searching the community Library for part-specific tips…")
     block = kb.lookup(user_text, result["what_i_see"], result["fixture_details"])
+    if kb.enabled():
+        say(f"Found tips for {block['fixtures'][0]['part']}" if block and not block["ambiguous"]
+            else "Found parts that might be yours" if block
+            else "No part-specific match (add a brand or model to get these)")
     return {**result, "library": block} if block else result
 

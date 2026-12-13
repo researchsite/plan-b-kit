@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffd23f">
   <title>Plan B Kit: DIY repairs, with a plan for when they go wrong</title>
   <meta name="description" content="Snap a photo of a home repair. Get the tools, the materials, and the Plan B tool for when it goes wrong.">
-  <link rel="stylesheet" href="/static/style.css?v=5">
+  <link rel="stylesheet" href="/static/style.css?v=6">
   <!-- MERRY SHIPMAS USER TRACKING: paste the one-line /u.js script tag from
        app.merryshipmas.com/ms/build here (it only counts on your saved live URL). -->
 </head>
@@ -34,17 +34,25 @@
         <img id="preview" class="is-placeholder" src="/static/placeholder.svg" alt="Your photo will appear here">
         <div class="scanline" aria-hidden="true"></div>
       </div>
-      <div id="parts" class="parts" hidden>
-        <p class="small parts-title"><strong>Know your part?</strong> Pick it to see what the community says goes wrong.</p>
-        <div id="topics" class="chips" role="group" aria-label="Topic"></div>
-        <div id="part-chips" class="chips" role="group" aria-label="Parts"></div>
-      </div>
       <label for="note" class="small">No photo? Describe the job (or anything to add)</label>
       <textarea id="note" rows="2" maxlength="500"
         placeholder="e.g. kitchen faucet drips, about 15 years old"></textarea>
+      <button id="parts-open" class="link-btn" type="button" hidden>🔧 Know your part? Pick it</button>
       <button id="go" class="primary">Get my Plan B</button>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ol id="steps" class="steps-live" aria-label="What I'm doing" hidden></ol>
     </section>
+
+    <dialog id="parts-dialog" aria-labelledby="parts-title">
+      <div class="dlg-head">
+        <h2 id="parts-title">Pick your part</h2>
+        <button id="parts-close" class="secondary" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="small">Community tips are about a <b>specific part</b>. Pick yours here, or type a brand and model
+        (like “Moen 1222”) in the box. A photo helps only if the brand or model is readable in it.</p>
+      <div id="topics" class="chips" role="group" aria-label="Topic"></div>
+      <div id="part-chips" class="chips" role="group" aria-label="Parts"></div>
+    </dialog>
 
     <section id="result" hidden></section>
 
@@ -54,6 +62,6 @@
       <span id="model-badge" class="badge" hidden></span>
     </footer>
   </main>
-  <script src="/static/app.js?v=5"></script>
+  <script src="/static/app.js?v=6"></script>
 </body>
 </html>

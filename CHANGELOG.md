@@ -3,6 +3,7 @@
 Every version lists the feedback that drove it (Merry Shipmas scores progress across shipped versions).
 
 ## Unreleased
+- Live "what I'm doing" steps while a plan is made (sending, reading the photo, safety check, matching a plan, searching the Library); the scan animation only runs for photos. "Know your part?" is now a pop-up so the page doesn't grow, and the app says when part-specific tips came from your photo, your text or the part you picked, or why none were found
 - Optional "Extra from the Plumbing Plan B Library": when you name a known plumbing part (like a Moen 1222 cartridge), the plan gets an extra card with part-specific "point of no return" warnings, rescue steps and full credits to the community answers behind them. Off unless configured; never changes the plan, never shown on Stop. The chat agent shows the same block. Added `/api/library/status`
 - Chat agent can add an optional "Extra from the Plumbing Plan B Library" block (failure points of no return for recognised plumbing parts). It only adds to the plan, is off unless `PLUMBING_KB_URL` is set, and is skipped on any error or safety stop
 - New `plumbing-kb/`: separate plumbing knowledge base (10 checked parts, static JSON API for GitHub Pages, search page, photo demo, Stack Exchange miner)

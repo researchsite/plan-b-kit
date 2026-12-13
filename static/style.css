@@ -60,20 +60,34 @@ h3 { margin: 22px 0 8px; font-size: 14px; letter-spacing: .1em; text-transform: 
 #preview { display: block; width: 100%; max-height: 280px; object-fit: cover; border: var(--border); border-radius: 14px; }
 #preview.is-placeholder { object-fit: contain; background: #fff7d1; border-style: dashed; }
 
-/* "Know your part?" chips (from the optional Library) */
-.parts { margin-top: 14px; }
-.parts-title { margin: 0 0 8px; }
+/* "Know your part?" pop-up (from the optional Library) */
+.link-btn { display: block; margin-top: 10px; padding: 6px 2px; border: 0; background: none; color: #0b5cad;
+  font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn[hidden] { display: none; }
+dialog { width: min(92vw, 520px); max-height: 80vh; padding: 16px; border: var(--border); border-radius: 18px;
+  background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(31, 36, 48, .55); }
+dialog[open] { animation: rise 260ms var(--ease) both; }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dlg-head h2 { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .chip { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: #fff; }
 .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.chip.part { background: #d9fbf5; }
+.chip.part { background: #d9fbf5; text-align: left; }
 .chip:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-.scanline { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--teal); box-shadow: 0 0 18px 6px rgba(15,181,165,.7); opacity: 0; }
-#input-card.scanning .scanline { opacity: 1; animation: scan 1.4s ease-in-out infinite alternate; }
-#input-card.scanning #preview { filter: saturate(.7) brightness(.95); }
-@keyframes scan { from { top: 0; } to { top: calc(100% - 4px); } }
-textarea { width: 100%; margin-top: 4px; padding: 10px; font: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 12px; }
-textarea:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
+.hint { background: #f1f7ff; margin-top: 14px; }
+
+/* live steps: what the app is really doing */
+.steps-live { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; }
+.steps-live li { position: relative; padding: 3px 0 3px 26px; color: var(--steel); animation: rise 300ms var(--ease) both; }
+.steps-live li::before { position: absolute; left: 2px; top: 4px; width: 16px; height: 16px; text-align: center;
+  font-size: 12px; font-weight: 900; line-height: 16px; border-radius: 50%; }
+.steps-live li.done::before { content: "✓"; background: var(--teal); color: #fff; }
+.steps-live li.failed::before { content: "!"; background: var(--stop); color: #fff; }
+.steps-live li.active { color: var(--ink); font-weight: 700; }
+.steps-live li.active::before { content: ""; border: 3px solid var(--orange); border-top-color: transparent;
+  animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- buttons ---------- */
 button { font: inherit; cursor: pointer; border-radius: 12px; padding: 11px 16px; border: 2px solid var(--ink);

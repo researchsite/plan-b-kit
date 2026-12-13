@@ -127,6 +127,10 @@ def _highlight(failure: dict, tool_names: dict[str, str]) -> dict:
             "sources": sources}
 
 
+def enabled() -> bool:
+    return bool(get_settings().kb_url)
+
+
 def lookup(user_text: str, what_i_see: str = "", fixture_details: str = "") -> dict | None:
     """The `library` block for a plan, or None. Never raises."""
     settings = get_settings()

@@ -44,6 +44,50 @@ $("photo").addEventListener("change", async (event) => {
   $("photo-label").textContent = "Change photo";
 });
 
+let libraryOn = false;       // true once the Library has listed parts
+let lastInput = { photo: false, note: "", picked: false };
+let pickedPart = "";         // the note text a picked part filled in, to tell it from typed text
+
+// ---- live "what I'm doing" steps (each line is a real step the server reported) ----
+function resetSteps() {
+  $("steps").replaceChildren();
+  $("steps").hidden = false;
+}
+
+function addStep(text) {
+  const list = $("steps");
+  list.querySelectorAll("li.active").forEach((li) => li.classList.replace("active", "done"));
+  list.append(el("li", { class: "active" }, text));
+}
+
+function finishSteps(ok) {
+  $("steps").querySelectorAll("li.active").forEach((li) => li.classList.replace("active", ok ? "done" : "failed"));
+}
+
+async function readStream(response, onStep) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let result = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let cut;
+    while ((cut = buffer.indexOf("\n")) >= 0) {
+      const line = buffer.slice(0, cut).trim();
+      buffer = buffer.slice(cut + 1);
+      if (!line) continue;
+      const event = JSON.parse(line);
+      if (event.event === "step") onStep(event.text);
+      else if (event.event === "result") result = event.data;
+      else if (event.event === "error") throw new Error(event.detail || "Something went wrong.");
+    }
+  }
+  if (!result) throw new Error("The answer did not arrive. Please try again.");
+  return result;
+}
+
 $("go").addEventListener("click", async () => {
   const note = $("note").value.trim();
   if (!photoBlob && !note) {
@@ -53,19 +97,26 @@ $("go").addEventListener("click", async () => {
   const form = new FormData();
   if (photoBlob) form.append("image", photoBlob, "job.jpg");
   form.append("note", note);
+  lastInput = { photo: Boolean(photoBlob), note, picked: Boolean(pickedPart) && note === pickedPart };
 
   $("go").disabled = true;
-  // The scan animation is for photos only; a typed description just gets a plain message.
+  $("status").textContent = "";
+  // The scan animation is for photos only; a typed description just shows the steps.
   $("input-card").classList.toggle("scanning", Boolean(photoBlob));
-  $("status").textContent = photoBlob ? "Looking at your photo…" : "Reading your description…";
+  resetSteps();
+  addStep(photoBlob ? "Sending your photo (already shrunk to save time)" : "Sending your description");
   try {
-    const response = await fetch("/api/analyze", { method: "POST", body: form });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "Something went wrong.");
+    const response = await fetch("/api/analyze/stream", { method: "POST", body: form });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(body.detail || "Something went wrong.");
+    }
+    const data = await readStream(response, addStep);
+    finishSteps(true);
     lastResult = data;
     render(data);
-    $("status").textContent = "";
   } catch (error) {
+    finishSteps(false);
     $("status").textContent = error.message;
   } finally {
     $("go").disabled = false;
@@ -118,11 +169,27 @@ function safeLink(text, href) {
   return el("span", {}, text);
 }
 
+function matchedFrom() {
+  if (lastInput.picked) return "the part you picked";
+  if (lastInput.photo && lastInput.note) return "your photo and what you wrote";
+  return lastInput.photo ? "your photo" : "what you wrote";
+}
+
+function noLibraryHint() {
+  return el("div", { class: "panel hint" },
+    el("strong", {}, "📚 Want part-specific community tips?"),
+    el("p", { class: "small" },
+      "They need a specific part, such as a brand and model. I didn't find one in " +
+      (lastInput.photo ? "your photo or " : "") + "what you wrote. Type a brand and model (like “Moen 1222”) or pick your part."),
+    el("button", { class: "secondary", type: "button", onclick: () => $("parts-dialog").showModal() }, "Pick your part"));
+}
+
 function libraryCard(lib) {
   const first = lib.fixtures[0];
   if (lib.ambiguous) {
     return el("div", { class: "panel library" },
       el("h3", {}, "📚 " + lib.label),
+      el("p", { class: "small" }, `Matched from ${matchedFrom()}.`),
       el("p", {}, "These parts might be yours. Check the model on your fixture, then read what goes wrong:"),
       el("ul", { class: "list" }, lib.fixtures.map((f) => el("li", {}, safeLink(f.part, f.url)))));
   }
@@ -137,6 +204,7 @@ function libraryCard(lib) {
   const license = lib.license || {};
   return el("div", { class: "panel library" },
     el("h3", {}, "📚 " + lib.label),
+    el("p", { class: "small" }, `Matched from ${matchedFrom()}. These tips are for this specific part.`),
     el("p", {}, el("strong", {}, first.part),
       first.part_number_verified ? ` (part ${first.oem_part_number})`
         : " (unverified part number, check with the maker)"),
@@ -150,30 +218,37 @@ function libraryCard(lib) {
     el("p", { class: "small" }, license.disclaimer || ""));
 }
 
-// "Know your part?" chips come from the optional Library; the section stays hidden when it is off.
+// "Know your part?" is a pop-up so it never pushes the page down. Hidden when the Library is off.
 function renderParts(parts) {
   if (!parts.length) return;
+  libraryOn = true;
   const topics = ["All", ...new Set(parts.map((p) => p.topic))];
   let topic = "All";
+  const dialog = $("parts-dialog");
 
   function draw() {
     $("topics").replaceChildren(...topics.map((t) => {
-      const b = el("button", { class: "chip", "aria-pressed": String(t === topic) }, t);
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": String(t === topic) }, t);
       b.addEventListener("click", () => { topic = t; draw(); });
       return b;
     }));
     $("part-chips").replaceChildren(...parts.filter((p) => topic === "All" || p.topic === topic).map((p) => {
-      const b = el("button", { class: "chip part" }, p.label);
+      const b = el("button", { class: "chip part", type: "button" }, p.label);
       b.addEventListener("click", () => {
+        pickedPart = p.query;
         $("note").value = p.query;
         $("status").textContent = "Part picked. Tap “Get my Plan B” (a photo is optional).";
+        dialog.close();
         $("go").focus();
       });
       return b;
     }));
   }
   draw();
-  $("parts").hidden = false;
+  $("parts-open").hidden = false;
+  $("parts-open").addEventListener("click", () => dialog.showModal());
+  $("parts-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); }); // click outside
 }
 
 fetch("/api/library/parts").then((r) => r.json()).then(renderParts).catch(() => {});
@@ -261,5 +336,6 @@ function render(data) {
       el("button", { class: "secondary", onclick: () => sendFeedback(false) }, "👎")));
   box.append(card);
   if (data.library) box.append(libraryCard(data.library));
+  else if (libraryOn) box.append(noLibraryHint());
   box.scrollIntoView({ behavior: "smooth" });
 }
