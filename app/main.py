@@ -75,6 +75,14 @@ def run_plan(user_text: str, image_b64: str | None) -> dict:
         raise HTTPException(502, "The AI service didn't answer. Please try again.") from exc
 
 
+def _credits_url() -> str:
+    """Public link to the Library's credits, only for a plain https URL without credentials."""
+    parts = urlparse(settings.kb_url)
+    if parts.scheme != "https" or "@" in parts.netloc:
+        return ""
+    return f"{settings.kb_url}/v1/attribution.json"
+
+
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(ROOT / "static" / "index.html")
@@ -84,7 +92,8 @@ def index() -> FileResponse:
 def health() -> dict:
     return {"ok": True, "ai_ready": settings.llm_ready, "simulated": settings.mock_llm,
             "library": {"enabled": bool(settings.kb_url),
-                        "base_url_host": urlparse(settings.kb_url).hostname or ""},
+                        "base_url_host": urlparse(settings.kb_url).hostname or "",
+                        "credits_url": _credits_url()},
             "model": "mock-llm" if settings.mock_llm else settings.llm_model,
             "jobs": len(load_jobs())}
 

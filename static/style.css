@@ -111,6 +111,14 @@ ul.list li { margin: 3px 0; }
 .stop-screen { border-color: var(--stop); box-shadow: 5px 5px 0 var(--stop); }
 .stop-screen h2 { color: var(--stop); }
 
+/* ---------- optional Plumbing Plan B Library card ---------- */
+.library { background: #f1f7ff; }
+.library h3 { margin-top: 0; }
+.lib-item { margin: 12px 0; padding-top: 10px; border-top: 2px dashed #9db4d6; }
+.lib-item:first-of-type { border-top: 0; padding-top: 0; }
+.lib-item .stop { margin: 6px 0; font-size: 14px; }
+.credit a, .library a { color: #0b5cad; font-weight: 700; }
+
 footer.small { margin-top: 8px; color: var(--steel); }
 .badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: #9ff3c0; font: 12px ui-monospace, monospace; }
 

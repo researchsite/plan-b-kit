@@ -108,6 +108,52 @@ function renderBadge(telemetry) {
   $("model-badge").hidden = false;
 }
 
+// Links only when the address is https; anything else is shown as plain text.
+function safeLink(text, href) {
+  if (typeof href === "string" && href.startsWith("https://")) {
+    return el("a", { href, target: "_blank", rel: "noopener noreferrer" }, text);
+  }
+  return el("span", {}, text);
+}
+
+function libraryCard(lib) {
+  const first = lib.fixtures[0];
+  if (lib.ambiguous) {
+    return el("div", { class: "panel library" },
+      el("h3", {}, "📚 " + lib.label),
+      el("p", {}, "These parts might be yours. Check the model on your fixture, then read what goes wrong:"),
+      el("ul", { class: "list" }, lib.fixtures.map((f) => el("li", {}, safeLink(f.part, f.url)))));
+  }
+  const items = lib.highlights.map((h) => el("div", { class: "lib-item" },
+    el("strong", {}, h.title),
+    el("div", { class: "stop" }, "Point of no return: " + h.point_of_no_return),
+    h.plan_b_steps.length ? el("ol", { class: "list" }, h.plan_b_steps.map((s) => el("li", {}, s))) : null,
+    h.rescue_tools.length ? el("p", { class: "small" }, "🛟 Rescue tools: " + h.rescue_tools.join("; ")) : null,
+    h.sources.length ? el("p", { class: "small credit" }, "Credit: ",
+      h.sources.map((s, i) => el("span", {}, i ? "; " : "",
+        safeLink(s.source_title, s.source_url), ` by ${s.source_author} (${s.source_license})`))) : null));
+  const license = lib.license || {};
+  return el("div", { class: "panel library" },
+    el("h3", {}, "📚 " + lib.label),
+    el("p", {}, el("strong", {}, first.part),
+      first.part_number_verified ? ` (part ${first.oem_part_number})`
+        : " (unverified part number, check with the maker)"),
+    items,
+    license.stop_and_call_pro?.length
+      ? el("div", {}, el("strong", {}, "Stop and call a pro if:"),
+          el("ul", { class: "list" }, license.stop_and_call_pro.map((s) => el("li", {}, s))))
+      : null,
+    el("p", {}, safeLink("See the full part", first.url)),
+    el("p", { class: "small" }, license.required_notice || ""),
+    el("p", { class: "small" }, license.disclaimer || ""));
+}
+
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  if (h.library?.enabled && h.library.credits_url) {
+    $("credits").replaceChildren(" · ", safeLink("Library credits", h.library.credits_url));
+  }
+}).catch(() => {});
+
 function render(data) {
   const box = $("result");
   box.replaceChildren();
@@ -184,5 +230,6 @@ function render(data) {
       el("button", { class: "secondary", onclick: () => sendFeedback(true) }, "👍"),
       el("button", { class: "secondary", onclick: () => sendFeedback(false) }, "👎")));
   box.append(card);
+  if (data.library) box.append(libraryCard(data.library));
   box.scrollIntoView({ behavior: "smooth" });
 }
