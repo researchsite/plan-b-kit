@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "tools": [
     {
       "tool_id": "ona_cartridge_puller",
@@ -14,27 +14,8 @@
       "canonical_name": "Moen 104421 cartridge puller",
       "category": "rescue_tool",
       "rentable": false,
-      "avg_cost_usd": 20,
-      "notes": "Moen's own puller for 1200/1222/1225-style cartridges.",
-      "needs_verification": true
-    },
-    {
-      "tool_id": "delta_rp46074_tool",
-      "canonical_name": "Delta RP46074 cartridge tool",
-      "category": "rescue_tool",
-      "rentable": false,
-      "avg_cost_usd": 12,
-      "notes": "Listed by the project owner as a Delta rescue tool. Confirm the exact tool and fit on Delta's site before buying.",
-      "needs_verification": true
-    },
-    {
-      "tool_id": "delta_rp19804_tool",
-      "canonical_name": "Delta RP19804 cartridge tool",
-      "category": "rescue_tool",
-      "rentable": false,
-      "avg_cost_usd": 15,
-      "notes": "Listed by the project owner as a Delta rescue tool. Confirm the exact tool and fit on Delta's site before buying.",
-      "needs_verification": true
+      "avg_cost_usd": 35,
+      "notes": "Moen's own puller, listed by Moen for 1200, 1222 and 1225 cartridges. Moen's list price is higher than this estimate; cheaper compatible pullers exist."
     },
     {
       "tool_id": "ferrule_puller",
@@ -290,6 +271,15 @@
       "rentable": false,
       "avg_cost_usd": 10,
       "notes": "Match the pipe size and the fixture connection."
+    },
+    {
+      "tool_id": "series_cartridge_puller",
+      "canonical_name": "Cartridge puller listed for your valve series",
+      "category": "rescue_tool",
+      "rentable": false,
+      "avg_cost_usd": 20,
+      "notes": "Delta does not sell a puller that we could confirm. Buy a third-party puller whose listing names your series (for example 13/14 or 17 series) and check the listing, because some pullers fit one series and not another.",
+      "needs_verification": true
     }
   ]
 }

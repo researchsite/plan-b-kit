@@ -4,7 +4,7 @@ A self-contained sub-project of Plan B Kit. Nothing outside this folder imports 
 
 For each common plumbing part it records **what usually goes wrong mid-job**, the **point of no return**, and the **cheap Plan B tool** to buy on the same trip. It ships as:
 
-1. **Curated JSON** (`data/`): 10 fixtures + a 37-item tool catalog, validated against a JSON Schema and a safety linter.
+1. **Curated JSON** (`data/`): 10 fixtures + a 36-item tool catalog, validated against a JSON Schema and a safety linter.
 2. **A static API + search UI** (`dist/`, deployed to GitHub Pages). Every file is a JSON endpoint agents can fetch.
 3. **A demo app** (`app/`): upload a photo, get the matched part, pre-job insurance tools and warnings.
 4. **An offline miner** (`scripts/mine_stackexchange.py`) that drafts new failure modes from Stack Exchange DIY dumps for human review.
@@ -66,5 +66,5 @@ Tool tiers: `MANDATORY` (you need it), `PRE_JOB_INSURANCE` (cheap Plan B, buy it
 
 ## Honest limits
 - All image URLs are **placeholders** (`needs_url_verification: true`) until real, licensed photos are added. The UI shows "photo coming soon".
-- Part numbers and tool prices are from general knowledge and **must be verified**; they are flagged in the data.
+- Branded part numbers were checked against maker and retailer listings (see TODO.md). Generic fixtures have no part number. Tool prices are rough estimates. The universal pullers are flagged `needs_verification`.
 - Steps are general guidance, not professional advice. Gas, electrical panel and structural work: call a licensed pro.

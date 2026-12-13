@@ -2,13 +2,14 @@
   "fixture_id": "pfister_0x8_jx8",
   "brand": "Pfister",
   "model_series": "0X8 / JX8 pressure-balance shower cartridge family",
-  "oem_part_number": "0X8",
-  "part_number_verified": false,
+  "oem_part_number": "974-042 (replaced by 974-5299)",
+  "part_number_verified": true,
   "category": "shower_valve_cartridge",
   "visual_identifiers": [
     "Single handle with a screw under a cap",
     "Round trim plate",
-    "Plastic cartridge body with a brass-colored stem"
+    "Plastic cartridge body with a brass-colored stem",
+    "Fits 0X8, JX8, VB8 and JV8 valve bodies"
   ],
   "images": [
     {
@@ -102,6 +103,24 @@
           ],
           "rescue_tool_ids": [
             "ona_cartridge_puller"
+          ]
+        },
+        {
+          "failure_id": "cartridge_length_mismatch",
+          "title": "Replacement is a slightly different length",
+          "description": "Pfister replaced the 974-042 with the 974-5299, and one buyer reported a 974-042 about 1/8 inch longer than the original. A cartridge that is a little long or short may not seat or seal.",
+          "likelihood": "high",
+          "warning_signs": [
+            "The new cartridge is a different length or shape",
+            "The valve was installed before or after 2006 and you did not check"
+          ],
+          "point_of_no_return_warning": "Do not crank the trim on to force a cartridge that sits proud. It can crack the cartridge or the valve body.",
+          "contingency_steps": [
+            "Compare the new cartridge with the old one before you start.",
+            "If it does not seat flush, stop and get the cartridge Pfister lists for your valve."
+          ],
+          "rescue_tool_ids": [
+            "replacement_cartridge_exact"
           ]
         }
       ],

@@ -2,8 +2,8 @@
   "fixture_id": "delta_monitor_1700",
   "brand": "Delta",
   "model_series": "Monitor 17 Series dual-function (temperature and volume) valve",
-  "oem_part_number": "RP46463",
-  "part_number_verified": false,
+  "oem_part_number": "RP46463 (current 17 series); RP32104 (valves before 2006)",
+  "part_number_verified": true,
   "category": "shower_valve_cartridge",
   "visual_identifiers": [
     "Single handle that controls both temperature and volume",
@@ -94,8 +94,7 @@
             "If a second try fails, stop and call a plumber."
           ],
           "rescue_tool_ids": [
-            "delta_rp46074_tool",
-            "delta_rp19804_tool"
+            "series_cartridge_puller"
           ]
         },
         {
@@ -113,6 +112,24 @@
           ],
           "rescue_tool_ids": [
             "hex_key_set"
+          ]
+        },
+        {
+          "failure_id": "wrong_cartridge_age",
+          "title": "Wrong cartridge for the age of the valve",
+          "description": "Delta lists RP46463 for the current 17 series and RP32104 for 1700 series valves installed before 2006. Some third-party cartridges and pullers sold for other Delta series do not fit a 1700.",
+          "likelihood": "high",
+          "warning_signs": [
+            "The new cartridge is a different length or shape",
+            "The valve was installed before or after 2006 and you did not check"
+          ],
+          "point_of_no_return_warning": "Do not force a cartridge that does not seat. A forced cartridge can crack the body in the wall.",
+          "contingency_steps": [
+            "Take the old cartridge to the store and compare it with the new one side by side.",
+            "Check any puller listing says it fits the 17 series before you buy."
+          ],
+          "rescue_tool_ids": [
+            "replacement_cartridge_exact"
           ]
         }
       ],
@@ -151,12 +168,12 @@
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "delta_rp46074_tool",
+          "tool_id": "series_cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Verify the right tool for your series."
+          "why": "Check the listing names your valve series before buying."
         },
         {
-          "tool_id": "delta_rp19804_tool",
+          "tool_id": "series_cartridge_puller",
           "tier": "CONTINGENCY_ONLY"
         }
       ],

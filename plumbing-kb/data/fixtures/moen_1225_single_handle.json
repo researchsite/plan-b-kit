@@ -3,12 +3,13 @@
   "brand": "Moen",
   "model_series": "Magnum single-handle faucet and shower cartridge (1200/1225 family)",
   "oem_part_number": "1225",
-  "part_number_verified": false,
+  "part_number_verified": true,
   "category": "faucet_cartridge",
   "visual_identifiers": [
     "Single lever handle",
     "Cartridge has a brass-colored stem with two flat sides and a plastic or brass body",
-    "Retaining clip sits in a slot at the front of the valve"
+    "Retaining clip sits in a slot at the front of the valve",
+    "Cartridge body is amber plastic (the Posi-Temp 1222 is white)"
   ],
   "images": [
     {

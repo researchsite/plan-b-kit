@@ -3,12 +3,13 @@
   "brand": "Kohler",
   "model_series": "Rite-Temp pressure-balancing valve and cartridge",
   "oem_part_number": "GP800820",
-  "part_number_verified": false,
+  "part_number_verified": true,
   "category": "shower_valve_cartridge",
   "visual_identifiers": [
     "Round or square handle with a screw under a cap",
     "Mixing valve behind a metal sleeve with a limit stop",
-    "Rite-Temp stamped on the trim or the valve"
+    "Rite-Temp stamped on the trim or the valve",
+    "Kohler lists GP800820 for K-304 and K-11748 valve platforms; it replaces the older GP500520"
   ],
   "images": [
     {

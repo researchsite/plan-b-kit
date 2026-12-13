@@ -3,12 +3,13 @@
   "brand": "Moen",
   "model_series": "Posi-Temp single-handle shower valve",
   "oem_part_number": "1222",
-  "part_number_verified": false,
+  "part_number_verified": true,
   "category": "shower_valve_cartridge",
   "visual_identifiers": [
     "Single lever handle with a hex set screw under a small cap",
     "Cartridge has a brass stem with a plastic body and a U-shaped retaining clip at the valve front",
-    "Round escutcheon plate with two screws, or a threaded trim ring"
+    "Round escutcheon plate with two screws, or a threaded trim ring",
+    "Cartridge body is white plastic (the 1225 is amber)"
   ],
   "images": [
     {

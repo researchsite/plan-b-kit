@@ -3,7 +3,7 @@
   "brand": "Fluidmaster",
   "model_series": "400A toilet fill valve",
   "oem_part_number": "400A",
-  "part_number_verified": false,
+  "part_number_verified": true,
   "category": "toilet_fill_valve",
   "visual_identifiers": [
     "Tall plastic tower inside the toilet tank",
@@ -46,9 +46,9 @@
         "Disconnect the supply line from the underside of the tank.",
         "Unscrew the big plastic nut under the tank holding the old valve and lift the valve out.",
         "Set the new valve's height with the twist-lock so the top sits at the height printed in the instructions.",
-        "Place the valve in the hole, tighten the plastic nut by hand with a little extra from pliers, and do not overtighten.",
+        "Place the valve in the hole and tighten the plastic locknut by hand only. If it leaks later, turn it a quarter turn more. Do not overtighten.",
         "Clip the small refill tube onto the overflow tube.",
-        "Fit the new braided supply line, hand-tight plus a small extra turn, then turn the water on and check for leaks."
+        "Fit the new braided supply line and tighten by hand. Do not overtighten. Then turn the water on and check for leaks."
       ],
       "failure_modes": [
         {

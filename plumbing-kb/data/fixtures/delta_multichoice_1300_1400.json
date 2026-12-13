@@ -2,13 +2,14 @@
   "fixture_id": "delta_multichoice_1300_1400",
   "brand": "Delta",
   "model_series": "MultiChoice 1300/1400 series shower valve",
-  "oem_part_number": "RP46074",
-  "part_number_verified": false,
+  "oem_part_number": "RP46074 (valve installed after 2006); RP19804 (older valves, before 2006)",
+  "part_number_verified": true,
   "category": "shower_valve_cartridge",
   "visual_identifiers": [
     "Large metal bonnet nut visible once the trim is off",
     "Copper supply tubes soldered to the valve body behind the wall",
-    "Handle held by a set screw or a hex cap"
+    "Handle held by a set screw or a hex cap",
+    "Check the age of the valve: the two cartridges are not interchangeable"
   ],
   "images": [
     {
@@ -113,9 +114,26 @@
             "Rinse out the valve body with water once it is free."
           ],
           "rescue_tool_ids": [
-            "delta_rp46074_tool",
-            "delta_rp19804_tool",
+            "series_cartridge_puller",
             "oring_pick_set_90"
+          ]
+        },
+        {
+          "failure_id": "wrong_cartridge_age",
+          "title": "Wrong cartridge for the age of the valve",
+          "description": "Delta lists RP46074 for 13/14 series valves installed after 2006 and RP19804 for older ones. They are not interchangeable.",
+          "likelihood": "high",
+          "warning_signs": [
+            "The new cartridge is a different length or shape",
+            "The valve was installed before or after 2006 and you did not check"
+          ],
+          "point_of_no_return_warning": "Do not force a cartridge that does not seat. A forced cartridge can crack the body in the wall.",
+          "contingency_steps": [
+            "Take the old cartridge to the store and compare it with the new one side by side.",
+            "Look up the valve or trim model number on Delta's parts site to confirm the cartridge."
+          ],
+          "rescue_tool_ids": [
+            "replacement_cartridge_exact"
           ]
         }
       ],
@@ -154,16 +172,16 @@
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "delta_rp46074_tool",
+          "tool_id": "series_cartridge_puller",
           "tier": "PRE_JOB_INSURANCE",
-          "why": "Verify the exact tool on Delta's site."
+          "why": "Check the listing names your valve series before buying."
         },
         {
           "tool_id": "oring_pick_set_90",
           "tier": "PRE_JOB_INSURANCE"
         },
         {
-          "tool_id": "delta_rp19804_tool",
+          "tool_id": "series_cartridge_puller",
           "tier": "CONTINGENCY_ONLY"
         }
       ],
