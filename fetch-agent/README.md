@@ -12,6 +12,6 @@ Tell me the repair you're planning, like "replace a dripping faucet cartridge", 
 
 Keywords: DIY, home repair, plumbing, faucet, toilet, drain, caulk, drywall, door hinge, tools list, shopping list, handyman, fix it yourself.
 
-For a photo-based check: <your live URL>
+After the plan, reply with your city or ZIP and I'll find hardware stores near you that may stock the Plan B tool.
 
 *General guidance, not professional advice. Gas, electrical panel, and structural work: call a licensed pro.*

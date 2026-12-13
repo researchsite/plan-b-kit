@@ -80,7 +80,7 @@ def index() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "ai_ready": settings.llm_ready,
+    return {"ok": True, "ai_ready": settings.llm_ready, "simulated": settings.mock_llm,
             "model": "mock-llm" if settings.mock_llm else settings.llm_model,
             "jobs": len(load_jobs())}
 

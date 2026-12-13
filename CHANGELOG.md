@@ -8,6 +8,7 @@ Every version lists the feedback that drove it (Merry Shipmas scores progress ac
 **Feedback behind it:** builder's own first test: plain look felt generic, and the AI timeout was too long.
 - Runs on a real open model on Nebius (Gemma 3 27B); model + latency badge shows live values
 - Model call capped at 14 s; Fetch.ai agent replies within 13 s or sends a friendly fallback
+- Offline mock runs are labeled "SIMULATED"; tests cover garbled model output; README has a 30-second Nebius judge walkthrough
 - New workshop-pegboard look: hazard-tape Stop card, Plan B tool highlighted, cards slide in, fades in from dark (motion off for reduced-motion users)
 
 ## v0.1 — 2026-12-12 — First working version

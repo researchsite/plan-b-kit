@@ -34,6 +34,20 @@ cd fetch-agent && pip install -r requirements.txt
 AGENT_SEED=... PLANB_API_URL=https://your-app.onrender.com AGENT_SHARED_SECRET=... python agent.py
 ```
 
+## Nebius: open model, verifiable
+The core feature (photo → job → plan) runs on an open model served by **Nebius Token Factory**
+(`https://api.tokenfactory.nebius.com/v1`). The model comes from `NEBIUS_MODEL_ID`, the key from the
+server-only `NEBIUS_API_KEY`; the browser never sees it.
+
+**30-second judge walkthrough**
+1. Open the live app, tap the photo button, choose a photo of a faucet or toilet (or type "dripping faucet").
+2. Tap **Get my Plan B**. A plan appears with "what goes wrong" and the Plan B tool.
+3. Look at the badge under the result: it shows the model name and elapsed milliseconds from that real call.
+4. Open `/api/health`: `"simulated": false` and the model id mean live mode.
+5. Verify usage independently: Nebius Token Factory console → usage/billing shows the requests and tokens. The app never prints token counts of its own.
+
+With `MOCK_LLM=1` (offline development) the badge reads **SIMULATED (offline mock)** and nothing is sent to Nebius.
+
 ## Deploy
 `render.yaml` deploys the web app on Render. Set the env vars from `.env.example` in the Render dashboard.
 

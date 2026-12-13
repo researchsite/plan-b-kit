@@ -98,7 +98,11 @@ function sendFeedback(helpful) {
 function renderBadge(telemetry) {
   if (!telemetry?.length) return;
   const total = telemetry.reduce((sum, t) => sum + t.latency_ms, 0);
-  $("model-badge").textContent = `${telemetry[0].model} · ${total} ms`;
+  const model = telemetry[0].model;
+  // The offline mock is never presented as a real model run.
+  $("model-badge").textContent = model === "mock-llm"
+    ? `SIMULATED (offline mock) · ${total} ms`
+    : `${model} · ${total} ms`;
   $("model-badge").hidden = false;
 }
 
