@@ -8,6 +8,7 @@ import asyncio
 import base64
 import json
 import logging
+import os
 import time
 from collections import defaultdict
 from datetime import date
@@ -92,6 +93,7 @@ def index() -> FileResponse:
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "ai_ready": settings.llm_ready, "simulated": settings.mock_llm,
+            "agent_state": os.environ.get("PLANB_AGENT_STATE", "not launched by start.py"),
             "library": {"enabled": bool(settings.kb_url),
                         "base_url_host": urlparse(settings.kb_url).hostname or "",
                         "credits_url": _credits_url()},

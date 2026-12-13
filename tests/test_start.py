@@ -16,3 +16,14 @@ def test_explicit_web_url_is_kept():
 
 def test_no_web_url_is_invented_locally():
     assert "PLANB_WEB_URL" not in start.agent_env("8000", {})
+
+
+def test_state_is_reported_in_health(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    monkeypatch.delenv("PLANB_AGENT_STATE", raising=False)
+    assert TestClient(app).get("/api/health").json()["agent_state"] == "not launched by start.py"
+    start.set_state("running")
+    assert TestClient(app).get("/api/health").json()["agent_state"] == "running"

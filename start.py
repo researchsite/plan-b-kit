@@ -27,10 +27,17 @@ def agent_env(port: str, base: dict[str, str]) -> dict[str, str]:
     return env
 
 
+def set_state(state: str) -> None:
+    """Shown in /api/health as agent_state so the host can be checked from outside."""
+    os.environ["PLANB_AGENT_STATE"] = state
+
+
 def supervise_agent(env: dict[str, str]) -> None:
     while True:
+        set_state("running")
         result = subprocess.run([sys.executable, str(ROOT / "fetch-agent" / "agent.py")],
                                 env=env, cwd=ROOT / "fetch-agent")
+        set_state(f"restarting (last exit code {result.returncode})")
         print(f"[start] agent exited with code {result.returncode}; restarting in {RESTART_SECONDS}s", flush=True)
         time.sleep(RESTART_SECONDS)
 
@@ -41,6 +48,7 @@ def main() -> None:
         print("[start] AGENT_SEED is set: starting the Fetch.ai agent", flush=True)
         threading.Thread(target=supervise_agent, args=(agent_env(port, dict(os.environ)),), daemon=True).start()
     else:
+        set_state("off: AGENT_SEED not set")
         print("[start] AGENT_SEED not set: web app only", flush=True)
     import uvicorn
 
