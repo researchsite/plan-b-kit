@@ -1,0 +1,149 @@
+// Plan B Kit front end. Plain JS, no build step.
+// All text from the server is inserted with textContent (never innerHTML) to stay safe.
+
+const $ = (id) => document.getElementById(id);
+const MAX_SIDE = 1024; // shrink photos before upload: faster and fewer AI tokens
+let photoBlob = null;
+let lastResult = null;
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const child of children.flat()) {
+    if (child == null) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+async function shrinkImage(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.8));
+}
+
+$("photo").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    photoBlob = await shrinkImage(file);
+  } catch {
+    photoBlob = file; // some browsers can't decode HEIC in canvas; send as-is
+  }
+  $("preview").src = URL.createObjectURL(photoBlob);
+  $("preview").hidden = false;
+  $("photo-label").textContent = "📷 Change photo";
+});
+
+$("go").addEventListener("click", async () => {
+  const note = $("note").value.trim();
+  if (!photoBlob && !note) {
+    $("status").textContent = "Add a photo or describe the job first.";
+    return;
+  }
+  const form = new FormData();
+  if (photoBlob) form.append("image", photoBlob, "job.jpg");
+  form.append("note", note);
+
+  $("go").disabled = true;
+  $("status").textContent = "Looking at your job…";
+  try {
+    const response = await fetch("/api/analyze", { method: "POST", body: form });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Something went wrong.");
+    lastResult = data;
+    render(data);
+    $("status").textContent = "";
+  } catch (error) {
+    $("status").textContent = error.message;
+  } finally {
+    $("go").disabled = false;
+  }
+});
+
+function sourcePill(data) {
+  if (data.source === "ai") return el("span", { class: "pill ai" }, "AI-generated: double-check");
+  if (data.plan.verified) return el("span", { class: "pill ok" }, "✓ Checked by a human");
+  return el("span", { class: "pill draft" }, "Draft list");
+}
+
+function shoppingList(plan) {
+  const lines = ["PLAN B KIT shopping list: " + plan.name, "", "Tools:"];
+  plan.tools.forEach((t) => lines.push("- " + t));
+  lines.push("", "Materials:");
+  plan.materials.forEach((m) => lines.push("- " + m));
+  lines.push("", "Plan B (buy now, return if unused):");
+  plan.goes_wrong.forEach((g) => lines.push("- " + g.plan_b_tool));
+  return lines.join("\n");
+}
+
+function sendFeedback(helpful) {
+  const jobId = lastResult?.plan?.id || lastResult?.source || "unknown";
+  fetch("/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ job_id: jobId, helpful }),
+  }).catch(() => {});
+  $("feedback-row").replaceChildren(el("span", { class: "small" }, "Thanks! This shapes the next version."));
+}
+
+function renderBadge(telemetry) {
+  if (!telemetry?.length) return;
+  const total = telemetry.reduce((sum, t) => sum + t.latency_ms, 0);
+  $("model-badge").textContent = `${telemetry[0].model} · ${total} ms`;
+  $("model-badge").hidden = false;
+}
+
+function render(data) {
+  const box = $("result");
+  box.replaceChildren();
+  box.hidden = false;
+  renderBadge(data.telemetry);
+
+  if (data.status === "stop") {
+    box.append(el("div", { class: "card" },
+      el("h2", {}, "🚦 Stop: call a pro for this one"),
+      el("p", {}, data.what_i_see),
+      el("div", { class: "stop" }, data.stop_reason)));
+    return;
+  }
+
+  const plan = data.plan;
+  const card = el("div", { class: "card" },
+    el("h2", {}, plan.name),
+    el("p", { class: "meta" }, sourcePill(data), `${plan.difficulty} · ${plan.time}`),
+    data.status === "unsure"
+      ? el("p", { class: "small" }, `Not 100% sure from the photo. I think: ${data.what_i_see} Add a note if this is wrong.`)
+      : el("p", { class: "small" }, data.what_i_see),
+    el("h3", {}, "⚠️ What usually goes wrong"),
+    plan.goes_wrong.map((g) => el("div", { class: "wrong" },
+      el("div", {}, el("strong", {}, g.problem)),
+      el("div", { class: "small" }, g.why),
+      el("div", { class: "planb" }, "🛟 Plan B: " + g.plan_b_tool),
+      el("div", {}, g.tip))),
+    el("h3", {}, "🧰 Tools"),
+    el("ul", { class: "list" }, plan.tools.map((t) => el("li", {}, t))),
+    el("h3", {}, "🔩 Materials"),
+    el("ul", { class: "list" }, plan.materials.map((m) => el("li", {}, m))),
+    el("h3", {}, "🚦 Stop and call a pro if…"),
+    el("div", { class: "stop" }, plan.stop_and_call_pro),
+    el("div", { class: "actions" },
+      el("button", { class: "secondary", onclick: async (e) => {
+        await navigator.clipboard.writeText(shoppingList(plan));
+        e.target.textContent = "Copied ✓";
+      } }, "📋 Copy shopping list")),
+    el("div", { class: "actions", id: "feedback-row" },
+      el("span", { class: "small" }, "Did the Plan B help?"),
+      el("button", { class: "secondary", onclick: () => sendFeedback(true) }, "👍"),
+      el("button", { class: "secondary", onclick: () => sendFeedback(false) }, "👎")));
+  box.append(card);
+  box.scrollIntoView({ behavior: "smooth" });
+}

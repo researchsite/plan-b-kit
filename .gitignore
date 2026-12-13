@@ -1,0 +1,23 @@
+# Private notes and secrets: never commit
+_private/
+.env
+.env.*
+!.env.example
+
+# Runtime data (feedback logs)
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Fetch.ai agent local state
+fetch-agent/*.json
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

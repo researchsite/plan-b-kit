@@ -1,0 +1,158 @@
+{
+  "_note": "Curated Plan B knowledge. Every entry must be checked by a human before launch (see skills/add-diy-job/SKILL.md). Set verified=true only after checking against a manufacturer guide or a trusted repair source.",
+  "jobs": [
+    {
+      "id": "faucet_cartridge",
+      "name": "Replace a single-handle faucet cartridge",
+      "keywords": ["faucet", "tap", "dripping faucet", "single handle", "cartridge", "kitchen faucet", "bathroom faucet"],
+      "difficulty": "easy-medium",
+      "time": "45-90 min",
+      "verified": false,
+      "tools": ["Adjustable wrench", "Allen key set (handle set screw)", "Phillips and flat screwdrivers", "Needle-nose pliers", "Towel and a cup to catch screws"],
+      "materials": ["Replacement cartridge matching your faucet brand and model (bring the old one to the store)", "Plumber's silicone grease"],
+      "goes_wrong": [
+        {"problem": "The old cartridge is seized and won't pull out", "why": "Mineral scale bonds older cartridges to the valve body", "plan_b_tool": "Cartridge puller made for your faucet brand", "tip": "Buy it on the first trip. If you don't need it, return it unused."},
+        {"problem": "The handle set screw is stripped or hidden under a decorative cap", "why": "Small Allen screws strip easily, and caps hide them", "plan_b_tool": "Screw extractor set plus a small pick to pop the cap", "tip": "Spray penetrating oil and wait 10 minutes before forcing anything."},
+        {"problem": "The shutoff valves under the sink won't fully close", "why": "Old multi-turn valves often seize or leak at the stem", "plan_b_tool": "Know where the home's main water shutoff is before you start", "tip": "Test the under-sink valves first: close them, then open the faucet to confirm water stops."}
+      ],
+      "stop_and_call_pro": "If the cartridge snaps inside the valve body or the valve body itself is cracked, stop. Turn off the main water and call a plumber. Tell them: 'cartridge broke inside a single-handle valve, brand X'."
+    },
+    {
+      "id": "running_toilet",
+      "name": "Fix a running toilet (flapper or fill valve)",
+      "keywords": ["toilet", "running toilet", "flapper", "fill valve", "toilet tank", "keeps running"],
+      "difficulty": "easy",
+      "time": "20-60 min",
+      "verified": false,
+      "tools": ["Adjustable wrench", "Sponge and bucket", "Towels", "Scissors (to trim the chain)"],
+      "materials": ["Universal flapper sized to your flush valve (2-inch or 3-inch)", "Fill valve kit if the water level keeps rising"],
+      "goes_wrong": [
+        {"problem": "The new flapper doesn't fit your flush valve", "why": "Flush valves come in 2-inch and 3-inch sizes, and some brands use their own seals", "plan_b_tool": "Take a photo of the old flapper and note the brand stamped inside the tank", "tip": "Measure the drain opening before buying."},
+        {"problem": "The supply line nut is corroded and won't come off", "why": "Old plastic or metal nuts fuse over time", "plan_b_tool": "A new braided supply line, so you can replace instead of reuse", "tip": "Never overtighten plastic tank nuts. Hand-tight plus a quarter turn."},
+        {"problem": "The toilet shutoff valve drips after you turn it", "why": "The valve stem packing is old", "plan_b_tool": "Small adjustable wrench to snug the packing nut a quarter turn", "tip": "If it still drips, plan a valve replacement or call a plumber."}
+      ],
+      "stop_and_call_pro": "If the tank or bowl has a visible crack, or water leaks from the floor at the base, stop and call a plumber."
+    },
+    {
+      "id": "sink_drain_clog",
+      "name": "Clear a slow or clogged bathroom sink",
+      "keywords": ["clogged sink", "slow drain", "sink drain", "pop-up stopper", "hair clog"],
+      "difficulty": "easy",
+      "time": "15-45 min",
+      "verified": false,
+      "tools": ["Plastic drain-cleaning strip (barbed zip tool)", "Bucket", "Rubber gloves", "Needle-nose pliers"],
+      "materials": ["None for most clogs"],
+      "goes_wrong": [
+        {"problem": "The pop-up stopper won't lift out", "why": "It's held by a pivot rod under the sink", "plan_b_tool": "Pliers to loosen the pivot nut behind the drain pipe", "tip": "Put a bucket underneath first. A little water will come out."},
+        {"problem": "The clog is deeper than the stopper", "why": "Hair and soap build up in the P-trap or the wall pipe", "plan_b_tool": "A 1/4-inch hand drain auger (drain snake)", "tip": "Avoid mixing chemical drain cleaners with snaking. Splashback can burn skin."}
+      ],
+      "stop_and_call_pro": "If several drains in the home are slow at once, or water backs up into a tub when you flush, the main line is likely blocked. Call a plumber."
+    },
+    {
+      "id": "p_trap",
+      "name": "Replace or clean a sink P-trap",
+      "keywords": ["p-trap", "trap", "under sink leak", "u-bend", "drain pipe leak"],
+      "difficulty": "easy",
+      "time": "30-60 min",
+      "verified": false,
+      "tools": ["Channel-lock (tongue-and-groove) pliers", "Bucket", "Towels"],
+      "materials": ["P-trap kit matching your pipe size (1-1/4 inch bathroom, 1-1/2 inch kitchen is common)", "Spare slip-joint washers"],
+      "goes_wrong": [
+        {"problem": "The old metal trap is corroded and crumbles", "why": "Chrome-plated traps rust from the inside", "plan_b_tool": "A full plastic trap kit, not just washers", "tip": "Measure the pipe diameter before shopping."},
+        {"problem": "The pipe coming out of the wall is a different size than the trap", "why": "Older homes mix sizes", "plan_b_tool": "A reducing slip-joint washer or adapter", "tip": "Bring the old trap to the store to match."}
+      ],
+      "stop_and_call_pro": "If the pipe going into the wall is cracked or loose inside the wall, stop and call a plumber."
+    },
+    {
+      "id": "showerhead",
+      "name": "Replace a showerhead",
+      "keywords": ["showerhead", "shower head", "shower arm", "low water pressure shower"],
+      "difficulty": "easy",
+      "time": "15-30 min",
+      "verified": false,
+      "tools": ["Adjustable wrench", "Cloth (to protect the finish)", "Old toothbrush"],
+      "materials": ["New showerhead", "Plumber's (PTFE) thread seal tape"],
+      "goes_wrong": [
+        {"problem": "The old showerhead won't unscrew", "why": "Mineral scale locks the threads", "plan_b_tool": "A second wrench to hold the shower arm steady", "tip": "Holding the arm stops you from twisting it loose inside the wall."},
+        {"problem": "The shower arm itself turns or breaks", "why": "Old arms corrode at the threads", "plan_b_tool": "A replacement shower arm and flange", "tip": "Only replace the arm if it unthreads cleanly from the wall fitting."}
+      ],
+      "stop_and_call_pro": "If the fitting inside the wall turns, leaks, or breaks, stop. Turn off the water and call a plumber. Fixing it means opening the wall."
+    },
+    {
+      "id": "garbage_disposal_jam",
+      "name": "Unjam a garbage disposal",
+      "keywords": ["garbage disposal", "disposal", "humming disposal", "insinkerator", "jammed"],
+      "difficulty": "easy",
+      "time": "10-30 min",
+      "verified": false,
+      "tools": ["Disposal hex wrench (usually 1/4-inch Allen key)", "Flashlight", "Tongs or pliers (never your hand)"],
+      "materials": ["None"],
+      "goes_wrong": [
+        {"problem": "It still only hums after you free the blades", "why": "The motor's thermal overload tripped", "plan_b_tool": "Press the red reset button on the bottom of the unit", "tip": "Wait 10 minutes for the motor to cool first."},
+        {"problem": "You can't find the hex socket", "why": "Some models have no socket on the bottom", "plan_b_tool": "A disposal wrench tool that works from the top", "tip": "Unplug the unit or switch off its breaker before anything goes into the drain."}
+      ],
+      "stop_and_call_pro": "If it leaks from the body of the unit (not the pipes) or trips the breaker repeatedly, replace the unit or call a pro."
+    },
+    {
+      "id": "caulk_tub",
+      "name": "Re-caulk a tub or shower",
+      "keywords": ["caulk", "caulking", "tub caulk", "moldy caulk", "shower seal", "bathtub gap"],
+      "difficulty": "easy",
+      "time": "1-2 hours plus curing",
+      "verified": false,
+      "tools": ["Caulk removal tool or plastic scraper", "Utility knife", "Caulk gun", "Painter's tape", "Rubbing alcohol and rags"],
+      "materials": ["100% silicone kitchen and bath caulk with mildew resistance"],
+      "goes_wrong": [
+        {"problem": "The old caulk won't come off cleanly", "why": "Silicone leaves a thin film that new caulk won't stick to", "plan_b_tool": "A silicone caulk remover gel", "tip": "Wipe with rubbing alcohol after removal so the new bead bonds."},
+        {"problem": "The new bead looks messy", "why": "Freehand beads are hard", "plan_b_tool": "Painter's tape on both sides of the joint", "tip": "Pull the tape while the caulk is still wet."},
+        {"problem": "Mold comes right back", "why": "Water was trapped behind the old caulk", "plan_b_tool": "Time: let the joint dry fully (often 24 hours) before re-caulking", "tip": "Check the caulk label for cure time before showering."}
+      ],
+      "stop_and_call_pro": "If tiles near the tub are loose or the wall behind feels soft, there may be water damage. Get it inspected."
+    },
+    {
+      "id": "drywall_patch",
+      "name": "Patch a hole in drywall",
+      "keywords": ["drywall", "hole in wall", "wall patch", "doorknob hole", "sheetrock"],
+      "difficulty": "easy-medium",
+      "time": "1-2 hours plus drying",
+      "verified": false,
+      "tools": ["Putty knives (4-inch and 6-inch)", "Utility knife", "Sanding sponge", "Stud finder"],
+      "materials": ["Self-adhesive mesh patch (small holes) or drywall piece (large holes)", "Lightweight joint compound", "Primer and matching paint"],
+      "goes_wrong": [
+        {"problem": "There's a pipe or wire behind the hole", "why": "Walls hide utilities", "plan_b_tool": "A stud finder with wire detection, used before cutting", "tip": "Never cut blindly. Look into the hole with a flashlight first."},
+        {"problem": "The patch shows through the paint", "why": "Patched areas absorb paint differently", "plan_b_tool": "Primer over the patch before painting", "tip": "Feather the compound wider than the patch and sand lightly."}
+      ],
+      "stop_and_call_pro": "If you see water staining, mold, or damaged wires inside the wall, stop and call the right pro."
+    },
+    {
+      "id": "door_hinge_sag",
+      "name": "Fix a sagging or sticking door",
+      "keywords": ["door", "sagging door", "door sticks", "hinge", "door won't latch", "loose hinge"],
+      "difficulty": "easy",
+      "time": "20-45 min",
+      "verified": false,
+      "tools": ["Phillips screwdriver", "Drill/driver", "Level"],
+      "materials": ["3-inch wood screws for the top hinge", "Wooden golf tees or toothpicks and wood glue for stripped holes"],
+      "goes_wrong": [
+        {"problem": "The hinge screw spins and won't tighten", "why": "The screw hole is stripped", "plan_b_tool": "Wooden golf tees and wood glue", "tip": "Glue tees into the hole, snap them flush, then re-drive the screw."},
+        {"problem": "The screw head strips", "why": "Old soft screws strip easily", "plan_b_tool": "Screw extractor bit set", "tip": "Use the correct bit size and firm pressure."}
+      ],
+      "stop_and_call_pro": "If the door frame itself is cracked or the door is a fire-rated door, get a pro."
+    },
+    {
+      "id": "outlet_cover",
+      "name": "Replace an outlet or switch cover plate",
+      "keywords": ["outlet cover", "switch plate", "wall plate", "cracked outlet cover", "faceplate"],
+      "difficulty": "easy",
+      "time": "5-10 min",
+      "verified": false,
+      "tools": ["Flat screwdriver"],
+      "materials": ["Matching cover plate (standard, decorator/rocker, or GFCI style)"],
+      "goes_wrong": [
+        {"problem": "The new plate doesn't fit the outlet", "why": "Standard and decorator (rectangular) outlets need different plates", "plan_b_tool": "A photo of the outlet to match at the store", "tip": "Count the outlets and switches in the box before you buy."},
+        {"problem": "The outlet inside is cracked, scorched, or loose", "why": "That's a wiring issue, not a cover issue", "plan_b_tool": "None: this is a stop sign", "tip": "Only change the plate. Don't touch the wiring."}
+      ],
+      "stop_and_call_pro": "Scorch marks, a burning smell, warm outlets, or a loose outlet in the box mean: switch off the breaker and call a licensed electrician."
+    }
+  ]
+}

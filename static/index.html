@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan B Kit: DIY repairs, with a plan for when they go wrong</title>
+  <meta name="description" content="Snap a photo of a home repair. Get the tools, the materials, and the Plan B tool for when it goes wrong.">
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- MERRY SHIPMAS USER TRACKING: paste the one-line /u.js script tag from
+       app.merryshipmas.com/ms/build here (it only counts on your saved live URL). -->
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Plan B Kit</h1>
+      <p class="tagline">Every DIY guide assumes the job goes right. We plan for when it doesn't.</p>
+    </header>
+
+    <section class="card" id="input-card">
+      <label class="photo-btn" for="photo">
+        <span id="photo-label">📷 Take or choose a photo of the job</span>
+        <input id="photo" type="file" accept="image/*" capture="environment">
+      </label>
+      <img id="preview" alt="" hidden>
+      <label for="note" class="small">Anything to add? (optional)</label>
+      <textarea id="note" rows="2" maxlength="500"
+        placeholder="e.g. kitchen faucet drips, about 15 years old"></textarea>
+      <button id="go" class="primary">Get my Plan B</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" hidden></section>
+
+    <footer class="small">
+      Plan B Kit gives general guidance, not professional advice. When it says stop, stop.
+      <span id="model-badge" class="badge" hidden></span>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
