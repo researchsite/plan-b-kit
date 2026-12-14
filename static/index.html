@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffd23f">
   <title>Plan B Kit: DIY repairs, with a plan for when they go wrong</title>
   <meta name="description" content="Snap a photo of a home repair. Get the tools, the materials, and the Plan B tool for when it goes wrong.">
-  <link rel="stylesheet" href="/static/style.css?v=7">
+  <link rel="stylesheet" href="/static/style.css?v=8">
   <!-- MERRY SHIPMAS USER TRACKING: paste the one-line /u.js script tag from
        app.merryshipmas.com/ms/build here (it only counts on your saved live URL). -->
 </head>
@@ -14,41 +14,47 @@
   <main class="wrap">
     <header class="hero">
       <div class="buoy" aria-hidden="true"><span></span></div>
-      <p class="kicker">Home repair helper</p>
+      <label class="lang-pick"><span class="sr-only">Language</span>
+        <select id="lang" aria-label="Language"></select>
+      </label>
+      <p class="kicker" data-i18n="kicker">Home repair helper</p>
       <h1>Plan B Kit</h1>
-      <p class="tagline">Every repair guide assumes the job goes right. We tell you what usually goes wrong, and the cheap tool that saves the day.</p>
+      <p class="tagline" data-i18n="tagline">Every repair guide assumes the job goes right. We tell you what usually goes wrong, and the cheap tool that saves the day.</p>
       <ol class="steps" aria-label="How it works">
-        <li><b>1</b> Snap a photo</li>
-        <li><b>2</b> See the snags</li>
-        <li><b>3</b> Shop once</li>
+        <li><b>1</b> <span data-i18n="how1">Snap a photo</span></li>
+        <li><b>2</b> <span data-i18n="how2">See the snags</span></li>
+        <li><b>3</b> <span data-i18n="how3">Shop once</span></li>
       </ol>
     </header>
 
     <section class="panel" id="input-card">
       <label class="photo-btn" for="photo">
         <span class="photo-icon" aria-hidden="true">📷</span>
-        <span id="photo-label">Take or choose a photo of the job</span>
+        <span id="photo-label" data-i18n="photo">Take or choose a photo of the job</span>
         <input id="photo" type="file" accept="image/*" capture="environment">
       </label>
       <div class="preview-box">
-        <img id="preview" class="is-placeholder" src="/static/placeholder.svg" alt="Your photo will appear here">
+        <img id="preview" class="is-placeholder" src="/static/placeholder.svg" alt="Your photo will appear here" data-i18n-alt="preview">
         <div class="scanline" aria-hidden="true"></div>
       </div>
-      <label for="note" class="small">No photo? Describe the job (or anything to add)</label>
+      <label for="note" class="small" data-i18n="noPhoto">No photo? Describe the job (or anything to add)</label>
       <textarea id="note" rows="2" maxlength="500"
-        placeholder="e.g. kitchen faucet drips, about 15 years old"></textarea>
-      <button id="parts-open" class="link-btn" type="button" hidden>🔧 Know your part? Pick it</button>
-      <button id="go" class="primary">Get my Plan B</button>
+        placeholder="e.g. kitchen faucet drips, about 15 years old" data-i18n-placeholder="notePh"></textarea>
+      <button id="parts-open" class="link-btn" type="button" data-i18n="partsOpen" hidden>🔧 Know your part? Pick it</button>
+      <button id="go" class="primary" data-i18n="go">Get my Plan B</button>
       <p id="status" class="status" role="status" aria-live="polite"></p>
-      <ol id="steps" class="steps-live" aria-label="What I'm doing" hidden></ol>
+      <div id="tracker" class="tracker" hidden>
+        <div class="tracker-head"><span data-i18n="stepsTitle">What I'm doing</span><span class="bar"><i></i></span></div>
+        <ol id="steps" class="steps-live"></ol>
+      </div>
     </section>
 
     <dialog id="parts-dialog" aria-labelledby="parts-title">
       <div class="dlg-head">
-        <h2 id="parts-title">Pick your part</h2>
+        <h2 id="parts-title" data-i18n="partsTitle">Pick your part</h2>
         <button id="parts-close" class="secondary" type="button" aria-label="Close">✕</button>
       </div>
-      <p class="small">Community tips are about a <b>specific part</b>. Pick yours here, or type a brand and model
+      <p class="small" data-i18n="partsIntro">Community tips are about a specific part. Pick yours here, or type a brand and model
         (like “Moen 1222”) in the box. A photo helps only if the brand or model is readable in it.</p>
       <div id="topics" class="chips" role="group" aria-label="Topic"></div>
       <div id="part-chips" class="chips" role="group" aria-label="Parts"></div>
@@ -57,11 +63,12 @@
     <section id="result" hidden></section>
 
     <footer class="small">
-      Plan B Kit gives general guidance, not professional advice. When it says stop, stop.
+      <span data-i18n="footer">Plan B Kit gives general guidance, not professional advice. When it says stop, stop.</span>
       <span id="credits"></span>
       <span id="model-badge" class="badge" hidden></span>
     </footer>
   </main>
-  <script src="/static/app.js?v=6"></script>
+  <script src="/static/i18n.js?v=1"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

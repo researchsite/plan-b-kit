@@ -1,5 +1,6 @@
 // Plan B Kit front end. Plain JS, no build step.
 // All text from the server is inserted with textContent (never innerHTML) to stay safe.
+// Page text comes from i18n.js (16 languages); plans and server messages stay in English.
 
 const $ = (id) => document.getElementById(id);
 const MAX_SIDE = 1024; // shrink photos before upload: faster and fewer AI tokens
@@ -18,6 +19,19 @@ function el(tag, attrs = {}, ...children) {
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
   }
   return node;
+}
+
+// ---- language picker ----
+function setupLanguage() {
+  $("lang").replaceChildren(...LANGS.map(([code, name]) => el("option", { value: code }, name)));
+  const start = pickLanguage();
+  $("lang").value = start;
+  applyLanguage(start, false);
+  $("lang").addEventListener("change", () => {
+    applyLanguage($("lang").value);
+    if (photoBlob) $("photo-label").textContent = t("photoChange");
+    if (lastResult) render(lastResult, false); // redraw the answer in the new language
+  });
 }
 
 async function shrinkImage(file) {
@@ -39,29 +53,43 @@ $("photo").addEventListener("change", async (event) => {
     photoBlob = file; // some browsers can't decode HEIC in canvas; send as-is
   }
   $("preview").src = URL.createObjectURL(photoBlob);
-  $("preview").alt = "Your photo";
+  $("preview").removeAttribute("data-i18n-alt");
+  $("preview").alt = "";
   $("preview").classList.remove("is-placeholder");
-  $("photo-label").textContent = "Change photo";
+  $("photo-label").removeAttribute("data-i18n");
+  $("photo-label").textContent = t("photoChange");
 });
 
 let libraryOn = false;       // true once the Library has listed parts
 let lastInput = { photo: false, note: "", picked: false };
 let pickedPart = "";         // the note text a picked part filled in, to tell it from typed text
 
-// ---- live "what I'm doing" steps (each line is a real step the server reported) ----
+// ---- live "what I'm doing" tracker (each line is a real step the server reported) ----
+let stepStart = 0;
+
 function resetSteps() {
   $("steps").replaceChildren();
-  $("steps").hidden = false;
+  $("tracker").hidden = false;
+  $("tracker").classList.add("running");
+}
+
+function closeActive(state) {
+  const seconds = ((Date.now() - stepStart) / 1000).toFixed(1);
+  $("steps").querySelectorAll("li.active").forEach((li) => {
+    li.classList.replace("active", state);
+    if (state === "done") li.append(el("span", { class: "took" }, `${seconds} s`));
+  });
 }
 
 function addStep(text) {
-  const list = $("steps");
-  list.querySelectorAll("li.active").forEach((li) => li.classList.replace("active", "done"));
-  list.append(el("li", { class: "active" }, text));
+  closeActive("done");
+  stepStart = Date.now();
+  $("steps").append(el("li", { class: "active" }, el("span", { class: "step-text" }, text)));
 }
 
 function finishSteps(ok) {
-  $("steps").querySelectorAll("li.active").forEach((li) => li.classList.replace("active", ok ? "done" : "failed"));
+  closeActive(ok ? "done" : "failed");
+  $("tracker").classList.remove("running");
 }
 
 async function readStream(response, onStep) {
@@ -81,17 +109,17 @@ async function readStream(response, onStep) {
       const event = JSON.parse(line);
       if (event.event === "step") onStep(event.text);
       else if (event.event === "result") result = event.data;
-      else if (event.event === "error") throw new Error(event.detail || "Something went wrong.");
+      else if (event.event === "error") throw new Error(event.detail || t("errGeneric"));
     }
   }
-  if (!result) throw new Error("The answer did not arrive. Please try again.");
+  if (!result) throw new Error(t("errNoAnswer"));
   return result;
 }
 
 $("go").addEventListener("click", async () => {
   const note = $("note").value.trim();
   if (!photoBlob && !note) {
-    $("status").textContent = "Add a photo or describe the job first.";
+    $("status").textContent = t("needInput");
     return;
   }
   const form = new FormData();
@@ -104,12 +132,12 @@ $("go").addEventListener("click", async () => {
   // The scan animation is for photos only; a typed description just shows the steps.
   $("input-card").classList.toggle("scanning", Boolean(photoBlob));
   resetSteps();
-  addStep(photoBlob ? "Sending your photo (already shrunk to save time)" : "Sending your description");
+  addStep(photoBlob ? t("sendPhoto") : t("sendText"));
   try {
     const response = await fetch("/api/analyze/stream", { method: "POST", body: form });
     if (!response.ok) {
       const body = await response.json().catch(() => ({}));
-      throw new Error(body.detail || "Something went wrong.");
+      throw new Error(body.detail || t("errGeneric"));
     }
     const data = await readStream(response, addStep);
     finishSteps(true);
@@ -125,17 +153,17 @@ $("go").addEventListener("click", async () => {
 });
 
 function sourcePill(data) {
-  if (data.source === "ai") return el("span", { class: "pill ai" }, "AI-generated: double-check");
-  if (data.plan.verified) return el("span", { class: "pill ok" }, "✓ Checked by a human");
-  return el("span", { class: "pill draft" }, "Draft list");
+  if (data.source === "ai") return el("span", { class: "pill ai" }, t("ai"));
+  if (data.plan.verified) return el("span", { class: "pill ok" }, t("human"));
+  return el("span", { class: "pill draft" }, t("draft"));
 }
 
 function shoppingList(plan) {
-  const lines = ["PLAN B KIT shopping list: " + plan.name, "", "Tools:"];
-  plan.tools.forEach((t) => lines.push("- " + t));
-  lines.push("", "Materials:");
+  const lines = [`${t("listTitle")}: ${plan.name}`, "", `${t("tools")}:`];
+  plan.tools.forEach((x) => lines.push("- " + x));
+  lines.push("", `${t("materials")}:`);
   plan.materials.forEach((m) => lines.push("- " + m));
-  lines.push("", "Plan B (buy now, return if unused):");
+  lines.push("", `${t("listPlanB")}:`);
   plan.goes_wrong.forEach((g) => lines.push("- " + g.plan_b_tool));
   return lines.join("\n");
 }
@@ -147,12 +175,12 @@ function sendFeedback(helpful) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ job_id: jobId, helpful }),
   }).catch(() => {});
-  $("feedback-row").replaceChildren(el("span", { class: "small" }, "Thanks! This shapes the next version."));
+  $("feedback-row").replaceChildren(el("span", { class: "small" }, t("thanks")));
 }
 
 function renderBadge(telemetry) {
   if (!telemetry?.length) return;
-  const total = telemetry.reduce((sum, t) => sum + t.latency_ms, 0);
+  const total = telemetry.reduce((sum, x) => sum + x.latency_ms, 0);
   const model = telemetry[0].model;
   // The offline mock is never presented as a real model run.
   $("model-badge").textContent = model === "mock-llm"
@@ -227,9 +255,9 @@ function renderParts(parts) {
   const dialog = $("parts-dialog");
 
   function draw() {
-    $("topics").replaceChildren(...topics.map((t) => {
-      const b = el("button", { class: "chip", type: "button", "aria-pressed": String(t === topic) }, t);
-      b.addEventListener("click", () => { topic = t; draw(); });
+    $("topics").replaceChildren(...topics.map((x) => {
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": String(x === topic) }, x);
+      b.addEventListener("click", () => { topic = x; draw(); });
       return b;
     }));
     $("part-chips").replaceChildren(...parts.filter((p) => topic === "All" || p.topic === topic).map((p) => {
@@ -237,7 +265,7 @@ function renderParts(parts) {
       b.addEventListener("click", () => {
         pickedPart = p.query;
         $("note").value = p.query;
-        $("status").textContent = "Part picked. Tap “Get my Plan B” (a photo is optional).";
+        $("status").textContent = t("partPicked");
         dialog.close();
         $("go").focus();
       });
@@ -259,7 +287,17 @@ fetch("/api/health").then((r) => r.json()).then((h) => {
   }
 }).catch(() => {});
 
-function render(data) {
+// ---- the answer: a briefing, a "pack your rescues" bar, snag cards, checklists, the stop line ----
+function checklist(items) {
+  return el("ul", { class: "ticks" }, items.map((text) =>
+    el("li", {}, el("label", { class: "tick" }, el("input", { type: "checkbox" }), el("span", {}, text)))));
+}
+
+function stat(number, label) {
+  return el("div", { class: "stat" }, el("b", {}, String(number)), el("span", {}, label));
+}
+
+function render(data, scroll = true) {
   const box = $("result");
   box.replaceChildren();
   box.hidden = false;
@@ -267,76 +305,91 @@ function render(data) {
 
   if (data.status === "stop") {
     box.append(el("div", { class: "panel stop-screen" },
-      el("h2", {}, "🚦 Stop: call a pro for this one"),
-      el("p", {}, data.what_i_see),
+      el("div", { class: "stop-icon", "aria-hidden": "true" }, "🚦"),
+      el("h2", {}, t("stopTitle")),
+      data.what_i_see ? el("p", {}, data.what_i_see) : null,
       el("div", { class: "stop" }, data.stop_reason),
       data.stop_hint ? el("p", { class: "small" }, data.stop_hint) : null));
+    if (scroll) box.scrollIntoView({ behavior: "smooth" });
     return;
   }
 
   const plan = data.plan;
   const total = plan.goes_wrong.length;
-  const progressText = el("span", {}, `Snags covered: 0 of ${total}`);
-  const progressFill = el("div", { class: "fill" });
-  const progress = el("div", { class: "progress", role: "status" },
-    progressText, el("div", { class: "track" }, progressFill));
 
-  function updateProgress() {
-    const covered = card.querySelectorAll(".snag.covered").length;
-    progressFill.style.width = `${(covered / total) * 100}%`;
+  // Pack bar: one segment per Plan B tool, filled as the person taps "Pack it".
+  const segments = plan.goes_wrong.map(() => el("i"));
+  const packText = el("span", { class: "pack-text" }, t("rProgress", { n: 0, total }));
+  const pack = el("div", { class: "pack", role: "status" }, packText, el("div", { class: "segs" }, segments));
+
+  function updatePack() {
+    const covered = [...snagCards].filter((c) => c.classList.contains("covered")).length;
+    segments.forEach((s, i) => s.classList.toggle("on", i < covered));
     const done = covered === total;
-    progress.classList.toggle("done", done);
-    progressText.textContent = done
-      ? "You're ready. Plan B is in the cart ✓"
-      : `Snags covered: ${covered} of ${total}`;
+    pack.classList.toggle("done", done);
+    packText.textContent = done ? t("rReady") : t("rProgress", { n: covered, total });
   }
 
-  const snags = plan.goes_wrong.map((g, i) => {
-    const button = el("button", { class: "cover", "aria-pressed": "false" }, "I'll bring this");
-    const snag = el("article", { class: "snag", style: `--i:${i}` },
-      el("div", { class: "snag-top" }, el("span", { "aria-hidden": "true" }, "⚠️"), el("strong", {}, g.problem)),
+  const snagCards = plan.goes_wrong.map((g, i) => {
+    const button = el("button", { class: "cover", "aria-pressed": "false" }, t("pack"));
+    const card = el("article", { class: "snag", style: `--i:${i}` },
+      el("div", { class: "snag-top" },
+        el("span", { class: "num", "aria-hidden": "true" }, String(i + 1)),
+        el("strong", {}, g.problem)),
       el("div", { class: "hp", "aria-hidden": "true" }, el("i")),
-      el("div", { class: "small" }, g.why),
-      el("div", { class: "powerup" },
-        el("span", { class: "tag" }, "🛟 Plan B"), el("strong", {}, g.plan_b_tool)),
-      el("div", {}, g.tip),
+      g.why ? el("p", { class: "why" }, g.why) : null,
+      el("div", { class: "rescue" },
+        el("span", { class: "tag" }, "🛟 " + t("planB")),
+        el("strong", {}, g.plan_b_tool),
+        g.tip ? el("p", {}, g.tip) : null),
       button);
     button.addEventListener("click", () => {
-      const on = snag.classList.toggle("covered");
+      const on = card.classList.toggle("covered");
       button.setAttribute("aria-pressed", String(on));
-      button.textContent = on ? "Covered ✓" : "I'll bring this";
-      updateProgress();
+      button.textContent = on ? t("packed") : t("pack");
+      updatePack();
     });
-    return snag;
+    return card;
   });
 
-  const card = el("div", { class: "panel" },
-    el("h2", {}, plan.name),
-    el("p", { class: "meta" }, sourcePill(data), `${plan.difficulty} · ${plan.time}`),
-    data.status === "unsure"
-      ? el("p", { class: "small" }, `Not 100% sure from the photo. I think: ${data.what_i_see} Add a note if this is wrong.`)
-      : el("p", { class: "small" }, data.what_i_see),
-    el("h3", {}, "⚠️ What usually goes wrong"),
-    el("p", { class: "small" }, "Tap “I'll bring this” for each Plan B tool you'll pick up on the same trip."),
-    progress,
-    snags,
-    el("h3", {}, "🧰 Tools"),
-    el("ul", { class: "list" }, plan.tools.map((t) => el("li", {}, t))),
-    el("h3", {}, "🔩 Materials"),
-    el("ul", { class: "list" }, plan.materials.map((m) => el("li", {}, m))),
-    el("h3", {}, "🚦 Stop and call a pro if…"),
+  const unsure = data.status === "unsure"
+    ? t("unsure", { what: data.what_i_see })
+    : data.what_i_see;
+
+  const card = el("div", { class: "panel result-card" },
+    el("div", { class: "brief" },
+      el("div", { class: "brief-tags" },
+        sourcePill(data),
+        el("span", { class: "pill" }, plan.difficulty),
+        el("span", { class: "pill" }, "⏱ " + plan.time)),
+      el("h2", {}, plan.name),
+      unsure ? el("p", { class: "seen" }, unsure) : null,
+      currentLang !== "en" ? el("p", { class: "small" }, t("englishNote")) : null,
+      el("div", { class: "stats" },
+        stat(total, t("statSnags")), stat(plan.tools.length, t("statTools")), stat(plan.materials.length, t("statMaterials")))),
+    el("h3", {}, "⚠️ " + t("rSnags")),
+    el("p", { class: "small" }, t("rSnagsHelp")),
+    pack,
+    snagCards,
+    el("h3", {}, "🧰 " + t("tools")),
+    checklist(plan.tools),
+    el("h3", {}, "🔩 " + t("materials")),
+    checklist(plan.materials),
+    el("h3", {}, "🚦 " + t("stopPro")),
     el("div", { class: "stop" }, plan.stop_and_call_pro),
     el("div", { class: "actions" },
-      el("button", { class: "secondary", onclick: async (e) => {
+      el("button", { class: "primary copy", onclick: async (e) => {
         await navigator.clipboard.writeText(shoppingList(plan));
-        e.target.textContent = "Copied ✓";
-      } }, "📋 Copy shopping list")),
+        e.target.textContent = t("copied");
+      } }, t("copy"))),
     el("div", { class: "actions", id: "feedback-row" },
-      el("span", { class: "small" }, "Did the Plan B help?"),
+      el("span", { class: "small" }, t("helped")),
       el("button", { class: "secondary", onclick: () => sendFeedback(true) }, "👍"),
       el("button", { class: "secondary", onclick: () => sendFeedback(false) }, "👎")));
   box.append(card);
   if (data.library) box.append(libraryCard(data.library));
   else if (libraryOn) box.append(noLibraryHint());
-  box.scrollIntoView({ behavior: "smooth" });
+  if (scroll) box.scrollIntoView({ behavior: "smooth" });
 }
+
+setupLanguage();

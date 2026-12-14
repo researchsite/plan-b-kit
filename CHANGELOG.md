@@ -3,6 +3,8 @@
 Every version lists the feedback that drove it (Merry Shipmas scores progress across shipped versions).
 
 ## Unreleased
+- The page now speaks 16 languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Turkish, Hindi, Arabic, Chinese, Japanese, Korean, Russian, Indonesian), picked from your browser or the menu. Repair plans stay in English for now and the page says so. **Feedback behind it:** two testers wrote in Spanish
+- New answer design: a briefing with the job at a glance, a "pack your rescues" bar with one segment per Plan B tool, numbered snag cards, tick-off lists for tools and materials, and a progress timeline that shows how long each step took. **Feedback behind it:** "the design is good but could be improved"
 - Stop screens (web and chat) now say what to do next: if you meant something safer, like only an air filter, say which part. The stop rule itself is unchanged. The chat agent also finds US ZIP codes and "City, State" replies when looking for hardware stores
 - Live "what I'm doing" steps while a plan is made (sending, reading the photo, safety check, matching a plan, searching the Library); the scan animation only runs for photos. "Know your part?" is now a pop-up so the page doesn't grow, and the app says when part-specific tips came from your photo, your text or the part you picked, or why none were found
 - Optional "Extra from the Plumbing Plan B Library": when you name a known plumbing part (like a Moen 1222 cartridge), the plan gets an extra card with part-specific "point of no return" warnings, rescue steps and full credits to the community answers behind them. Off unless configured; never changes the plan, never shown on Stop. The chat agent shows the same block. Added `/api/library/status`
