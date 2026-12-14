@@ -112,7 +112,7 @@ dialog[open] { animation: rise 260ms var(--ease) both; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* language picker */
-.lang-pick { position: absolute; right: 0; top: 76px; }
+.lang-pick { display: block; margin: 0 0 8px; }
 .lang-pick select { font: inherit; font-size: 13px; font-weight: 700; padding: 4px 6px; max-width: 110px;
   border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -217,7 +217,7 @@ footer.small { margin-top: 8px; color: var(--steel); }
 
 /* right-to-left languages (Arabic) */
 [dir="rtl"] .hero { padding: 8px 0 8px 76px; }
-[dir="rtl"] .buoy, [dir="rtl"] .lang-pick { right: auto; left: 0; }
+[dir="rtl"] .buoy { right: auto; left: 0; }
 [dir="rtl"] .steps-live li { padding: 5px 32px 9px 0; }
 [dir="rtl"] .steps-live li::before { left: auto; right: 0; }
 [dir="rtl"] .steps-live li::after { left: auto; right: 10px; }
