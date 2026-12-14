@@ -13,7 +13,7 @@ Works in any phone browser. No app install, no account.
 ## How it works
 ```
 photo ──► 1 small AI call (open model on Nebius): which job is this? is it safe?
-            ├── known job  ──► human-checked Plan B from app/knowledge/jobs.json  (no 2nd call)
+            ├── known job  ──► curated Plan B from app/knowledge/jobs.json  (no 2nd call)
             ├── unknown    ──► 2nd AI call, labeled "AI-generated: double-check"
             └── dangerous  ──► 🚦 stop: call a licensed pro
 ```

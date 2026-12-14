@@ -110,3 +110,14 @@ def test_api_plan_text_and_feedback():
 def test_homepage_and_health():
     assert "Plan B Kit" in client.get("/").text
     assert client.get("/api/health").json()["ok"] is True
+
+
+def test_unverified_plan_is_not_called_human_checked():
+    steps = []
+    result = build_plan(MockLLM(), "my kitchen faucet drips", progress=steps.append)
+    assert result["source"] == "curated"
+    matched = [s for s in steps if s.startswith("Matched a")][0]
+    if result["plan"]["verified"]:
+        assert "human-checked" in matched
+    else:
+        assert "human-checked" not in matched and "curated (draft)" in matched

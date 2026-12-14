@@ -12,7 +12,7 @@
       "materials": ["Replacement cartridge matching your faucet brand and model (bring the old one to the store)", "Plumber's silicone grease"],
       "goes_wrong": [
         {"problem": "The old cartridge is seized and won't pull out", "why": "Mineral scale bonds older cartridges to the valve body", "plan_b_tool": "Cartridge puller made for your faucet brand", "tip": "Buy it on the first trip. If you don't need it, return it unused."},
-        {"problem": "The handle set screw is stripped or hidden under a decorative cap", "why": "Small Allen screws strip easily, and caps hide them", "plan_b_tool": "Screw extractor set plus a small pick to pop the cap", "tip": "Spray penetrating oil and wait 10 minutes before forcing anything."},
+        {"problem": "The handle set screw is stripped or hidden under a decorative cap", "why": "Small Allen screws strip easily, and caps hide them", "plan_b_tool": "Screw extractor set plus a small pick to pop the cap", "tip": "Spray penetrating oil and let it soak before forcing anything."},
         {"problem": "The shutoff valves under the sink won't fully close", "why": "Old multi-turn valves often seize or leak at the stem", "plan_b_tool": "Know where the home's main water shutoff is before you start", "tip": "Test the under-sink valves first: close them, then open the faucet to confirm water stops."}
       ],
       "stop_and_call_pro": "If the cartridge snaps inside the valve body or the valve body itself is cracked, stop. Turn off the main water and call a plumber. Tell them: 'cartridge broke inside a single-handle valve, brand X'."

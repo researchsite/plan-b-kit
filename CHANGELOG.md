@@ -3,6 +3,7 @@
 Every version lists the feedback that drove it (Merry Shipmas scores progress across shipped versions).
 
 ## Unreleased
+- Honesty fix: the progress steps no longer say "human-checked" for plans that are still drafts (they say "curated (draft)"); the faucet plan lost one unsourced detail ("wait 10 minutes")
 - The page now speaks 16 languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Turkish, Hindi, Arabic, Chinese, Japanese, Korean, Russian, Indonesian), picked from your browser or the menu. Repair plans stay in English for now and the page says so. **Feedback behind it:** two testers wrote in Spanish
 - New answer design: a briefing with the job at a glance, a "pack your rescues" bar with one segment per Plan B tool, numbered snag cards, tick-off lists for tools and materials, and a progress timeline that shows how long each step took. **Feedback behind it:** "the design is good but could be improved"
 - Stop screens (web and chat) now say what to do next: if you meant something safer, like only an air filter, say which part. The stop rule itself is unchanged. The chat agent also finds US ZIP codes and "City, State" replies when looking for hardware stores

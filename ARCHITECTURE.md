@@ -26,7 +26,7 @@ flowchart TB
             TR["tracking.py<br/>HMAC-hashed user report"]
         end
         UI["static/<br/>index.html, app.js, style.css"]
-        JOBS[("knowledge/jobs.json<br/>10 human-checked jobs")]
+        JOBS[("knowledge/jobs.json<br/>10 curated jobs (drafts, being verified)")]
     end
 
     subgraph External["4. External services"]
@@ -78,7 +78,7 @@ flowchart TB
   2. If it matches a curated job, no second call is made.
   3. If it is unknown, a second AI call writes a plan labeled "AI-generated: double-check".
   - Gas, electrical, structural, water heaters, roofs and asbestos return `safety: "stop"`. Every plan has `stop_and_call_pro`.
-- **Knowledge (`app/knowledge/jobs.json`)** holds the curated, human-checked plans. This is the main advantage, because curated plans beat generated ones.
+- **Knowledge (`app/knowledge/jobs.json`)** holds the curated plans. They are labeled "Draft list" until a person verifies each one against manufacturer or trusted repair guides (`verified: true`). Curated plans beat generated ones, which is the main advantage.
 - **Library supplement (`app/kb.py`)** adds community data from the Plumbing Plan B Library as an extra card. It is off unless `PLUMBING_KB_URL` is set. It never runs on a "stop" result, never changes the plan, adds no AI calls, and always shows the licence credits (CC BY-SA 4.0).
 - **Tracking (`app/tracking.py`)** reports a user to Merry Shipmas. Phone numbers and agent addresses are sent only as HMAC hashes.
 - **Frontend (`static/`)** is plain JS and CSS with no build step. Server text is inserted with `textContent` only, never `innerHTML`.

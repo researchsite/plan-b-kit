@@ -1,7 +1,7 @@
 """Turns a photo (or a text description) into a Plan B repair plan.
 
 Cost design: one small classification call per request. If the job is in the
-curated knowledge base we merge the human-checked plan and make NO second call.
+curated knowledge base we merge the curated plan (human-checked once its verified flag is set) and make NO second call.
 Only unknown jobs trigger a second, clearly labeled AI-generated call.
 """
 from __future__ import annotations
@@ -86,10 +86,11 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None, progress=
         plan = {k: job[k] for k in ("id", "name", "difficulty", "time", "tools", "materials",
                                     "goes_wrong", "stop_and_call_pro", "verified")}
         status = "ok" if base["confidence"] >= LOW_CONFIDENCE else "unsure"
-        say(f"Matched a human-checked plan: {plan['name']}")
+        kind = "human-checked" if plan["verified"] else "curated (draft)"
+        say(f"Matched a {kind} plan: {plan['name']}")
         return _with_library({**base, "status": status, "source": "curated", "plan": plan}, user_text, say)
 
-    say("Not in my checked list, so I'm writing a plan (AI-generated, double-check it)…")
+    say("Not in my curated list, so I'm writing a plan (AI-generated, double-check it)…")
     generated = llm.json_call(
         GENERATE_SYSTEM,
         f"Job: {base['what_i_see']}\nDetails: {base['fixture_details']}\nUser said: {user_text}",
