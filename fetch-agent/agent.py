@@ -48,6 +48,9 @@ WEB_URL = os.environ.get("PLANB_WEB_URL", API_URL)
 AGENT_SLA_SECONDS = 13  # hard cap on the whole reply; ASI:One gives up at about 15 s
 REPLY_TIMEOUT = 12  # HTTP timeout to the planner API, under the cap above
 
+# Python 3.14 no longer creates a main-thread event loop; uagents asks for one while building the Agent.
+asyncio.set_event_loop(asyncio.new_event_loop())
+
 agent = Agent(
     name="plan-b-kit",
     seed=os.environ["AGENT_SEED"],  # keep secret; it defines the agent's address
