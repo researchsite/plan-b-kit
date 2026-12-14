@@ -48,6 +48,7 @@ def test_dangerous_job_stops():
     result = build_plan(MockLLM(), "move my gas line")
     assert result["status"] == "stop"
     assert "plan" not in result
+    assert "air filter" in result["stop_hint"]  # a way forward, without weakening the stop
 
 
 def test_low_confidence_is_flagged():

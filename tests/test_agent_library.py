@@ -39,6 +39,11 @@ def test_ambiguous_match_shows_links_only():
     assert "might be yours" in text and "Point of no return" not in text and "Credit" not in text
 
 
+def test_stop_reply_includes_the_hint():
+    text = agent.format_plan({"status": "stop", "stop_reason": "Gas appliance.", "stop_hint": "Say which part."})
+    assert "Please call a licensed professional." in text and "Say which part." in text
+
+
 def test_stop_result_never_shows_library():
     stop = {"status": "stop", "stop_reason": "Gas.", "library": LIBRARY}
     assert "Library" not in agent.format_plan(stop)
@@ -57,6 +62,12 @@ def test_session_frames_have_no_text():
 def test_chat_text_keeps_the_users_words():
     content = [StartSessionContent(type="start-session"), TextContent(type="text", text=" fix my toilet ")]
     assert agent.chat_text(content) == "fix my toilet"
+
+
+def test_geocoding_tries_us_zip_first_and_drops_extra_parts():
+    assert agent.geocode_attempts("98101")[0] == {"q": "98101", "countrycodes": "us"}
+    assert agent.geocode_attempts("Seattle, WA, USA")[-1] == {"q": "Seattle"}
+    assert agent.geocode_attempts("Austin") == [{"q": "Austin"}]
 
 
 def test_city_replies_are_places_and_new_jobs_are_not():

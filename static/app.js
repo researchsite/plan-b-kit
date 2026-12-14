@@ -269,7 +269,8 @@ function render(data) {
     box.append(el("div", { class: "panel stop-screen" },
       el("h2", {}, "🚦 Stop: call a pro for this one"),
       el("p", {}, data.what_i_see),
-      el("div", { class: "stop" }, data.stop_reason)));
+      el("div", { class: "stop" }, data.stop_reason),
+      data.stop_hint ? el("p", { class: "small" }, data.stop_hint) : null));
     return;
   }
 

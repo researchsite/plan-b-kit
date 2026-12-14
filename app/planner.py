@@ -50,6 +50,10 @@ def _classify(llm: LLM, user_text: str, image_b64: str | None):
     return llm.json_call(system, user_text, image_b64=image_b64, max_tokens=250)
 
 
+STOP_HINT = ("Meant something safer, like only the air filter or a cosmetic part? Say exactly which "
+             "part and I'll check again. Never open gas or electrical parts yourself.")
+
+
 def build_plan(llm: LLM, user_text: str, image_b64: str | None = None, progress=None) -> dict:
     """`progress` (optional) gets a short plain-language line as each real step happens."""
     say = progress or (lambda _text: None)
@@ -74,7 +78,8 @@ def build_plan(llm: LLM, user_text: str, image_b64: str | None = None, progress=
     say("Safety check: this one needs a pro" if c.get("safety") == "stop" else "Safety check passed")
     if c.get("safety") == "stop":
         return {**base, "status": "stop", "source": "safety",
-                "stop_reason": str(c.get("safety_reason") or "This job needs a licensed pro.")}
+                "stop_reason": str(c.get("safety_reason") or "This job needs a licensed pro."),
+                "stop_hint": STOP_HINT}
 
     job = get_job(str(c.get("job_id", "")))
     if job:

@@ -97,10 +97,27 @@ def km_between(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 6371 * 2 * asin(sqrt(a))
 
 
+def geocode_attempts(place: str) -> list[dict]:
+    """Query variants, most specific first. A bare 5-digit ZIP is tried as a US one before anywhere else."""
+    place = " ".join(place.split())
+    attempts = []
+    if place.isdigit() and len(place) == 5:
+        attempts.append({"q": place, "countrycodes": "us"})
+    attempts.append({"q": place})
+    head = place.split(",")[0].strip()
+    if head and head != place:
+        attempts.append({"q": head})  # "Seattle, WA, USA" -> "Seattle"
+    return attempts
+
+
 async def find_hardware_stores(place: str, plan_b_tool: str) -> str:
     async with httpx.AsyncClient(timeout=6, headers=OSM_UA) as client:
-        geo = await client.get(NOMINATIM, params={"q": place, "format": "json", "limit": 1})
-        hits = geo.json()
+        hits = []
+        for extra in geocode_attempts(place):
+            geo = await client.get(NOMINATIM, params={**extra, "format": "json", "limit": 1})
+            hits = geo.json()
+            if hits:
+                break
         if not hits:
             return f"I couldn't find \u201c{place}\u201d. Try a city name or ZIP code."
         lat, lon = float(hits[0]["lat"]), float(hits[0]["lon"])
@@ -150,7 +167,8 @@ def format_library(lib: dict) -> str:
 
 def format_plan(result: dict) -> str:
     if result.get("status") == "stop":
-        return f"🚦 Stop: {result['stop_reason']} Please call a licensed professional."
+        hint = f"\n\n💡 {result['stop_hint']}" if result.get("stop_hint") else ""
+        return f"🚦 Stop: {result['stop_reason']} Please call a licensed professional.{hint}"
     p = result["plan"]
     lines = ["🛟 **Plan B Kit**", f"**{p['name']}** ({p['difficulty']}, {p['time']})"]
     if result.get("source") == "ai":
