@@ -36,7 +36,7 @@ AGENT_SEED=... PLANB_API_URL=https://your-app.onrender.com AGENT_SHARED_SECRET=.
 
 ## Nebius: open model, verifiable
 The core feature (photo → job → plan) runs on an open model served by **Nebius Token Factory**
-(`https://api.tokenfactory.nebius.com/v1`). The model comes from `NEBIUS_MODEL_ID`, the key from the
+(`https://api.tokenfactory.nebius.com/v1`). The model is `google/gemma-3-27b-it` (open model), set through `NEBIUS_MODEL_ID`; the key from the
 server-only `NEBIUS_API_KEY`; the browser never sees it.
 
 **30-second judge walkthrough**

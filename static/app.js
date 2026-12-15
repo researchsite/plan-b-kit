@@ -133,8 +133,12 @@ $("go").addEventListener("click", async () => {
   $("input-card").classList.toggle("scanning", Boolean(photoBlob));
   resetSteps();
   addStep(photoBlob ? t("sendPhoto") : t("sendText"));
+  // The free host sleeps when quiet; say so instead of leaving the first visitor guessing.
+  const wakeTimer = setTimeout(() => { $("status").textContent = t("wakeHint"); }, 6000);
   try {
     const response = await fetch("/api/analyze/stream", { method: "POST", body: form });
+    clearTimeout(wakeTimer);
+    $("status").textContent = "";
     if (!response.ok) {
       const body = await response.json().catch(() => ({}));
       throw new Error(body.detail || t("errGeneric"));
@@ -144,6 +148,7 @@ $("go").addEventListener("click", async () => {
     lastResult = data;
     render(data);
   } catch (error) {
+    clearTimeout(wakeTimer);
     finishSteps(false);
     $("status").textContent = error.message;
   } finally {
