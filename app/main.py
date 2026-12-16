@@ -74,6 +74,13 @@ def run_plan(user_text: str, image_b64: str | None, progress=None) -> dict:
         raise HTTPException(502, "The AI reply was garbled. Please try again.") from exc
     except Exception as exc:  # network/provider errors
         log.exception("LLM call failed")
+        if image_b64:
+            # A photo the model can't read (odd format, too big) must not strand the person.
+            if (user_text or "").strip():
+                if progress:
+                    progress("I couldn't read that photo, so I'm using your description only")
+                return run_plan(user_text, None, progress)
+            raise HTTPException(502, "I couldn't read that photo. Try another photo, or describe the job in words.") from exc
         raise HTTPException(502, "The AI service didn't answer. Please try again.") from exc
 
 

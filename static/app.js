@@ -58,7 +58,22 @@ $("photo").addEventListener("change", async (event) => {
   $("preview").classList.remove("is-placeholder");
   $("photo-label").removeAttribute("data-i18n");
   $("photo-label").textContent = t("photoChange");
+  $("photo-remove").hidden = false;
 });
+
+// Without this the old photo kept being sent along with new text, and the photo won.
+function clearPhoto() {
+  photoBlob = null;
+  $("photo").value = "";
+  $("preview").src = "/static/placeholder.svg";
+  $("preview").setAttribute("data-i18n-alt", "preview");
+  $("preview").alt = t("preview");
+  $("preview").classList.add("is-placeholder");
+  $("photo-label").setAttribute("data-i18n", "photo");
+  $("photo-label").textContent = t("photo");
+  $("photo-remove").hidden = true;
+}
+$("photo-remove").addEventListener("click", clearPhoto);
 
 let libraryOn = false;       // true once the Library has listed parts
 let lastInput = { photo: false, note: "", picked: false };
@@ -147,6 +162,7 @@ $("go").addEventListener("click", async () => {
     finishSteps(true);
     lastResult = data;
     render(data);
+    clearPhoto(); // one photo = one job; a new description must not be sent with the old photo
   } catch (error) {
     clearTimeout(wakeTimer);
     finishSteps(false);

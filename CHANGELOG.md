@@ -3,6 +3,9 @@
 Every version lists the feedback that drove it (Merry Shipmas scores progress across shipped versions).
 
 ## Unreleased
+- After you get an answer the photo is cleared automatically, so the next description is never sent with the old photo. **Feedback behind it:** found by the builder while testing "gas line" after a faucet photo
+- A photo the AI can't read no longer leaves you stuck on "Looking at your photo…". If you also typed a description, it is used automatically ("I couldn't read that photo, so I'm using your description only"); if not, you get a clear message to try another photo or describe the job
+- Bug fix: after a photo was added, typing a new description still got the old photo's answer. There is now a "Remove photo" button (16 languages), and when you give both a photo and words, your words win. **Feedback behind it:** found by the builder while using it
 - First request after the free host has been asleep: after 6 seconds the page now says "Waking up the server, this can take up to 30 seconds" (in all 16 languages) instead of looking stuck. The Nebius model ID (`google/gemma-3-27b-it`) is now written in `.env.example` and the README
 - Honesty fix: the progress steps no longer say "human-checked" for plans that are still drafts (they say "curated (draft)"); the faucet plan lost one unsourced detail ("wait 10 minutes")
 - The page now speaks 16 languages (English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Turkish, Hindi, Arabic, Chinese, Japanese, Korean, Russian, Indonesian), picked from your browser or the menu. Repair plans stay in English for now and the page says so. **Feedback behind it:** two testers wrote in Spanish

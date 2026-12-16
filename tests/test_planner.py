@@ -37,6 +37,22 @@ def test_known_job_uses_curated_plan_with_one_call():
     assert len(calls) == 1  # no second AI call for known jobs
 
 
+def test_typed_text_wins_over_photo():
+    seen = []
+
+    class SpyLLM(MockLLM):
+        def json_call(self, system, user, *args, **kwargs):
+            seen.append(user)
+            return super().json_call(system, user, *args, **kwargs)
+
+    build_plan(SpyLLM(), "kitchen faucet drips", image_b64="AAAA")
+    assert "wins if the photo shows something else" in seen[0]
+    assert "kitchen faucet drips" in seen[0]
+    seen.clear()
+    build_plan(SpyLLM(), "kitchen faucet drips")  # no photo: text is sent as typed
+    assert seen[0] == "kitchen faucet drips"
+
+
 def test_unknown_job_is_ai_generated_and_labeled():
     result = build_plan(MockLLM(), "fix my bike chain")
     assert result["source"] == "ai"
@@ -121,3 +137,23 @@ def test_unverified_plan_is_not_called_human_checked():
         assert "human-checked" in matched
     else:
         assert "human-checked" not in matched and "curated (draft)" in matched
+
+
+def test_unreadable_photo_falls_back_to_the_typed_description(monkeypatch):
+    import app.main as main
+
+    class PhotoFails(MockLLM):
+        def json_call(self, system, user, image_b64=None, max_tokens=700):
+            if image_b64:
+                raise RuntimeError("provider rejected the image")
+            return super().json_call(system, user, None, max_tokens)
+
+    monkeypatch.setattr(main, "get_llm", lambda: PhotoFails())
+    steps = []
+    result = main.run_plan("kitchen faucet drips", "AAAA", steps.append)
+    assert result["plan"]["id"] == "faucet_cartridge"
+    assert any("couldn't read that photo" in s for s in steps)
+
+    with pytest.raises(main.HTTPException) as err:  # no words typed: a clear message, not a hang
+        main.run_plan("", "AAAA")
+    assert "photo" in err.value.detail

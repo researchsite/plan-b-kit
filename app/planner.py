@@ -57,10 +57,14 @@ STOP_HINT = ("Meant something safer, like only the air filter or a cosmetic part
 def build_plan(llm: LLM, user_text: str, image_b64: str | None = None, progress=None) -> dict:
     """`progress` (optional) gets a short plain-language line as each real step happens."""
     say = progress or (lambda _text: None)
-    user_text = (user_text or "").strip()[:500] or "What repair is this? Use the photo."
+    typed = (user_text or "").strip()[:500]
+    user_text = typed or "What repair is this? Use the photo."
+    # The words the person typed are more specific than the photo, so they win if the two differ.
+    classify_text = (f"The person typed this (it wins if the photo shows something else): {typed}"
+                     if typed and image_b64 else user_text)
     say("Looking at your photo for the fixture, brand and model clues…" if image_b64
         else "Reading your description…")
-    classified = _classify(llm, user_text, image_b64)
+    classified = _classify(llm, classify_text, image_b64)
     c = classified.data
     say(f"{classified.model} answered in {classified.latency_ms / 1000:.1f}s")
     telemetry = [_telemetry("classify", classified)]
