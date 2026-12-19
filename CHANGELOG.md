@@ -3,6 +3,7 @@
 Every version lists the feedback that drove it (Merry Shipmas scores progress across shipped versions).
 
 ## Unreleased
+- A tip under the description box now asks for the brand and model (with where to find them), because the right cartridge depends on it (16 languages). **Feedback behind it:** a tester said "ask brand/model upfront with a photo example, since the cartridge choice depends on it"
 - After you get an answer the photo is cleared automatically, so the next description is never sent with the old photo. **Feedback behind it:** found by the builder while testing "gas line" after a faucet photo
 - A photo the AI can't read no longer leaves you stuck on "Looking at your photo…". If you also typed a description, it is used automatically ("I couldn't read that photo, so I'm using your description only"); if not, you get a clear message to try another photo or describe the job
 - Bug fix: after a photo was added, typing a new description still got the old photo's answer. There is now a "Remove photo" button (16 languages), and when you give both a photo and words, your words win. **Feedback behind it:** found by the builder while using it

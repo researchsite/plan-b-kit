@@ -10,6 +10,10 @@ Snap a photo of a home repair (a dripping faucet, a running toilet, a hole in th
 
 Works in any phone browser. No app install, no account.
 
+**Live app:** https://plan-b-kit.onrender.com · **Chat agent (ASI:One):** https://asi1.ai/ai/planbkit ·
+**Build story:** https://rawweights.com/usecase/plan-b-kit.html ·
+**Demo video:** https://rawweights.com/images/videos/plan-b-kit-demo.mp4
+
 ## How it works
 ```
 photo ──► 1 small AI call (open model on Nebius): which job is this? is it safe?
